@@ -18,6 +18,13 @@ class ArticleController extends Controller
     // Affiche la page d'accueil avec les 8 articles populaires
     public function home()
     {
+        $query = Article::query();
+        $query->where(function($q) {
+            $q->where('en_ligne', 1);
+            if (Auth::check()) {
+                $q->orWhere('user_id', Auth::id());
+            }
+        });
         $articles = Article::where('en_ligne', 1)
             ->orderBy('nb_vues', 'desc')
             ->take(8)
