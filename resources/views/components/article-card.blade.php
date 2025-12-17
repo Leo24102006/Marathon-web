@@ -7,11 +7,22 @@
 
         <h3>{{ $article->titre }}</h3>
 
-        <p>
-            <strong>Rythme :</strong> {{ $article->rythme->nom ?? 'Non défini' }} <br>
-            <strong>Accessibilité :</strong> {{ $article->accessibilite->nom ?? 'Non défini' }} <br>
-            <strong>Conclusion :</strong> {{ $article->conclusion->nom ?? 'Non défini' }}
-        </p>
+        <ul>
+            <li>
+                <strong>Rythme :</strong>
+                {{ $article->rythme->texte ?? 'Non défini' }}
+            </li>
+
+            <li>
+                <strong>Accessibilité :</strong>
+                {{ $article->accessibilite->texte ?? 'Non défini' }}
+            </li>
+
+            <li>
+                <strong>Conclusion :</strong>
+                {{ $article->conclusion->texte ?? 'Non défini' }}
+            </li>
+        </ul>
 
         <p><strong>Résumé :</strong> {{ $article->resume }}</p>
 
