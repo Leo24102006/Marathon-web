@@ -2,7 +2,7 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ArticleController; // Important
+use App\Http\Controllers\ArticleController;
 
 // Route Accueil
 Route::get('/', [ArticleController::class, 'home'])->name("accueil");
@@ -25,11 +25,20 @@ Route::get('/home', function () {
 Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
 
-// GROUPE PROTÉGÉ : Seuls les utilisateurs connectés peuvent accéder à ces pages
 Route::middleware(['auth'])->group(function () {
     Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
     Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
 });
+
+
+Route::get('/rythme/{rythme}', [ArticleController::class, 'rythme'])
+    ->name('articles.rythme');
+
+Route::get('/accessibilite/{accessibilite}', [ArticleController::class, 'accessibilite'])
+    ->name('articles.accessibilite');
+
+Route::get('/conclusion/{conclusion}', [ArticleController::class, 'conclusion'])
+    ->name('articles.conclusion');
 
 
 Route::resource('articles', ArticleController::class)->only(['index', 'show']);

@@ -22,15 +22,18 @@ class ArticleController extends Controller
             ->orderBy('nb_vues', 'desc')
             ->take(8)
             ->get();
-
-        return view('welcome', compact('articles'));
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
+        return view('welcome', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));
     }
     public function index()
     {
         $articles = Article::all();
-
-        return view('welcome', ['articles' => $articles]);
-    }
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
+        return view('welcome', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));    }
 
     // Affiche un article seul (C'est cette méthode qui manquait pour le lien)
     public function show($id)
@@ -98,5 +101,37 @@ class ArticleController extends Controller
 
         // 6. Redirection
         return redirect()->route('accueil')->with('success', 'Article créé avec succès !');
+    }
+    public function rythme(Rythme $rythme)
+    {
+        return view('welcome', [
+            'articles' => $rythme->articles,
+            'title' => 'Genre : ' . $rythme->texte, // <--- ICI 'texte'
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all()
+        ]);
+    }
+
+    public function accessibilite(Accessibilite $accessibilite)
+    {
+        return view('welcome', [
+            'articles' => $accessibilite->articles,
+            'title' => 'Accessibilité : ' . $accessibilite->texte, // <--- ICI 'texte'
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all()
+        ]);
+    }
+
+    public function conclusion(Conclusion $conclusion)
+    {
+        return view('welcome', [
+            'articles' => $conclusion->articles,
+            'title' => 'Avis : ' . $conclusion->texte, // <--- ICI 'texte'
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all()
+        ]);
     }
 }
