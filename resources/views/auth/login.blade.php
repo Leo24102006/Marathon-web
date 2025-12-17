@@ -1,5 +1,4 @@
 <x-layout.guest title="Connexion">
-@section('contenu')
 
     <form action="{{route("login")}}" method="post">
         @csrf
@@ -8,5 +7,5 @@
         Remember me<input type="checkbox" name="remember"/><br/>
         <input type="submit"/><br/>
     </form>
-@endsection
+
 </x-layout.guest>

@@ -20,6 +20,12 @@ class ArticleController extends Controller
 
         return view('welcome', compact('articles'));
     }
+    public function index()
+    {
+        $articles = Article::all();
+
+        return view('welcome', ['articles' => $articles]);
+    }
 
     // Affiche un article seul (C'est cette méthode qui manquait pour le lien)
     public function show($id)
@@ -28,12 +34,5 @@ class ArticleController extends Controller
         $article->increment('nb_vues');
 
         return view('articles.show', compact('article'));
-    }
-
-    public function index()
-    {
-        $articles = Article::all();
-
-        return view('articles.index', compact('articles'));
     }
 }

@@ -1,5 +1,5 @@
 <x-layout.guest title="Inscription">
-@section('contenu')
+
     <form action="{{route("register")}}" method="post">
         @csrf
         <input type="text" name="name" required placeholder="Name"/><br/>
@@ -10,5 +10,5 @@
     </form>
     Déjà un compte ? <a href="{{route("login")}}">Connectez vous</a>
 
-@endsection
+
 </x-layout.guest>
