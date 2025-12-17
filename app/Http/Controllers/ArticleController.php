@@ -20,23 +20,25 @@ class ArticleController extends Controller
         // 1. On commence une requête sur les articles en ligne
         $query = Article::where('en_ligne', 1);
 
-        // 2. Si on a reçu un filtre "rythme_id", on l'ajoute
+        // 2. Filtre Rythme
         if ($request->filled('rythme_id')) {
             $query->where('rythme_id', $request->rythme_id);
         }
 
-        // 3. Si on a reçu un filtre "accessibilite_id", on l'ajoute
+        // 3. Filtre Accessibilité
         if ($request->filled('accessibilite_id')) {
             $query->where('accessibilite_id', $request->accessibilite_id);
         }
 
-        // 4. Si on a reçu un filtre "conclusion_id", on l'ajoute
+        // 4. Filtre Conclusion (Avis)
         if ($request->filled('conclusion_id')) {
             $query->where('conclusion_id', $request->conclusion_id);
         }
 
-        // 5. On récupère les résultats finaux + les listes pour les menus
-        $articles = $query->orderBy('nb_vues', 'desc')->get(); // Ou ->paginate(10)
+        // 5. MODIFICATION ICI :
+        // latest() = Trier par date de création (le plus récent en premier)
+        // take(9)  = Prendre seulement les 9 premiers
+        $articles = $query->latest()->take(9)->get();
 
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
