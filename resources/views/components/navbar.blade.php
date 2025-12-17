@@ -1,13 +1,6 @@
 <nav>
 
     <a href="/">
-        <div>
-            <img
-                    src="{{ asset('/images/LenSymphony.png') }}"
-                    alt="Ska"
-                    width="50"
-            >
-        </div>
         <span>Ska</span>
     </a>
 
@@ -15,6 +8,7 @@
         <a href="/">Accueil</a>
         <a href="/about">À propos</a>
         <a href="/contact">Contact</a>
+        <a href="/articles">Articles</a>
     </div>
 
     <div>
