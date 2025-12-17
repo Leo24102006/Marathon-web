@@ -15,15 +15,33 @@ class ArticleController extends Controller
     use AuthorizesRequests;
 
     // Affiche la page d'accueil avec les 8 articles populaires
-    public function home()
+    public function home(Request $request)
     {
-        $articles = Article::where('en_ligne', 1)
-            ->orderBy('nb_vues', 'desc')
-            ->take(8)
-            ->get();
+        // 1. On commence une requête sur les articles en ligne
+        $query = Article::where('en_ligne', 1);
+
+        // 2. Si on a reçu un filtre "rythme_id", on l'ajoute
+        if ($request->filled('rythme_id')) {
+            $query->where('rythme_id', $request->rythme_id);
+        }
+
+        // 3. Si on a reçu un filtre "accessibilite_id", on l'ajoute
+        if ($request->filled('accessibilite_id')) {
+            $query->where('accessibilite_id', $request->accessibilite_id);
+        }
+
+        // 4. Si on a reçu un filtre "conclusion_id", on l'ajoute
+        if ($request->filled('conclusion_id')) {
+            $query->where('conclusion_id', $request->conclusion_id);
+        }
+
+        // 5. On récupère les résultats finaux + les listes pour les menus
+        $articles = $query->orderBy('nb_vues', 'desc')->get(); // Ou ->paginate(10)
+
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
+
         return view('welcome', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));
     }
     public function index()
@@ -40,11 +58,6 @@ class ArticleController extends Controller
     public function show($id)
     {
         $article = Article::findOrFail($id);
-
-        if ($article->en_ligne == 0 && $article->user_id !== Auth::id()) {
-            abort(403, "Vous n'avez pas l'autorisation de voir cette partition privée.");
-        }
-
         $article->increment('nb_vues');
 
         return view('articles.show', compact('article'));
