@@ -27,10 +27,17 @@ Route::get('/home', function () {
 Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
 
-Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
+// GROUPE PROTÉGÉ : Seuls les utilisateurs connectés peuvent accéder à ces pages
+Route::middleware(['auth'])->group(function () {
+    Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
+    Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
+});
 
-Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
-
+// Routes publiques (accessibles à tous)
+Route::resource('articles', ArticleController::class)->only(['index', 'show']);
+// OU SI VOUS UTILISEZ LA MÉTHODE MANUELLE :
+// Route::get('/', [ArticleController::class, 'home'])->name("accueil");
+// Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');rce('articles', ArticleController::class);
 Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfilController::class, 'index'])->name('profil.index');
 

@@ -1,6 +1,6 @@
 <nav>
 
-    <a href="{{ route('accueil') }}">
+    <a href="/">
         <div>
             <img
                     src="{{ asset('/images/LenSymphony.png') }}"
@@ -12,9 +12,10 @@
     </a>
 
     <div>
-        <a href="{{ route('accueil') }}">Accueil</a>
+        <a href="/">Accueil</a>
         <a href="/about">À propos</a>
-        <a href="{{ route('contact') }}">Contact</a>
+        <a href="/contact">Contact</a>
+        <a href="/articles">Articles</a>
     </div>
 
     <div>
