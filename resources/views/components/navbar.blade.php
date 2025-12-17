@@ -1,6 +1,6 @@
 <nav>
 
-    <a href="/">
+    <a href="{{ route('accueil') }}">
         <div>
             <img
                     src="{{ asset('/images/LenSymphony.png') }}"
@@ -12,19 +12,28 @@
     </a>
 
     <div>
-        <a href="/">Accueil</a>
+        <a href="{{ route('accueil') }}">Accueil</a>
         <a href="/about">À propos</a>
-        <a href="/contact">Contact</a>
+        <a href="{{ route('contact') }}">Contact</a>
     </div>
 
     <div>
-        <a href="{{ route('login') }}">
-            Se connecter
-        </a>
+        @auth
+            <span>Bonjour, </span>
 
-        <a href="{{ route('register') }}">
-            S'inscrire
-        </a>
+            <a href="{{ route('profil.index') }}">
+                {{ Auth::user()->name }}
+            </a>
+
+        @else
+            <a href="{{ route('login') }}">
+                Se connecter
+            </a>
+
+            <a href="{{ route('register') }}">
+                S'inscrire
+            </a>
+        @endauth
     </div>
 
 </nav>
