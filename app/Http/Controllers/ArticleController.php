@@ -14,30 +14,17 @@ class ArticleController extends Controller
 {
     use AuthorizesRequests;
 
-    // Affiche la page d'accueil avec les 8 articles populaires
+    // PAGE D'ACCUEIL : 9 articles récents
     public function home(Request $request)
     {
-        // 1. On commence une requête sur les articles en ligne
         $query = Article::where('en_ligne', 1);
 
-        // 2. Filtre Rythme
-        if ($request->filled('rythme_id')) {
-            $query->where('rythme_id', $request->rythme_id);
-        }
+        // Filtres
+        if ($request->filled('rythme_id')) $query->where('rythme_id', $request->rythme_id);
+        if ($request->filled('accessibilite_id')) $query->where('accessibilite_id', $request->accessibilite_id);
+        if ($request->filled('conclusion_id')) $query->where('conclusion_id', $request->conclusion_id);
 
-        // 3. Filtre Accessibilité
-        if ($request->filled('accessibilite_id')) {
-            $query->where('accessibilite_id', $request->accessibilite_id);
-        }
-
-        // 4. Filtre Conclusion (Avis)
-        if ($request->filled('conclusion_id')) {
-            $query->where('conclusion_id', $request->conclusion_id);
-        }
-
-        // 5. MODIFICATION ICI :
-        // latest() = Trier par date de création (le plus récent en premier)
-        // take(9)  = Prendre seulement les 9 premiers
+        // Limite à 9
         $articles = $query->latest()->take(9)->get();
 
         $rythmes = Rythme::all();
@@ -46,33 +33,42 @@ class ArticleController extends Controller
 
         return view('welcome', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));
     }
-    public function index()
+
+    // PAGE BIBLIOTHÈQUE : TOUS les articles (avec pagination)
+    public function index(Request $request)
     {
-        $articles = Article::all();
+        $query = Article::where('en_ligne', 1);
+
+        // Filtres (Identiques à l'accueil pour que la recherche marche ici aussi)
+        if ($request->filled('rythme_id')) $query->where('rythme_id', $request->rythme_id);
+        if ($request->filled('accessibilite_id')) $query->where('accessibilite_id', $request->accessibilite_id);
+        if ($request->filled('conclusion_id')) $query->where('conclusion_id', $request->conclusion_id);
+
+        // PAGINATION (12 par page)
+        $articles = $query->latest()->paginate(12);
+
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
-        return view('welcome', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));    }
 
+        // IMPORTANT : On appelle la vue 'articles.index' et pas 'welcome'
+        return view('articles.index', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));
+    }
 
-
-    // Affiche un article seul (C'est cette méthode qui manquait pour le lien)
+    // Affiche un article seul
     public function show($id)
     {
         $article = Article::findOrFail($id);
         $article->increment('nb_vues');
-
         return view('articles.show', compact('article'));
     }
 
-    // --- AJOUTS POUR LA CRÉATION ---
-
+    // --- CRÉATION ---
     public function create()
     {
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
-
         return view('articles.create', compact('rythmes', 'accessibilites', 'conclusions'));
     }
 
@@ -101,25 +97,20 @@ class ArticleController extends Controller
 
         $validated['user_id'] = Auth::id();
         $validated['nb_vues'] = 0;
-        $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0; // Checkbox
+        $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
 
         Article::create($validated);
 
         return redirect()->route('accueil')->with('success', 'Article créé avec succès !');
     }
 
-    // --- MODIFICATION (C'est ce bloc qui manquait) ---
-
+    // --- MODIFICATION ---
     public function edit($id)
     {
         $article = Article::findOrFail($id);
-
-        // Pas de restriction d'auteur (Mode Wiki)
-
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
-
         return view('articles.edit', compact('article', 'rythmes', 'accessibilites', 'conclusions'));
     }
 
@@ -157,37 +148,5 @@ class ArticleController extends Controller
         $article->update($validated);
 
         return redirect()->route('articles.show', $article)->with('success', 'Article modifié avec succès !');
-    }
-    public function rythme(Rythme $rythme)
-    {
-        return view('welcome', [
-            'articles' => $rythme->articles,
-            'title' => 'Genre : ' . $rythme->texte, // <--- ICI 'texte'
-            'rythmes' => Rythme::all(),
-            'accessibilites' => Accessibilite::all(),
-            'conclusions' => Conclusion::all()
-        ]);
-    }
-
-    public function accessibilite(Accessibilite $accessibilite)
-    {
-        return view('welcome', [
-            'articles' => $accessibilite->articles,
-            'title' => 'Accessibilité : ' . $accessibilite->texte, // <--- ICI 'texte'
-            'rythmes' => Rythme::all(),
-            'accessibilites' => Accessibilite::all(),
-            'conclusions' => Conclusion::all()
-        ]);
-    }
-
-    public function conclusion(Conclusion $conclusion)
-    {
-        return view('welcome', [
-            'articles' => $conclusion->articles,
-            'title' => 'Avis : ' . $conclusion->texte, // <--- ICI 'texte'
-            'rythmes' => Rythme::all(),
-            'accessibilites' => Accessibilite::all(),
-            'conclusions' => Conclusion::all()
-        ]);
     }
 }
