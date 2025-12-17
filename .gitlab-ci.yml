@@ -23,6 +23,6 @@ deploiement:
     - export NAME
     - ./resources/binaries/build.sh
   tags:
-    - marathon
+    - runner5
   only:
     - main
