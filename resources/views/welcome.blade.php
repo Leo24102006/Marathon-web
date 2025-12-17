@@ -1,6 +1,6 @@
-<x-layout.app>
+<x-layout.app title="Accueil">
 
-    <div style="margin-bottom: 20px; padding: 10px; border: 1px solid #ddd;">
+    <div>
         <label>Filtrer par :</label>
 
         <select onchange="window.location.href=this.value">
@@ -27,14 +27,57 @@
             @endforeach
         </select>
 
-        <a href="{{ route('accueil') }}" style="margin-left: 10px; color: red;">Réinitialiser</a>
+        <a href="{{ route('accueil') }}">Réinitialiser</a>
     </div>
 
+    <hr>
+
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+
         @forelse($articles as $article)
-            <x-article-card :article="$article" />
+
+            <div style="border: 1px solid black; padding: 10px;">
+
+                @if($article->image)
+                    <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}" style="width: 100%; height: auto;">
+                @else
+                    <p><em>(Pas d'image)</em></p>
+                @endif
+
+                <h3>
+                    <a href="{{ route('articles.show', $article) }}">
+                        {{ $article->titre }}
+                    </a>
+                </h3>
+
+                <p>
+                    Genre : {{ $article->rythme->nom ?? '?' }} <br>
+                    Date : {{ $article->created_at->format('d/m/Y') }}
+                </p>
+
+                <p>
+                    {{ Str::limit($article->resume, 100) }}
+                </p>
+
+                <p>
+                    <small>
+                        Par
+                        @if($article->user)
+                            <a href="{{ route('users.show', $article->user) }}">
+                                {{ $article->user->name }}
+                            </a>
+                        @else
+                            Inconnu
+                        @endif
+                    </small>
+                    <br><br>
+                    <a href="{{ route('articles.show', $article) }}">Lire la suite</a>
+                </p>
+
+            </div>
+
         @empty
-            <p>Aucun article.</p>
+            <p>Aucun article ne correspond à votre recherche.</p>
         @endforelse
     </div>
 
