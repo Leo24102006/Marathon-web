@@ -5,6 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use App\Models\Rythme;
+use App\Models\Accessibilite;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Conclusion;
 
 class ArticleController extends Controller
 {
