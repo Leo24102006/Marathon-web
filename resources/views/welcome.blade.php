@@ -1,7 +1,5 @@
-<x-layout.app title="Accueil">
-    <div class="container">
-        <h1>Bienvenue sur le Marathon du Web</h1>
-    </div>
+<x-layout.app>
+
         <div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 @forelse($articles as $article)
@@ -13,4 +11,5 @@
                 @endforelse
             </div>
         </div>
+
 </x-layout.app>

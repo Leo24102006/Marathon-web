@@ -28,8 +28,18 @@ class ArticleController extends Controller
     }
 
     // Affiche un article seul (C'est cette méthode qui manquait pour le lien)
-    public function show(Article $article)
+    public function show($id)
     {
+        $article = Article::findOrFail($id);
+        $article->increment('nb_vues');
+
         return view('articles.show', compact('article'));
+    }
+
+    public function index()
+    {
+        $articles = Article::all();
+
+        return view('articles.index', compact('articles'));
     }
 }

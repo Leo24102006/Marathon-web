@@ -2,9 +2,9 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ArticleController;
-use App\Models\Article;
+use App\Http\Controllers\ArticleController; // Important
 
+// Route Accueil
 Route::get('/', [ArticleController::class, 'home'])->name("accueil");
 
 
@@ -26,4 +26,6 @@ Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
 
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
+
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
+
