@@ -28,7 +28,7 @@
 </nav>
 
 <main>
-    @yield("contenu")
+    {{ $slot }}
 </main>
 
 <footer>IUT de Lens</footer>
