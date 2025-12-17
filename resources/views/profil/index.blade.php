@@ -35,7 +35,7 @@
     <h2>Mes Articles</h2>
 
     @if($user->mesArticles->count() > 0)
-        <table border="1" cellpadding="5">
+        <table >
             <thead>
             <tr>
                 <th>Titre</th>
