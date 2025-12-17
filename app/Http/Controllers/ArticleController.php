@@ -2,24 +2,28 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Article;
+use Illuminate\Http\Request;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class ArticleController extends Controller
 {
-    public function index()
-    {
-        $articles = Article::all();
+    use AuthorizesRequests;
 
-        return view('articles.index', compact('articles'));
+    // Affiche la page d'accueil avec les 8 articles populaires
+    public function home()
+    {
+        $articles = Article::where('en_ligne', 1)
+            ->orderBy('nb_vues', 'desc')
+            ->take(8)
+            ->get();
+
+        return view('welcome', compact('articles'));
     }
 
-    public function show($id)
+    // Affiche un article seul (C'est cette méthode qui manquait pour le lien)
+    public function show(Article $article)
     {
-        $article = Article::findOrFail($id);
-
-        $article->increment('nb_vues');
-
         return view('articles.show', compact('article'));
     }
 }
