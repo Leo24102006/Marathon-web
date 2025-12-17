@@ -4,6 +4,8 @@ namespace Database\Seeders;
 
 use App\Models\Article;
 
+use App\Models\Rythme;
+use App\Models\User;
 use Faker\Factory;
 use Illuminate\Database\Seeder;
 

@@ -1,5 +1,6 @@
 @props(['article'])
 
+<div class="article-card">
 <div>
     <a href="{{ route('articles.show', $article) }}">
         <img src="{{ asset($article->image) }}" alt="Image de {{ $article->titre }}" width="200">
@@ -29,4 +30,4 @@
         — {{ $article->nb_vues }} vues
     </small>
 </div>
-<hr>
+</div>

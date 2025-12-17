@@ -1,36 +1,105 @@
-html {
-    position: relative;
-    min-height: 100%;
-}
-body {
-    /* Margin bottom by footer height */
-    margin-bottom: 30px;
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
-main {
-    min-height: 80vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* Header area: checker stripe (first img), centered logo (second img), nav at right */
+.entete {
+    position: relative;
+    width: 100%;
+    min-height: 130px;
+    background: #ffffff; /* blanc de départ */
+    overflow: visible;
+    background: linear-gradient(
+            to bottom,
+            rgb(169, 169, 169) 0%,
+            rgba(255, 255, 255, 0) 100%
+    );
 }
+
+
+
+
+
+.entete img:nth-of-type(1) {
+    /* damier top strip */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    object-fit: cover;
+    z-index: 1;
+    transform: translateY(-20%);
+
+}
+
+.entete img:nth-of-type(2) {
+    /* centered logo overlapping the header */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 8px;
+    height: 55px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.entete nav {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 22px 28px 10px 28px;
+}
+
+.entete nav a {
+    color: #111;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 14px;
+    transform: translateY(400%);
+
+}
+
+.entete nav a:hover {
+    opacity: 0.85;
+}
+
+/* Layout for main and footer */
 
 footer {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-
-    /* Set the fixed height of the footer here */
-    height: 30px;
-    background-color: #f5f5f5;
-}
-
-.app-info {
-    font-weight: bold;
-    font-size: 1.5em;
     color: #333;
-    padding: 10px;
-    border: 1px solid #333;
-    border-radius: 5px;
-    box-shadow: #333333 2px 2px 2px;
+    /* Le fond est déjà gris clair dans votre HTML/environnement, mais si on voulait le forcer: */
+    background-color: #f0f0f0;
+    padding: 35px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
+footer p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+footer h4 {
+    margin: 0;
+    font-size: 16px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+footer img {
+    height: 40px;
+    width: auto;
+}
