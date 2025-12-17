@@ -35,11 +35,4 @@ class ArticleController extends Controller
 
         return view('articles.show', compact('article'));
     }
-
-    public function index()
-    {
-        $articles = Article::all();
-
-        return view('articles.index', compact('articles'));
-    }
 }
