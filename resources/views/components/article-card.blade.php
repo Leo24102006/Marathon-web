@@ -1,28 +1,26 @@
 @props(['article'])
 
 <div class="article-card">
-    <h3>
-        <a href="{{ route('articles.show', $article) }}">
-            {{ $article->titre }}
-        </a>
-    </h3>
+<div>
+    <a href="{{ route('articles.show', $article) }}">
 
-    <p>
-        @if($article->rythme)
-            <a href="{{ route('articles.rythme', $article->rythme) }}" style="color: blue; text-decoration: underline;">
-                {{ $article->rythme->nom }}
-            </a>
-        @else
-            Inconnu
-        @endif
-    </p>
+        <img src="{{ asset($article->image) }}" alt="Image de {{ $article->titre }}" width="200">
 
-    <p>{{ $article->resume }}</p>
+        <h3>{{ $article->titre }}</h3>
 
-    <small>
-        Publié le {{ $article->created_at->format('d/m/Y') }}
-        par {{ $article->user->name ?? 'Inconnu' }}
-        — {{ $article->nb_vues }} vues
-    </small>
+        <p>
+            <strong>Rythme :</strong> {{ $article->rythme->nom ?? 'Non défini' }} <br>
+            <strong>Accessibilité :</strong> {{ $article->accessibilite->nom ?? 'Non défini' }} <br>
+            <strong>Conclusion :</strong> {{ $article->conclusion->nom ?? 'Non défini' }}
+        </p>
+
+        <p>{{ $article->resume }}</p>
+
+        <small>
+            Publié le {{ $article->created_at->format('d/m/Y') }}
+            par {{ $article->user->name ?? 'Inconnu' }}
+            — {{ $article->nb_vues }} vues
+        </small>
+    </a>
 </div>
-<hr>
+</div>
