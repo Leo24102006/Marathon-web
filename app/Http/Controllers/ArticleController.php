@@ -7,42 +7,36 @@ use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use App\Models\Rythme;
 use App\Models\Accessibilite;
-use App\Models\Conclusion;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Conclusion;
 
 class ArticleController extends Controller
 {
     use AuthorizesRequests;
 
-    // Affiche la page d'accueil
+    // Affiche la page d'accueil avec les 8 articles populaires
     public function home()
     {
         $articles = Article::where('en_ligne', 1)
             ->orderBy('nb_vues', 'desc')
             ->take(8)
             ->get();
-
-        return view('welcome', compact('articles'));
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
+        return view('welcome', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));
     }
-
-    // Affiche la liste
     public function index()
     {
-        if (Auth::check()) {
-            $articles = Article::where('en_ligne', 1)
-                ->orWhere('user_id', Auth::id())
-                ->latest()
-                ->get();
-        } else {
-            $articles = Article::where('en_ligne', 1)
-                ->latest()
-                ->get();
-        }
+        $articles = Article::all();
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
+        return view('welcome', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));    }
 
-        return view('welcome', ['articles' => $articles]);
-    }
 
-    // Affiche un article
+
+    // Affiche un article seul (C'est cette méthode qui manquait pour le lien)
     public function show($id)
     {
         $article = Article::findOrFail($id);
@@ -56,7 +50,7 @@ class ArticleController extends Controller
         return view('articles.show', compact('article'));
     }
 
-    // --- CRÉATION ---
+    // --- AJOUTS POUR LA CRÉATION ---
 
     public function create()
     {
@@ -92,7 +86,7 @@ class ArticleController extends Controller
 
         $validated['user_id'] = Auth::id();
         $validated['nb_vues'] = 0;
-        $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
+        $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0; // Checkbox
 
         Article::create($validated);
 
@@ -148,5 +142,37 @@ class ArticleController extends Controller
         $article->update($validated);
 
         return redirect()->route('articles.show', $article)->with('success', 'Article modifié avec succès !');
+    }
+    public function rythme(Rythme $rythme)
+    {
+        return view('welcome', [
+            'articles' => $rythme->articles,
+            'title' => 'Genre : ' . $rythme->texte, // <--- ICI 'texte'
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all()
+        ]);
+    }
+
+    public function accessibilite(Accessibilite $accessibilite)
+    {
+        return view('welcome', [
+            'articles' => $accessibilite->articles,
+            'title' => 'Accessibilité : ' . $accessibilite->texte, // <--- ICI 'texte'
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all()
+        ]);
+    }
+
+    public function conclusion(Conclusion $conclusion)
+    {
+        return view('welcome', [
+            'articles' => $conclusion->articles,
+            'title' => 'Avis : ' . $conclusion->texte, // <--- ICI 'texte'
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all()
+        ]);
     }
 }
