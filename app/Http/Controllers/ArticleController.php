@@ -47,7 +47,14 @@ class ArticleController extends Controller
     }
     public function index()
     {
-        $articles = Article::all();
+        $query = Article::query();
+        $query->where(function($q) {
+            $q->where('en_ligne', 1);
+            if (Auth::check()) {
+                $q->orWhere('user_id', Auth::id());
+            }
+        });
+        $articles = $query->get();
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
@@ -57,7 +64,16 @@ class ArticleController extends Controller
 
     public function show($id)
     {
-        $article = Article::findOrFail($id);
+        //Protege pour pas voir un article hors ligne en deviant l'ID
+        $article = Article::where('id', $id)
+            ->where(function($q) {
+                $q->where('en_ligne', 1);
+                if (Auth::check()) {
+                    $q->orWhere('user_id', Auth::id());
+                }
+            })
+            ->firstOrFail();
+
         $article->increment('nb_vues');
 
         return view('articles.show', compact('article'));
@@ -120,7 +136,9 @@ class ArticleController extends Controller
     public function edit($id)
     {
         $article = Article::findOrFail($id);
-
+        if ($article->user_id !== Auth::id()) {
+            abort(403, "Vous n'avez pas le droit de modifier cet article.");
+        }
 
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
@@ -132,7 +150,9 @@ class ArticleController extends Controller
     public function update(Request $request, $id)
     {
         $article = Article::findOrFail($id);
-
+        if ($article->user_id !== Auth::id()) {
+            abort(403);
+        }
         $validated = $request->validate([
             'titre' => 'required|string|max:255',
             'resume' => 'required|string',
@@ -166,8 +186,16 @@ class ArticleController extends Controller
     }
     public function rythme(Rythme $rythme)
     {
+        $articles = $rythme->articles()
+            ->where(function($q) {
+                $q->where('en_ligne', 1);
+                if (Auth::check()) {
+                    $q->orWhere('user_id', Auth::id());
+                }
+            })
+            ->get();
         return view('welcome', [
-            'articles' => $rythme->articles,
+            'articles' => $articles,
             'title' => 'Genre : ' . $rythme->texte, // <--- ICI 'texte'
             'rythmes' => Rythme::all(),
             'accessibilites' => Accessibilite::all(),
@@ -177,8 +205,16 @@ class ArticleController extends Controller
 
     public function accessibilite(Accessibilite $accessibilite)
     {
+        $articles = $accessibilite->articles()
+            ->where(function($q) {
+                $q->where('en_ligne', 1);
+                if (Auth::check()) {
+                    $q->orWhere('user_id', Auth::id());
+                }
+            })
+            ->get();
         return view('welcome', [
-            'articles' => $accessibilite->articles,
+            'articles' => $articles,
             'title' => 'Accessibilité : ' . $accessibilite->texte, // <--- ICI 'texte'
             'rythmes' => Rythme::all(),
             'accessibilites' => Accessibilite::all(),
@@ -188,8 +224,16 @@ class ArticleController extends Controller
 
     public function conclusion(Conclusion $conclusion)
     {
+        $articles = $conclusion->articles()
+            ->where(function($q) {
+                $q->where('en_ligne', 1);
+                if (Auth::check()) {
+                    $q->orWhere('user_id', Auth::id());
+                }
+            })
+            ->get();
         return view('welcome', [
-            'articles' => $conclusion->articles,
+            'articles' => $articles,
             'title' => 'Avis : ' . $conclusion->texte, // <--- ICI 'texte'
             'rythmes' => Rythme::all(),
             'accessibilites' => Accessibilite::all(),
