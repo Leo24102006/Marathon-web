@@ -1,6 +1,6 @@
-@extends("components.layout.app")
+<x-layout.app title="Accueil">
+    <div class="container">
+        <h1>Bienvenue sur le Marathon du Web</h1>
+    </div>
 
-@section('contenu')
-    C'est le point de départ.
-
-@endsection
+</x-layout.app>
