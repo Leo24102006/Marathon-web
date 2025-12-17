@@ -33,11 +33,18 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
 });
 
-// Routes publiques (accessibles à tous)
+
+Route::get('/rythme/{rythme}', [ArticleController::class, 'rythme'])
+    ->name('articles.rythme');
+
+Route::get('/accessibilite/{accessibilite}', [ArticleController::class, 'accessibilite'])
+    ->name('articles.accessibilite');
+
+Route::get('/conclusion/{conclusion}', [ArticleController::class, 'conclusion'])
+    ->name('articles.conclusion');
+
+
 Route::resource('articles', ArticleController::class)->only(['index', 'show']);
-// OU SI VOUS UTILISEZ LA MÉTHODE MANUELLE :
-// Route::get('/', [ArticleController::class, 'home'])->name("accueil");
-// Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');rce('articles', ArticleController::class);
 Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfilController::class, 'index'])->name('profil.index');
 

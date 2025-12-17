@@ -1,5 +1,6 @@
 @props(['article'])
 
+<div class="article-card">
 <div>
     <a href="{{ route('articles.show', $article) }}">
 
@@ -13,7 +14,7 @@
             <strong>Conclusion :</strong> {{ $article->conclusion->nom ?? 'Non défini' }}
         </p>
 
-        <p><strong>Résumé :</strong> {{ $article->resume }}</p>
+        <p>{{ $article->resume }}</p>
 
         <small>
             Publié le {{ $article->created_at->format('d/m/Y') }}
@@ -22,4 +23,4 @@
         </small>
     </a>
 </div>
-<hr>
+</div>
