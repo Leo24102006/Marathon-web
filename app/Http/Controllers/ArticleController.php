@@ -16,7 +16,7 @@ class ArticleController extends Controller
     use AuthorizesRequests;
 
     // Affiche la page d'accueil avec les 8 articles populaires
-    public function home()
+    public function home(Request $request)
     {
         $query = Article::query();
         $query->where(function($q) {
@@ -25,10 +25,21 @@ class ArticleController extends Controller
                 $q->orWhere('user_id', Auth::id());
             }
         });
-        $articles = Article::where('en_ligne', 1)
-            ->orderBy('nb_vues', 'desc')
-            ->take(8)
-            ->get();
+
+        if ($request->filled('rythme_id')) {
+            $query->where('rythme_id', $request->rythme_id);
+        }
+
+        if ($request->filled('accessibilite_id')) {
+            $query->where('accessibilite_id', $request->accessibilite_id);
+        }
+
+        if ($request->filled('conclusion_id')) {
+            $query->where('conclusion_id', $request->conclusion_id);
+        }
+
+        $articles = $query->latest()->take(9)->get();
+
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
@@ -42,7 +53,8 @@ class ArticleController extends Controller
         $conclusions = Conclusion::all();
         return view('welcome', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));    }
 
-    // Affiche un article seul (C'est cette méthode qui manquait pour le lien)
+
+
     public function show($id)
     {
         $article = Article::findOrFail($id);
@@ -71,20 +83,17 @@ class ArticleController extends Controller
      */
     public function store(Request $request)
     {
-        // 1. Validation des données du formulaire
         $validated = $request->validate([
             'titre' => 'required|string|max:255',
             'resume' => 'required|string',
             'texte' => 'required|string',
-            'image' => 'required|image|max:2048', // Max 2 Mo
-            'media' => 'required|file|max:10240', // Max 10 Mo
+            'image' => 'required|image|max:2048',
+            'media' => 'required|file|max:10240',
             'rythme_id' => 'required|exists:rythmes,id',
             'accessibilite_id' => 'required|exists:accessibilites,id',
             'conclusion_id' => 'required|exists:conclusions,id',
-            // 'en_ligne' est géré plus bas
         ]);
 
-        // 2. Gestion de l'upload de l'Image
         if ($request->hasFile('image')) {
             // Stocke dans storage/app/public/articles/images
             $path = $request->file('image')->store('articles/images', 'public');
@@ -98,16 +107,62 @@ class ArticleController extends Controller
             $validated['media'] = '/storage/' . $path;
         }
 
-        // 4. Ajout des champs automatiques
-        $validated['user_id'] = Auth::id(); // L'utilisateur connecté
+        $validated['user_id'] = Auth::id();
         $validated['nb_vues'] = 0;
         $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0; // Checkbox
 
-        // 5. Création de l'article
         Article::create($validated);
 
-        // 6. Redirection
         return redirect()->route('accueil')->with('success', 'Article créé avec succès !');
+    }
+
+
+    public function edit($id)
+    {
+        $article = Article::findOrFail($id);
+
+
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
+
+        return view('articles.edit', compact('article', 'rythmes', 'accessibilites', 'conclusions'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $article = Article::findOrFail($id);
+
+        $validated = $request->validate([
+            'titre' => 'required|string|max:255',
+            'resume' => 'required|string',
+            'texte' => 'required|string',
+            'image' => 'nullable|image|max:2048',
+            'media' => 'nullable|file|max:10240',
+            'rythme_id' => 'required|exists:rythmes,id',
+            'accessibilite_id' => 'required|exists:accessibilites,id',
+            'conclusion_id' => 'required|exists:conclusions,id',
+        ]);
+
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('articles/images', 'public');
+            $validated['image'] = '/storage/' . $path;
+        } else {
+            unset($validated['image']);
+        }
+
+        if ($request->hasFile('media')) {
+            $path = $request->file('media')->store('articles/medias', 'public');
+            $validated['media'] = '/storage/' . $path;
+        } else {
+            unset($validated['media']);
+        }
+
+        $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
+
+        $article->update($validated);
+
+        return redirect()->route('articles.show', $article)->with('success', 'Article modifié avec succès !');
     }
     public function rythme(Rythme $rythme)
     {
