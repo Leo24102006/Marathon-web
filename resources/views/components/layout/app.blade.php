@@ -1,24 +1,36 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+<html>
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta charset="UTF-8">
+    <title>{{isset($title) ? $title : "Page en cours"}}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>{{ config('app.name', 'LenSymphony') }}</title>
-
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+@vite(["resources/css/normalize.css", 'resources/css/app.css', 'resources/js/app.js'])
 </head>
+<body>
+<header>Ma super application</header>
+<nav>
+    <a href="{{route('accueil')}}">Accueil</a>
+    <a href="{{route('test-vite')}}">Test Vite</a>
+    <a href="{{ route('contact') }}">Contact</a>
 
-<body class="font-sans bg-black text-white min-h-screen flex flex-col justify-between">
+    @auth
+        {{Auth::user()->name}}
+        <a href="{{route("logout")}}"
+           onclick="document.getElementById('logout').submit(); return false;">Logout</a>
+        <form id="logout" action="{{route("logout")}}" method="post">
+            @csrf
+        </form>
+    @else
+        <a href="{{route("login")}}">Login</a>
+        <a href="{{route("register")}}">Register</a>
+    @endauth
+</nav>
 
-<x-header />
-
-<main class="flex-grow container mx-auto px-4 py-8">
+<main>
     {{ $slot }}
 </main>
 
-<x-footer />
-
+<footer>IUT de Lens</footer>
 </body>
 </html>

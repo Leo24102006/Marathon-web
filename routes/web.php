@@ -7,17 +7,22 @@ use App\Http\Controllers\ArticleController; // Important
 // Route Accueil
 Route::get('/', [ArticleController::class, 'home'])->name("accueil");
 
-// Route Détail d'un article (Celle qui causait l'erreur 500)
-Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
+Route::get('/', function () {
+    return view('welcome');
+})->name("accueil");
 
 // Autres pages statiques
 Route::get('/contact', function () {
     return view('contact');
 })->name("contact");
 
-Route::get('/about', function () {
-    return view('about');
-});
+Route::get('/test-vite', function () {
+    return view('test-vite');
+})->name("test-vite");
+
+Route::get('/home', function () {
+    return view('home');
+})->name("home");
 
 // Authentification
 Route::view('/login', 'auth.login')->name('login');
