@@ -1,67 +1,99 @@
+<<<<<<< HEAD
 <x-layout.app>
+<link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
+<video autoplay muted loop playsinline class="video-bg">
+  <source src="videos/danse.mp4" type="video/mp4">
+  Ton navigateur ne supporte pas la vidéo.
+</video>
 
-    <form action="{{ route('accueil') }}" method="GET"
-          style="margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; background-color: #f9f9f9; border-radius: 8px; display: flex; gap: 15px; align-items: flex-end;">
+<p class="grandtitre1">"SKA MAKES YOU DANCE,</p>
+<p class="grandtitre2">BUT IT ALSO MAKES YOU THINK."</p>
+<p class="grandtitre3">"SKA MAKES YOU DANCE,</p>
+<p class="grandtitre4">BUT IT ALSO MAKES YOU THINK."</p>
+<p class="grandtitre5">NEVILLE STAPLE, THE SPECIALS</p>
+<p class="grandtitre6">NEVILLE STAPLE, THE SPECIALS</p>
 
-        <div>
-            <label style="font-weight: bold; font-size: 0.9em;">Genre :</label><br>
-            <select name="rythme_id" onchange="this.form.submit()" style="padding: 5px;">
-                <option value="">-- Tous --</option>
-                @foreach($rythmes as $r)
-                    <option value="{{ $r->id }}"
-                            {{ request('rythme_id') == $r->id ? 'selected' : '' }}>
-                        {{ $r->texte }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
+=======
+<x-layout.app title="Accueil">
 
-        <div>
-            <label style="font-weight: bold; font-size: 0.9em;">Accessibilité :</label><br>
-            <select name="accessibilite_id" onchange="this.form.submit()" style="padding: 5px;">
-                <option value="">-- Tous --</option>
-                @foreach($accessibilites as $a)
-                    <option value="{{ $a->id }}"
-                            {{ request('accessibilite_id') == $a->id ? 'selected' : '' }}>
-                        {{ $a->texte }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
+    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
+>>>>>>> ce089e8ec0175414193ddc1fbf1793b46f1a07a1
 
-        <div>
-            <label style="font-weight: bold; font-size: 0.9em;">Avis :</label><br>
-            <select name="conclusion_id" onchange="this.form.submit()" style="padding: 5px;">
-                <option value="">-- Tous --</option>
-                @foreach($conclusions as $c)
-                    <option value="{{ $c->id }}"
-                            {{ request('conclusion_id') == $c->id ? 'selected' : '' }}>
-                        {{ $c->texte }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
+        <label>Filtrer par :</label>
 
-        <div style="margin-bottom: 2px;">
-            <a href="{{ route('accueil') }}" style="color: #d9534f; text-decoration: none; font-weight: bold;">
-                ✕ Réinitialiser
-            </a>
-        </div>
+        <select onchange="window.location.href=this.value">
+            <option value="{{ route('accueil') }}">-- Tous les genres --</option>
+            @foreach($rythmes as $r)
+                <option value="{{ route('articles.rythme', $r->id) }}">
+                    {{ $r->texte }}
+                </option>
+            @endforeach
+        </select>
 
-    </form>
+        <select onchange="window.location.href=this.value">
+            <option value="{{ route('accueil') }}">-- Accessibilité --</option>
+            @foreach($accessibilites as $a)
+                <option value="{{ route('articles.accessibilite', $a->id) }}">
+                    {{ $a->texte }}
+                </option>
+            @endforeach
+        </select>
 
-    <h2 style="margin-top: 30px; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px;">
-        Les plus récents
-    </h2>
+        <select onchange="window.location.href=this.value">
+            <option value="{{ route('accueil') }}">-- Avis --</option>
+            @foreach($conclusions as $c)
+                <option value="{{ route('articles.conclusion', $c->id) }}">
+                    {{ $c->texte }}
+                </option>
+            @endforeach
+        </select>
+
+        <a href="{{ route('accueil') }}">Réinitialiser</a>
+    </div>
+
+    <hr>
 
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+
         @forelse($articles as $article)
-            <x-article-card :article="$article" />
-        @empty
-            <div style="grid-column: 1 / -1; text-align: center; color: gray; padding: 20px;">
-                <p>Aucun article ne correspond à vos critères de recherche.</p>
+
+            <div style="border: 1px solid black; padding: 10px;">
+
+                @if($article->image)
+                    <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}" style="width: 100%;">
+                @endif
+
+                <h3>
+                    <a href="{{ route('articles.show', $article) }}">
+                        {{ $article->titre }}
+                    </a>
+                </h3>
+
+                <p>
+                    {{ Str::limit($article->resume, 100) }}
+                </p>
+
+                <p>
+                    <small>
+                        Par
+                        @if($article->user)
+                            <a href="{{ route('users.show', $article->user) }}">
+                                {{ $article->user->name }}
+                            </a>
+                        @else
+                            Inconnu
+                        @endif
+                    </small>
+                </p>
+
+                <a href="{{ route('articles.show', $article) }}">Lire la suite</a>
+
             </div>
+
+        @empty
+            <p>Aucun article ne correspond à votre recherche.</p>
         @endforelse
+
     </div>
 
 </x-layout.app>
