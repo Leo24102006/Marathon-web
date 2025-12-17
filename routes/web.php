@@ -5,12 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 use App\Models\Article;
 
-// Route Accueil
 Route::get('/', [ArticleController::class, 'home'])->name("accueil");
 
-Route::get('/', function () {
-    return view('welcome');
-})->name("accueil");
 
 // Autres pages statiques
 Route::get('/contact', function () {
@@ -28,3 +24,5 @@ Route::get('/home', function () {
 // Authentification
 Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
+Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
+Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
