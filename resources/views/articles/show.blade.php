@@ -29,7 +29,6 @@
 
     <h3>Caractéristiques</h3>
     <ul>
-        {{-- ICI C'EST IMPORTANT : On utilise ->texte car c'est le nom de la colonne dans votre base de données --}}
         <li><strong>Rythme :</strong> {{ $article->rythme->texte ?? 'Non défini' }}</li>
         <li><strong>Accessibilité :</strong> {{ $article->accessibilite->texte ?? 'Non défini' }}</li>
         <li><strong>Conclusion :</strong> {{ $article->conclusion->texte ?? 'Non défini' }}</li>
