@@ -7,20 +7,40 @@
         <img src="{{ asset($article->image) }}" alt="Image de {{ $article->titre }}" width="200">
 
         <h3>{{ $article->titre }}</h3>
-
-        <p>
-            <strong>Rythme :</strong> {{ $article->rythme->nom ?? 'Non défini' }} <br>
-            <strong>Accessibilité :</strong> {{ $article->accessibilite->nom ?? 'Non défini' }} <br>
-            <strong>Conclusion :</strong> {{ $article->conclusion->nom ?? 'Non défini' }}
-        </p>
-
-        <p>{{ $article->resume }}</p>
-
-        <small>
-            Publié le {{ $article->created_at->format('d/m/Y') }}
-            par {{ $article->user->name ?? 'Inconnu' }}
-            — {{ $article->nb_vues }} vues
-        </small>
     </a>
+
+        <ul>
+            <li>
+                <strong>Rythme :</strong>
+                {{ $article->rythme->texte ?? 'Non défini' }}
+            </li>
+
+            <li>
+                <strong>Accessibilité :</strong>
+                {{ $article->accessibilite->texte ?? 'Non défini' }}
+            </li>
+
+            <li>
+                <strong>Conclusion :</strong>
+                {{ $article->conclusion->texte ?? 'Non défini' }}
+            </li>
+        </ul>
+
+    <p><strong>Résumé :</strong> {{ $article->resume }}</p>
+
+    <small>
+        Publié le {{ $article->created_at->format('d/m/Y') }}
+        par
+
+        @if($article->user)
+            <a href="{{ route('users.show', $article->user) }}">
+                {{ $article->user->name }}
+            </a>
+        @else
+            Inconnu
+        @endif
+
+        — {{ $article->nb_vues }} vues
+    </small>
 </div>
 </div>

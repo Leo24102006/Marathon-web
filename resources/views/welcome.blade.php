@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <x-layout.app>
 <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
 <video autoplay muted loop playsinline class="video-bg">
@@ -12,15 +13,20 @@
 <p class="grandtitre5">NEVILLE STAPLE, THE SPECIALS</p>
 <p class="grandtitre6">NEVILLE STAPLE, THE SPECIALS</p>
 
+=======
+<x-layout.app title="Accueil">
 
-    <div style="margin-bottom: 20px; padding: 10px; border: 1px solid #ddd;">
+    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
+>>>>>>> ce089e8ec0175414193ddc1fbf1793b46f1a07a1
+
         <label>Filtrer par :</label>
 
         <select onchange="window.location.href=this.value">
             <option value="{{ route('accueil') }}">-- Tous les genres --</option>
             @foreach($rythmes as $r)
                 <option value="{{ route('articles.rythme', $r->id) }}">
-                    {{ $r->texte }} </option>
+                    {{ $r->texte }}
+                </option>
             @endforeach
         </select>
 
@@ -28,7 +34,8 @@
             <option value="{{ route('accueil') }}">-- Accessibilité --</option>
             @foreach($accessibilites as $a)
                 <option value="{{ route('articles.accessibilite', $a->id) }}">
-                    {{ $a->texte }} </option>
+                    {{ $a->texte }}
+                </option>
             @endforeach
         </select>
 
@@ -36,19 +43,57 @@
             <option value="{{ route('accueil') }}">-- Avis --</option>
             @foreach($conclusions as $c)
                 <option value="{{ route('articles.conclusion', $c->id) }}">
-                    {{ $c->texte }} </option>
+                    {{ $c->texte }}
+                </option>
             @endforeach
         </select>
 
-        <a href="{{ route('accueil') }}" style="margin-left: 10px; color: red;">Réinitialiser</a>
+        <a href="{{ route('accueil') }}">Réinitialiser</a>
     </div>
 
+    <hr>
+
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+
         @forelse($articles as $article)
-            <x-article-card :article="$article" />
+
+            <div style="border: 1px solid black; padding: 10px;">
+
+                @if($article->image)
+                    <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}" style="width: 100%;">
+                @endif
+
+                <h3>
+                    <a href="{{ route('articles.show', $article) }}">
+                        {{ $article->titre }}
+                    </a>
+                </h3>
+
+                <p>
+                    {{ Str::limit($article->resume, 100) }}
+                </p>
+
+                <p>
+                    <small>
+                        Par
+                        @if($article->user)
+                            <a href="{{ route('users.show', $article->user) }}">
+                                {{ $article->user->name }}
+                            </a>
+                        @else
+                            Inconnu
+                        @endif
+                    </small>
+                </p>
+
+                <a href="{{ route('articles.show', $article) }}">Lire la suite</a>
+
+            </div>
+
         @empty
-            <p>Aucun article.</p>
+            <p>Aucun article ne correspond à votre recherche.</p>
         @endforelse
+
     </div>
 
 </x-layout.app>
