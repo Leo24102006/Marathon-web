@@ -12,7 +12,7 @@
 <nav>
     <a href="{{route('accueil')}}">Accueil</a>
     <a href="{{route('test-vite')}}">Test Vite</a>
-    <a href="#">Contact</a>
+    <a href="{{ route('contact') }}">Contact</a>
 
     @auth
         {{Auth::user()->name}}
@@ -28,7 +28,7 @@
 </nav>
 
 <main>
-    @yield("contenu")
+    {{ $slot }}
 </main>
 
 <footer>IUT de Lens</footer>
