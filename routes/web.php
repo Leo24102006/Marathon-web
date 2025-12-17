@@ -1,47 +1,48 @@
 <?php
 
+use App\Http\Controllers\ProfilController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\ProfilController;
 
-// Route Accueil
+// --------------------------------------------------------------------------
+// 1. PAGES PUBLIQUES (Accessibles à tout le monde)
+// --------------------------------------------------------------------------
+
+// Accueil
 Route::get('/', [ArticleController::class, 'home'])->name("accueil");
 
+// Pages statiques
+Route::get('/contact', function () { return view('contact'); })->name("contact");
+Route::get('/home', function () { return view('home'); })->name("home");
+Route::get('/test-vite', function () { return view('test-vite'); })->name("test-vite");
 
-// Autres pages statiques
-Route::get('/contact', function () {
-    return view('contact');
-})->name("contact");
-
-Route::get('/test-vite', function () {
-    return view('test-vite');
-})->name("test-vite");
-
-Route::get('/home', function () {
-    return view('home');
-})->name("home");
-
-// Authentification
+// Authentification (Login / Register)
 Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
 
-// GROUPE PROTÉGÉ : Seuls les utilisateurs connectés peuvent accéder à ces pages
+// Lecture des articles
+Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
+Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
+
+
+// --------------------------------------------------------------------------
+// 2. ESPACE MEMBRE (Nécessite d'être connecté)
+// --------------------------------------------------------------------------
+
 Route::middleware(['auth'])->group(function () {
+
+    // --- CRÉATION ---
+    // Affiche le formulaire
     Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
+    // Enregistre les données
     Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
-});
 
-// Routes publiques (accessibles à tous)
-Route::resource('articles', ArticleController::class)->only(['index', 'show']);
-// OU SI VOUS UTILISEZ LA MÉTHODE MANUELLE :
-// Route::get('/', [ArticleController::class, 'home'])->name("accueil");
-// Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');rce('articles', ArticleController::class);
-Route::middleware('auth')->group(function () {
+    // --- MODIFICATION (C'est ce qui vous manquait) ---
+    // Affiche le formulaire de modification
+    Route::get('/articles/{id}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
+    // Enregistre la mise à jour (PUT)
+    Route::put('/articles/{id}', [ArticleController::class, 'update'])->name('articles.update');
     Route::get('/profil', [ProfilController::class, 'index'])->name('profil.index');
-
-    Route::get('/profil/edit', [ProfilController::class, 'edit'])->name('profil.edit');
-
-    Route::patch('/profil', [ProfilController::class, 'update'])->name('profil.update');
 });
