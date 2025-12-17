@@ -2,12 +2,15 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ArticleController;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\ProfilController;
+
+// Route Accueil
+Route::get('/', [ArticleController::class, 'home'])->name("accueil");
 
 
-Route::get('/', function () {
-    return view('welcome');
-})->name("accueil");
-
+// Autres pages statiques
 Route::get('/contact', function () {
     return view('contact');
 })->name("contact");
@@ -20,4 +23,32 @@ Route::get('/home', function () {
     return view('home');
 })->name("home");
 
+// Authentification
+Route::view('/login', 'auth.login')->name('login');
+Route::view('/register', 'auth.register')->name('register');
 
+// GROUPE PROTÉGÉ : Seuls les utilisateurs connectés peuvent accéder à ces pages
+Route::middleware(['auth'])->group(function () {
+    Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
+    Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
+});
+
+
+Route::get('/rythme/{rythme}', [ArticleController::class, 'rythme'])
+    ->name('articles.rythme');
+
+Route::get('/accessibilite/{accessibilite}', [ArticleController::class, 'accessibilite'])
+    ->name('articles.accessibilite');
+
+Route::get('/conclusion/{conclusion}', [ArticleController::class, 'conclusion'])
+    ->name('articles.conclusion');
+
+
+Route::resource('articles', ArticleController::class)->only(['index', 'show']);
+Route::middleware('auth')->group(function () {
+    Route::get('/profil', [ProfilController::class, 'index'])->name('profil.index');
+
+    Route::get('/profil/edit', [ProfilController::class, 'edit'])->name('profil.edit');
+
+    Route::patch('/profil', [ProfilController::class, 'update'])->name('profil.update');
+});
