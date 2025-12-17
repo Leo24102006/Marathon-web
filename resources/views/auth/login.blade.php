@@ -1,5 +1,4 @@
-@extends("components.layout.app")
-
+<x-layout.guest title="Connexion">
 @section('contenu')
 
     <form action="{{route("login")}}" method="post">
@@ -10,3 +9,4 @@
         <input type="submit"/><br/>
     </form>
 @endsection
+</x-layout.guest>
