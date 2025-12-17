@@ -4,22 +4,24 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+font-family: "poster-cut-neue", sans-serif;
 }
 
 /* Header area: checker stripe (first img), centered logo (second img), nav at right */
 .entete {
-    position: relative;
+    z-index: 10000;
+    position: fixed;
     width: 100%;
     min-height: 130px;
     background: #ffffff; /* blanc de départ */
     overflow: visible;
     background: linear-gradient(
             to bottom,
-            rgb(169, 169, 169) 0%,
-            rgba(255, 255, 255, 0) 100%
+            rgb(160, 160, 160) 0%,
+            rgba(240, 240, 240, 0) 100%
     );
 }
+
 
 
 
@@ -66,7 +68,12 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     font-size: 14px;
-    transform: translateY(400%);
+    transform: translateY(350%);
+    text-shadow:
+    -0.5px -0.5px 0 #fff,
+     0.5px -0.5px 0 #fff,
+    -0.5px  0.5px 0 #fff,
+     0.5px  0.5px 0 #fff;
 
 }
 
@@ -102,4 +109,62 @@ footer h4 {
 footer img {
     height: 40px;
     width: auto;
+}
+
+
+/* Accueil page main content */
+
+.video-bg {
+   
+  width: 100%;
+  height: 600px;   /* 👈 ajuste ici */
+  object-fit: cover;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.grandtitre1{
+    position: absolute;
+    transform: translateY(-200px) translateX(50px);
+    color: rgb(0, 0, 0);
+    font-size: 330%;
+}
+
+.grandtitre2{
+    position: absolute;
+    transform: translateY(-140px) translateX(300px);
+    color: rgb(0, 0, 0);
+    font-size: 330%;
+  
+}
+
+.grandtitre3{
+    position: absolute;
+    transform: translateY(-202px) translateX(52px);
+    color: rgb(255, 255, 255);
+    font-size: 330%;
+}
+
+.grandtitre4{
+    position: absolute;
+    transform: translateY(-142px) translateX(302px);
+    color: rgb(255, 254, 254);
+    font-size: 330%;
+  
+}
+
+.grandtitre5{
+    position: absolute;
+    transform: translateY(-70px) translateX(900px) rotate(-5deg);
+    color: #000000;
+    font-size: 150%;
+}
+
+.grandtitre6{
+    position: absolute;
+    transform: translateY(-72px) translateX(902px) rotate(-5deg);
+    color: rgb(255, 255, 255);
+    font-size: 150%;
 }

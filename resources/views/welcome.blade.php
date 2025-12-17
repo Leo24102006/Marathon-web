@@ -1,4 +1,17 @@
 <x-layout.app>
+<link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
+<video autoplay muted loop playsinline class="video-bg">
+  <source src="videos/danse.mp4" type="video/mp4">
+  Ton navigateur ne supporte pas la vidéo.
+</video>
+
+<p class="grandtitre1">"SKA MAKES YOU DANCE,</p>
+<p class="grandtitre2">BUT IT ALSO MAKES YOU THINK."</p>
+<p class="grandtitre3">"SKA MAKES YOU DANCE,</p>
+<p class="grandtitre4">BUT IT ALSO MAKES YOU THINK."</p>
+<p class="grandtitre5">NEVILLE STAPLE, THE SPECIALS</p>
+<p class="grandtitre6">NEVILLE STAPLE, THE SPECIALS</p>
+
 
     <div style="margin-bottom: 20px; padding: 10px; border: 1px solid #ddd;">
         <label>Filtrer par :</label>
