@@ -3,15 +3,28 @@
 <div class="article-card">
 <div>
     <a href="{{ route('articles.show', $article) }}">
+
         <img src="{{ asset($article->image) }}" alt="Image de {{ $article->titre }}" width="200">
+
         <h3>{{ $article->titre }}</h3>
     </a>
 
-    <p>
-        <strong>Rythme :</strong> {{ $article->rythme->nom ?? 'Non défini' }} <br>
-        <strong>Accessibilité :</strong> {{ $article->accessibilite->nom ?? 'Non défini' }} <br>
-        <strong>Conclusion :</strong> {{ $article->conclusion->nom ?? 'Non défini' }}
-    </p>
+        <ul>
+            <li>
+                <strong>Rythme :</strong>
+                {{ $article->rythme->texte ?? 'Non défini' }}
+            </li>
+
+            <li>
+                <strong>Accessibilité :</strong>
+                {{ $article->accessibilite->texte ?? 'Non défini' }}
+            </li>
+
+            <li>
+                <strong>Conclusion :</strong>
+                {{ $article->conclusion->texte ?? 'Non défini' }}
+            </li>
+        </ul>
 
     <p><strong>Résumé :</strong> {{ $article->resume }}</p>
 

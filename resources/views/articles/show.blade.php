@@ -1,63 +1,68 @@
-<x-layout.app :title="$article->titre">
+<x-layout.app>
 
-    <div>
-        <a href="{{ route('articles.index') }}">← Retour à la liste</a>
-    </div>
+    <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
 
     <hr>
 
-    <div>
-        <h1>{{ $article->titre }}</h1>
+    <h1>{{ $article->titre }}</h1>
 
-        @if($article->image)
-            <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}" style="max-width: 100%; height: auto;">
+    <div>
+        <img src="{{ asset($article->image) }}" alt="Image de {{ $article->titre }}" width="400">
+    </div>
+
+    <p>
+        <strong>Publié le :</strong> {{ $article->created_at->format('d/m/Y') }} <br>
+        <strong>Créé par :</strong> {{ $article->user->name ?? 'Inconnu' }} <br>
+        <span style="color: red; font-weight: bold;">{{ $article->nb_vues }} vues</span>
+    </p>
+
+    <p>
+        <strong>Statut :</strong>
+        @if($article->en_ligne)
+            Public
+        @else
+            Privé / Brouillon
         @endif
-
-        <p>
-            <em>
-                Publié le {{ $article->created_at->format('d/m/Y') }}
-                par
-                @if($article->user)
-                    <a href="{{ route('users.show', $article->user) }}">
-                        {{ $article->user->name }}
-                    </a>
-                @else
-                    Inconnu
-                @endif
-            </em>
-            <br>
-            <span>Nombre de vues : {{ $article->nb_vues }}</span>
-        </p>
-    </div>
+    </p>
 
     <hr>
 
-    <div >
-        <h3>Informations</h3>
-        <ul>
-            <li><strong>Rythme :</strong> {{ $article->rythme->nom ?? 'Non défini' }}</li>
-            <li><strong>Accessibilité :</strong> {{ $article->accessibilite->nom ?? 'Non défini' }}</li>
-            <li><strong>Conclusion :</strong> {{ $article->conclusion->nom ?? 'Non défini' }}</li>
-        </ul>
-    </div>
+    <h3>Caractéristiques</h3>
+    <ul>
+        <li><strong>Rythme :</strong> {{ $article->rythme->texte ?? 'Non défini' }}</li>
+        <li><strong>Accessibilité :</strong> {{ $article->accessibilite->texte ?? 'Non défini' }}</li>
+        <li><strong>Conclusion :</strong> {{ $article->conclusion->texte ?? 'Non défini' }}</li>
+    </ul>
+
+    <hr>
+
+    <h3>Résumé</h3>
+    <p>
+        {{ $article->resume }}
+    </p>
+
+    <h3>Contenu</h3>
+    <div style="white-space: pre-wrap; border: 1px solid #ccc; padding: 10px;">{{ $article->texte }}</div>
 
     <br>
 
-    <div>
-        <h3>Résumé</h3>
-        <p>{{ $article->resume }}</p>
-
-        <h3>Contenu</h3>
-        <div style="line-height: 1.6;">
-            {!! nl2br(e($article->contenu)) !!}
-        </div>
+    <div style="background-color: #eee; padding: 10px;">
+        <strong>Fichier joint (Partition/Audio) :</strong> <br>
+        <a href="{{ asset($article->media) }}" target="_blank">
+            [Télécharger / Voir le fichier]
+        </a>
     </div>
 
     <hr>
 
-    <div>
-        <h4>Commentaires</h4>
-        <p><em>(Zone de commentaires à implémenter)</em></p>
-    </div>
+    @auth
+        <div style="margin-top: 20px; padding: 15px;">
+            <a href="{{ route('articles.edit', $article->id) }}">
+                <button>Modifier cet article</button>
+            </a>
+        </div>
+    @else
+        <p><em>Connectez-vous pour modifier cet article.</em></p>
+    @endauth
 
 </x-layout.app>
