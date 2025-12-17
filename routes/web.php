@@ -21,8 +21,8 @@ Route::get('/test-vite', function () {
 })->name("test-vite");
 
 Route::get('/home', function () {
-    return view('home');
-})->name("home");
+    return redirect()->route('profil.index');
+})->name('home');
 
 // Authentification
 Route::view('/login', 'auth.login')->name('login');
