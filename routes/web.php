@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\UserController;
 
 // Route Accueil
 Route::get('/', [ArticleController::class, 'home'])->name("accueil");
@@ -20,8 +21,8 @@ Route::get('/test-vite', function () {
 })->name("test-vite");
 
 Route::get('/home', function () {
-    return view('home');
-})->name("home");
+    return redirect()->route('profil.index');
+})->name('home');
 
 // Authentification
 Route::view('/login', 'auth.login')->name('login');
@@ -45,6 +46,16 @@ Route::get('/conclusion/{conclusion}', [ArticleController::class, 'conclusion'])
 
 
 Route::resource('articles', ArticleController::class)->only(['index', 'show']);
+// OU SI VOUS UTILISEZ LA MÉTHODE MANUELLE :
+// Route::get('/', [ArticleController::class, 'home'])->name("accueil");
+// Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');rce('articles', ArticleController::class);
+
+Route::get('/user/{user}', [UserController::class, 'show'])->name('users.show');
+
+Route::post('/user/{user}/follow', [UserController::class, 'toggleFollow'])
+    ->middleware('auth')
+    ->name('users.follow');
+
 Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfilController::class, 'index'])->name('profil.index');
 
