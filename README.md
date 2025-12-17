@@ -1,6 +1,6 @@
 ## Blog sur la musique
 
-Groupe test but25_groupe16
+Groupe but25_groupe16
 
 ## Version initiale
 
