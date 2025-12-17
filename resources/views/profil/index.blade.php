@@ -25,9 +25,9 @@
     <h2>Mes Statistiques</h2>
     <ul>
         <li>Articles publiés : {{ $user->mesArticles->count() }}</li>
-        <li>J'aime donnés : {{ $user->likes->count() }}</li>
-        <li>Abonnements (je suis) : {{ $user->suivis->count() }}</li>
-        <li>Abonnés (ils me suivent) : {{ $user->suiveurs->count() }}</li>
+        <li>Likes: {{ $user->likes->count() }}</li>
+        <li>Abonnements : {{ $user->suivis->count() }}</li>
+        <li>Abonnés : {{ $user->suiveurs->count() }}</li>
     </ul>
 
     <hr>
@@ -35,7 +35,7 @@
     <h2>Mes Articles</h2>
 
     @if($user->mesArticles->count() > 0)
-        <table border="1" cellpadding="5">
+        <table>
             <thead>
             <tr>
                 <th>Titre</th>
