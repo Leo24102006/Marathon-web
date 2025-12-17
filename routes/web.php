@@ -2,7 +2,9 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ArticleController; // Important
+use App\Http\Controllers\ArticleController;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\ProfilController;
 
 // Route Accueil
 Route::get('/', [ArticleController::class, 'home'])->name("accueil");
@@ -29,3 +31,10 @@ Route::get('/articles', [ArticleController::class, 'index'])->name('articles.ind
 
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
 
+Route::middleware('auth')->group(function () {
+    Route::get('/profil', [ProfilController::class, 'index'])->name('profil.index');
+
+    Route::get('/profil/edit', [ProfilController::class, 'edit'])->name('profil.edit');
+
+    Route::patch('/profil', [ProfilController::class, 'update'])->name('profil.update');
+});
