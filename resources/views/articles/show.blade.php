@@ -1,4 +1,7 @@
+<a href="{{ route('articles.index') }}">Retour à la liste</a>
+
 <h1>{{ $article->titre }}</h1>
-<p>
-    Cet article a été vu {{ $article->nb_vues }} fois.
+
+<p style="color: red; font-weight: bold;">
+    Nombre de vues : {{ $article->nb_vues }}
 </p>
