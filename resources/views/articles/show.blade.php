@@ -29,23 +29,12 @@
 
     <h3>Caractéristiques</h3>
     <ul>
-        {{-- On utilise ->texte au lieu de ->nom car c'est le nom de la colonne dans vos migrations --}}
-
-        <li>
-            <strong>Rythme :</strong>
-            {{ $article->rythme->texte ?? 'Non défini' }}
-        </li>
-
-        <li>
-            <strong>Accessibilité :</strong>
-            {{ $article->accessibilite->texte ?? 'Non défini' }}
-        </li>
-
-        <li>
-            <strong>Conclusion :</strong>
-            {{ $article->conclusion->texte ?? 'Non défini' }}
-        </li>
+        {{-- ICI C'EST IMPORTANT : On utilise ->texte car c'est le nom de la colonne dans votre base de données --}}
+        <li><strong>Rythme :</strong> {{ $article->rythme->texte ?? 'Non défini' }}</li>
+        <li><strong>Accessibilité :</strong> {{ $article->accessibilite->texte ?? 'Non défini' }}</li>
+        <li><strong>Conclusion :</strong> {{ $article->conclusion->texte ?? 'Non défini' }}</li>
     </ul>
+
     <hr>
 
     <h3>Résumé</h3>
@@ -54,7 +43,6 @@
     </p>
 
     <h3>Contenu</h3>
-    {{-- 'white-space: pre-wrap' garde les sauts de ligne que l'utilisateur a écrits --}}
     <div style="white-space: pre-wrap; border: 1px solid #ccc; padding: 10px;">{{ $article->texte }}</div>
 
     <br>
@@ -70,7 +58,6 @@
 
     @auth
         <div style="margin-top: 20px; padding: 15px;">
-
             <a href="{{ route('articles.edit', $article->id) }}">
                 <button>Modifier cet article</button>
             </a>
