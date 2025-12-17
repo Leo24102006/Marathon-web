@@ -2,12 +2,12 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ArticleController;
-use App\Models\Article;
+use App\Http\Controllers\ArticleController; // Important
 
 
 // Route Accueil
 Route::get('/', [ArticleController::class, 'home'])->name("accueil");
+
 
 // Autres pages statiques
 Route::get('/contact', function () {

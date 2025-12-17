@@ -3,11 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
-use App\Models\Rythme;
-use App\Models\Accessibilite;
-use App\Models\Conclusion;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class ArticleController extends Controller
@@ -24,20 +20,17 @@ class ArticleController extends Controller
 
         return view('welcome', compact('articles'));
     }
-
-    // Affiche la liste complète
     public function index()
     {
         $articles = Article::all();
-        return view('articles.index', compact('articles'));
+
+        return view('welcome', ['articles' => $articles]);
     }
 
-    // Affiche un article seul
+    // Affiche un article seul (C'est cette méthode qui manquait pour le lien)
     public function show($id)
     {
         $article = Article::findOrFail($id);
-
-        // On incrémente le compteur de vues à chaque visite
         $article->increment('nb_vues');
 
         return view('articles.show', compact('article'));
