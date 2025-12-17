@@ -3,7 +3,7 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController; // Important
-
+use App\Models\Rythme;
 // Route Accueil
 Route::get('/', [ArticleController::class, 'home'])->name("accueil");
 
@@ -29,3 +29,11 @@ Route::get('/articles', [ArticleController::class, 'index'])->name('articles.ind
 
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
 
+Route::get('/rythme/{rythme}', [ArticleController::class, 'rythme'])
+    ->name('articles.rythme');
+
+Route::get('/accessibilite/{accessibilite}', [ArticleController::class, 'accessibilite'])
+    ->name('articles.accessibilite');
+
+Route::get('/conclusion/{conclusion}', [ArticleController::class, 'conclusion'])
+    ->name('articles.conclusion');

@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Accessibilite;
 use App\Models\Article;
+use App\Models\Conclusion;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use App\Models\Rythme;
 
 class ArticleController extends Controller
 {
@@ -34,5 +37,26 @@ class ArticleController extends Controller
         $article->increment('nb_vues');
 
         return view('articles.show', compact('article'));
+    }
+    public function rythme(Rythme $rythme)
+    {
+        return view('welcome', [
+            'articles' => $rythme->articles,
+            'title' => 'Genre : ' . $rythme->nom
+        ]);
+    }
+    public function accessibilite(Accessibilite $accessibilite)
+    {
+        return view('welcome', [
+            'articles' => $accessibilite->articles,
+            'title' => 'Accessibilité : ' . $accessibilite->nom
+        ]);
+    }
+    public function conclusion(Conclusion $conclusion)
+    {
+        return view('welcome', [
+            'articles' => $conclusion->articles,
+            'title' => 'Conclusion : ' . $conclusion->nom
+        ]);
     }
 }
