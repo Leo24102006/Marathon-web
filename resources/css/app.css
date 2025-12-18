@@ -385,6 +385,79 @@ body {
     display: block; /* Supprime l'espace blanc sous l'image */
 }
 
+
+/*pres archive */
+.pres-archive {
+    display: flex;
+    justify-content: center; /* Centre horizontalement */
+    align-items: center;     /* Centre verticalement */
+    text-align: center;
+
+    /* On retire la hauteur forcée pour coller au texte */
+    padding: 20px 0; /* Juste un peu d'espace en haut et en bas pour que ça respire un peu */
+    width: 100%;
+
+    position: absolute; /* Sort du flux pour se placer librement */
+    top: 2042px;          /* Colle le texte tout en bas de l'imageé */
+}
+
+.pres-archive h3 {
+    margin: 0; /* TRÈS IMPORTANT : Enlève les marges par défaut du navigateur qui créent du vide */
+
+    /* Vos styles de texte */
+    font-size: 24px;
+    text-transform: uppercase;
+}
+/*interview*/
+
+/* --- VOS CODES EXISTANTS (NE PAS TOUCHER) --- */
+.interview {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    overflow: hidden;
+    display: block;
+}
+
+.interview a {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+}
+
+.interview img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+
+/* --- PARTIE À AJOUTER OU REMPLACER (POUR LE TEXTE) --- */
+
+.interview p {
+    position: absolute; /* Place le texte par-dessus l'image */
+    top: 0;             /* Colle le texte tout en haut */
+    left: 0;            /* Colle à gauche */
+    width: 100%;        /* Prend toute la largeur pour pouvoir centrer */
+
+    text-align: center; /* Centre le texte horizontalement */
+    padding-top: 40px;  /* Espace entre le haut de l'image et le texte */
+
+    margin: 0;          /* Enlève les marges par défaut */
+    z-index: 10;        /* S'assure que le texte est devant */
+
+    /* Style du texte */
+    color: white;
+    font-size: 50px;    /* Ajustez la taille ici */
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+
+    /* Ombre pour lisibilité */
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+}
 /*CONTACT*/
 
 
@@ -621,7 +694,7 @@ body {
     top: 0;
     left: 0;
     border-radius: 0 !important;
-    color: #fff;
+    color: #000000;
     padding: 0;
 }
 
@@ -1236,4 +1309,174 @@ hr {
 
 .blanc2 {
     height: 1px;
+}
+
+/* --- Mise en page globale --- */
+.community-wrapper {
+    max-width: 1100px;
+    margin: 0 auto 100px auto;
+    padding: 0 20px;
+    font-family: "poster-cut-neue", sans-serif;
+}
+
+.community-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.community-header h1 {
+    font-size: 3rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.community-header .highlight {
+    color: #ffffff;
+    background: #000;
+    padding: 0 10px;
+}
+
+/* --- Barre de recherche --- */
+.filters-section {
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: 8px 8px 0 #000;
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+.search-bar {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.input-wrapper {
+    flex: 2;
+    display: flex;
+    border: 2px solid #000;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+}
+
+.input-wrapper button {
+    background: #000;
+    border: none;
+    color: white;
+    padding: 0 15px;
+    cursor: pointer;
+}
+
+.select-wrapper select {
+    padding: 12px;
+    border: 2px solid #000;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.btn-reset {
+    color: #ff0000;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.users-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.user-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border: 3px solid #000;
+    padding: 20px 30px;
+    text-decoration: none;
+    color: #000;
+    transition: all 0.2s ease;
+}
+
+.user-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 #000;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-avatar {
+    width: 60px;
+    height: 60px;
+    background: #000;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+.username {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.user-date {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.user-stats {
+    display: flex;
+    gap: 40px;
+    text-align: center;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat .value {
+    font-size: 1.2rem;
+    font-weight: 900;
+}
+
+.stat .label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+.likes { color: #16a34a; }
+.dislikes { color: #dc2626; }
+
+.comments { color: #2563eb; }
+
+@media (max-width: 768px) {
+    .user-card {
+        flex-direction: column; gap: 20px; text-align: center;
+    }
+    .user-info {
+        flex-direction: column;
+    }
+    .search-bar {
+        flex-direction: column;
+    }
 }
