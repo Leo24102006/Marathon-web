@@ -14,7 +14,10 @@
 <p class="grandtitre6">NEVILLE STAPLE, THE SPECIALS</p>
 <img class="homme_gauche_mi_banniere" src="images/homme_gauche.png" alt="Homme dansant à gauche">
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 5a52150bdbeef51d93f96abf391e2c804e6f8849
     <div class="carousel">
     <div class="group">
         @foreach($articles as $article)
@@ -55,5 +58,10 @@
         </div>
     </div>
 </div>
+
+<div class="archive">
+    <img class="damier_transition" src="images/galeriearchive.png">
+
+</div> 
 
 </x-layout.app>

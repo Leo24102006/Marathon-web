@@ -122,6 +122,11 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    /* --- LES AJOUTS IMPORTANTS --- */
+    position: relative; /* Définit le cadre de référence */
+    overflow: visible;  /* Autorise l'image à dépasser du cadre */
+    margin-top: 50px;   /* Optionnel : laisse de la place au dessus pour la tête du perso */
 }
 
 footer p {
@@ -142,6 +147,19 @@ footer img {
     width: auto;
 }
 
+.persofooter {
+    position: absolute; /* Sort du flux pour se placer librement */
+    bottom: 20%;          /* Colle les pieds du perso tout en bas du footer */
+    transform: translateX(-50%); /* ...et on le centre parfaitement */
+    left: 70%;
+
+    /* TAILLE : Doit être plus grand que la hauteur du footer pour dépasser */
+    height: 150px !important; /* !important écrase le "40px" général */
+    width: auto;
+
+    z-index: 10; /* S'assure qu'il passe devant le fond noir */
+    pointer-events: none; /* Optionnel : permet de cliquer à travers l'image si elle gêne */
+}
 
 /* Accueil page main content */
 
@@ -347,12 +365,25 @@ body {
 }
 
 
+/*archives*/
 
+.archive {
+    /* Espace au-dessus de l'élément */
+    margin-top: 20px; /* Ajustez cette valeur pour plus ou moins d'espace (ex: 30px, 1.5rem) */
 
+    /* Pour que le conteneur prenne toute la largeur et se comporte comme un bloc */
+    width: 100%;
+    display: block;
 
+}
 
-
-
+/* CSS pour l'image à l'intérieur */
+.archive img.damier_transition {
+    /* L'image prend toute la largeur de son conteneur */
+    width: 100%;
+    height: auto; /* Conserve les proportions de l'image */
+    display: block; /* Supprime l'espace blanc sous l'image */
+}
 
 /*CONTACT*/
 
@@ -451,4 +482,253 @@ body {
 .blanc {
     height: 180px;
     background-color: #fff;
+}
+
+
+/* ARTICLE */
+
+
+
+
+/* FILTRES */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #f9f9f9;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 1300px;
+}
+
+.filters select {
+    padding: 100px;
+    background-color: #171a17;
+    color: var(--couleur-texte-principal);
+    border: 1px solid var(--couleur-bordure-carte);
+    border-radius: 3px;
+}
+
+.reset-link {
+    margin-left: auto;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* GRILLE */
+/* --- VARIABLES DE COULEUR (Suggestion) --- */
+:root {
+    --couleur-fond-sombre: #171a17;
+    --couleur-texte-principal: #ffffff;
+    --couleur-accent: #ffffff;
+    --couleur-bordure-carte: #2a2a2a;
+}
+
+/* --- GLOBAL ET CONTENEUR --- */
+
+/* Applique le fond sombre pour l'ambiance */
+
+
+.articles-grid {
+    display: grid;
+    /* On garde la structure de grille à 3 colonnes, mais on ajuste le max-width si nécessaire */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* --- STYLE DE LA CARTE D'ARTICLE (Style "Image-Couverture") --- */
+
+.article-card {
+    padding: 0 !important;
+    background: var(--couleur-fond-sombre) !important;
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.article-card:hover {
+    transform: translateY(-3px);
+}
+
+/* --- IMAGE --- */
+
+.article-image {
+
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100% !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    border-radius: 0 !important;
+    color: #fff;
+    padding: 0;
+}
+
+.article-image img {
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover;
+    display: block;
+
+    filter: grayscale(70%) ;
+    transition: filter 0.5s;
+}
+
+.article-card:hover .article-image img {
+    filter: grayscale(10%) brightness(0.8) contrast(1.1);
+}
+
+
+/* --- TEXTE SUR L'IMAGE (La partie complexe) --- */
+
+.article-title,
+.article-resume,
+.read-more {
+    position: absolute;
+    z-index: 10;
+    padding: 0 15px;
+    width: 100%;
+    background: transparent !important;
+}
+
+/* Titre */
+.article-title {
+    bottom: 100px;
+    margin: 0 !important;
+    font-size: 1.8em !important;
+}
+
+.article-title a {
+    color: var(--couleur-texte-principal) !important;
+    font-weight: bold;
+    text-decoration: none !important;
+}
+
+.article-resume {
+    bottom: 50px;
+    color: var(--couleur-accent) !important;
+    font-size: 0.9em !important;
+    margin: 0 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.read-more {
+    bottom: 15px;
+    left: 15px;
+    width: auto;
+    color: var(--couleur-texte-principal) !important;
+    font-weight: bold;
+    text-decoration: underline !important;
+    font-size: 1em;
+    transition: color 0.3s;
+}
+
+.read-more:hover {
+    color: var(--couleur-accent) !important;
+}
+
+
+/* --- Styles de l'en-tête et des filtres (Ajustements pour le thème sombre) --- */
+
+.page-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--couleur-bordure-carte);
+}
+
+.btn-add {
+    background-color: #00000091 !important;
+    color: rgb(255, 255, 255) !important;
+    padding: 10px 15px !important;
+    text-decoration: none !important;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-add:hover {
+    background-color: #000000 !important;
+}
+
+.login-link {
+    color: var(--couleur-accent) !important;
+    text-decoration: underline !important;
+    font-size: 0.9em !important;
+}
+
+/* Filtres */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #242924;
+    border: 1px solid var(--couleur-bordure-carte);
+    align-items: center;
+    flex-wrap: wrap;
+    border-radius: 5px;
+}
+
+.filters select {
+    padding: 5px;
+    background-color: #171a17;
+    color: var(--couleur-texte-principal);
+    border: 1px solid var(--couleur-bordure-carte);
+    border-radius: 3px;
+}
+
+.reset-link {
+    color: #a44a3f !important;
+    margin-left: auto;
+    text-decoration: none !important;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.reset-link:hover {
+    color: #e07a5f !important;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--couleur-bordure-carte);
+    margin-bottom: 20px;
+}
+
+/* --- VIDES / PAGINATION --- */
+
+.no-articles {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 20px;
+    color: var(--couleur-texte-principal);
+    background: #242924;
+    border-radius: 5px;
+}
+
+.pagination-wrapper {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.reset-link {
+    color: #ffffff !important;
+    margin-left: auto;
+    text-decoration: none !important;
+    font-weight: bold;
+    transition: color 0.3s;
 }
