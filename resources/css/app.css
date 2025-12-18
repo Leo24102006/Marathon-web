@@ -4,22 +4,24 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "poster-cut-neue", sans-serif;
 }
 
 /* Header area: checker stripe (first img), centered logo (second img), nav at right */
 .entete {
-    position: relative;
+    z-index: 10000;
+    position: absolute;
     width: 100%;
     min-height: 130px;
     background: #ffffff; /* blanc de départ */
     overflow: visible;
     background: linear-gradient(
             to bottom,
-            rgb(169, 169, 169) 0%,
-            rgba(255, 255, 255, 0) 100%
+            rgb(160, 160, 160) 0%,
+            rgba(240, 240, 240, 0) 100%
     );
 }
+
 
 
 
@@ -66,7 +68,12 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     font-size: 14px;
-    transform: translateY(400%);
+    transform: translateY(350%);
+    text-shadow:
+    -0.5px -0.5px 0 #fff,
+     0.5px -0.5px 0 #fff,
+    -0.5px  0.5px 0 #fff,
+     0.5px  0.5px 0 #fff;
 
 }
 
@@ -103,3 +110,315 @@ footer img {
     height: 40px;
     width: auto;
 }
+
+
+/* Accueil page main content */
+
+.video-bg {
+   
+  width: 100%;
+  height: 600px;   /* 👈 ajuste ici */
+  object-fit: cover;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.grandtitre1{
+    position: absolute;
+    transform: translateY(-330%) translateX(12%);
+    color: rgb(0, 0, 0);
+    font-size: 330%;
+}
+
+.grandtitre2{
+    position: absolute;
+    transform: translateY(-220%) translateX(37%);
+    color: rgb(0, 0, 0);
+    font-size: 330%;
+  
+}
+
+.grandtitre3{
+    position: absolute;
+    transform: translateY(-330.5%) translateX(12.5%);
+    color: rgb(255, 255, 255);
+    font-size: 330%;
+}
+
+.grandtitre4{
+    position: absolute;
+    transform: translateY(-220.5%) translateX(37.5%);
+    color: rgb(255, 254, 254);
+    font-size: 330%;
+  
+}
+
+.grandtitre5{
+    position: absolute;
+    transform: translateY(-240%) translateX(250%) rotate(-5deg);
+    color: #000000;
+    font-size: 150%;
+}
+
+.grandtitre6{
+    position: absolute;
+    transform: translateY(-240.5%) translateX(250.5%) rotate(-5deg);
+    color: rgb(255, 255, 255);
+    font-size: 150%;
+    z-index: 3333;
+}
+
+.homme_gauche_mi_banniere{
+    position: absolute;
+    transform: translateY(-50%) translateX(830%);
+    height: 400px;
+}
+
+/* Carrousel */
+
+/* --- 1. Conteneur principal (La fenêtre défilante) --- */
+.carousel {
+    overflow-x: auto; 
+    scroll-snap-type: x mandatory; 
+    -ms-overflow-style: none; 
+    margin-top: 90px;
+
+}
+
+.group {
+    display: flex;
+    flex-wrap: nowrap; 
+    gap: 75px; 
+    width: fit-content; 
+    padding: 10px 0;
+    z-index: 1;
+}
+
+.carousel-item {
+    flex: 0 0 700px; 
+    overflow: hidden; 
+    
+    position: relative; 
+    
+    color: #fff; 
+    border-radius: 4px;
+    scroll-snap-align: start; 
+    padding: 0; /* Important pour que l'image colle aux bords */
+}
+
+.carousel-item img {
+    width: 100%; 
+    height: 450px; 
+    object-fit: cover; 
+    display: block;
+    filter : grayscale(70%)
+
+}
+
+.carousel-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 140px; 
+    
+    
+}
+
+:root {
+    --text-padding-x: 20px;
+}
+
+.carousel-item small {
+    position: absolute;
+    bottom: 20px; 
+    left: var(--text-padding-x);
+    right: var(--text-padding-x);
+    margin: 0;
+    z-index: 2;
+    font-size: 12px;
+    color: #ccc;
+    display: block; /* S'assurer qu'il prend toute la largeur */
+}
+.carousel-item small a {
+    color: #fff; 
+    text-decoration: none;
+}
+
+.carousel-item p {
+    position: absolute;
+    bottom: 45px; 
+    left: var(--text-padding-x);
+    right: var(--text-padding-x);
+    margin: 0;
+    z-index: 2;
+    font-size: 14px;
+    line-height: 1.2;
+    
+    /* Limiter le texte à une ou deux lignes pour éviter le chevauchement */
+    display: -webkit-box;
+    -webkit-line-clamp: 2; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.carousel-item h3 {
+    position: absolute;
+    bottom: 90px; 
+    left: var(--text-padding-x);
+    right: var(--text-padding-x);
+    margin: 0;
+    z-index: 2;
+}
+
+.carousel-item h3 a {
+    color: #ffffff; 
+    text-decoration: none;
+    font-weight: 900; 
+    font-size: 24px;
+    line-height: 1.1;
+    
+   
+}
+.ss_damier{
+    padding-top : 140px;
+
+}
+.damier_transition {
+    position: relative;
+    width: 100%;
+    z-index: 1;
+    padding-bottom: 130px;
+}
+
+/* Image de gauche */
+.homme_gauche_fin {
+    position: absolute;
+    height: 300px;
+    
+    right: 0; 
+    
+    transform: translateY(-103%) translateX(-300%);
+}
+
+
+/* Image de droite */
+.homme_droit_fin {
+    position: absolute;
+    height: 300px;
+    
+    left: 0; 
+    
+    transform: translateY(-103%) translateX(300%);
+}
+
+
+
+
+
+
+
+
+
+/*CONTACT*/
+
+
+
+/* Conteneur formulaire */
+.formulaire-contact {
+    max-width: 600px;
+    margin: 0px auto;
+    padding: 30px;
+    background: #fff;
+    color: #000;
+    border: 4px solid #000;
+    box-shadow: 8px 8px 0 #000;
+    margin-bottom: 100px;
+
+}
+
+/* Titre */
+.formulaire-contact h1 {
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    border-bottom: 4px solid #000;
+    padding-bottom: 10px;
+}
+
+/* Texte */
+.formulaire-contact p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Labels */
+.formulaire-contact label {
+    display: block;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+}
+
+/* Champs */
+.formulaire-contact input[type="email"], 
+.formulaire-contact input[type="password"], 
+.formulaire-contact input[type="text"],
+
+.formulaire-contact textarea {
+    width: 100%;
+    padding: 10px;
+    border: 3px solid #000;
+    background: #f5f5f5;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+/* Focus */
+.formulaire-contact input[type="email"], 
+.formulaire-contact input[type="password"],
+.formulaire-contact input[type="text"],
+.formulaire-contact textarea:focus {
+    background: #fff;
+    box-shadow: inset 4px 4px 0 #000;
+}
+
+/* Bouton */
+.formulaire-contact button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #000;
+    color: #fff;
+    border: 3px solid #000;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 6px 6px 0 #000;
+    transition: all 0.15s ease-in-out;
+}
+
+/* Hover */
+.formulaire-contact button:hover {
+    background: #fff;
+    color: #000;
+    box-shadow: 2px 2px 0 #000;
+    transform: translate(4px, 4px);
+}
+
+/* Espacement des champs */
+.formulaire-contact form > div {
+    margin-bottom: 15px;
+}
+
+.blanc {
+    height: 180px;
+    background-color: #fff;
+}
+
