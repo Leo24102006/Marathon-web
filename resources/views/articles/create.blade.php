@@ -10,7 +10,7 @@
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
-        </div>
+        </div>x
     @endif
 
     {{-- Formulaire --}}
