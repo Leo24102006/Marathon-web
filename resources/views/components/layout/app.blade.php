@@ -23,7 +23,8 @@
         <p>Marathon du Web - {{ date('Y') }}</p>
     </div>
 
-    <img src="{{ asset('images/logo.png') }}" alt="Logo Footer" style="opacity: 0.5;">
+    <img src="{{ asset('images/logo.png') }}" alt="Logo Footer">
+    
 </footer>
 
 </body>

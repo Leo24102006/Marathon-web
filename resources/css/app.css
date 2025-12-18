@@ -24,9 +24,6 @@
 
 
 
-
-
-
 .entete img:nth-of-type(1) {
     /* damier top strip */
     position: absolute;
@@ -61,6 +58,7 @@
     padding: 22px 28px 10px 28px;
 }
 
+/* 1. Modifiez légèrement le bloc existant pour ajouter la fluidité */
 .entete nav a {
     color: #111;
     text-decoration: none;
@@ -69,14 +67,22 @@
     text-transform: uppercase;
     font-size: 14px;
     transform: translateY(350%);
-    text-shadow:
-    -0.5px -0.5px 0 #fff,
-     0.5px -0.5px 0 #fff,
-    -0.5px  0.5px 0 #fff,
-     0.5px  0.5px 0 #fff;
-
+    
+    /* AJOUT : Permet une animation fluide de 0.3s */
+    transition: all 0.3s ease; 
 }
 
+/* 2. Ajoutez ce nouveau bloc pour l'effet au passage de la souris */
+.entete nav a:hover {
+    color: #ffffff; /* Le texte devient blanc (ou une autre couleur) */
+    
+    /* Astuce pour créer un contour noir autour des lettres */
+    text-shadow: 
+       -0.5px -0.5px 0 #111,  
+        0.5px -0.5px 0 #111,
+       -0.5px  0.5px 0 #111,
+        0.5px  0.5px 0 #111;
+}
 .entete nav a:hover {
     opacity: 0.85;
 }
@@ -84,9 +90,9 @@
 /* Layout for main and footer */
 
 footer {
-    color: #333;
+    color: #000000;
     /* Le fond est déjà gris clair dans votre HTML/environnement, mais si on voulait le forcer: */
-    background-color: #f0f0f0;
+    background-color: #000000;
     padding: 35px 40px;
     display: flex;
     justify-content: space-between;
@@ -96,7 +102,7 @@ footer {
 footer p {
     margin: 0;
     font-size: 14px;
-    color: #666;
+    color: #ffffff;
 }
 
 footer h4 {

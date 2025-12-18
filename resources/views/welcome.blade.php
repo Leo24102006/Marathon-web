@@ -88,8 +88,8 @@
     <div class = "ss_damier">
     <img class="damier_transition" src="images/damier.png">
         <div class = "assemblage_perso">
-            <img class="homme_gauche_fin" src="images/homme_gauche.png" alt="Homme dansant à gauche">
-            <img class="homme_droit_fin" src="images/homme_droit.png" alt="Homme dansant à gauche">
+            <img class="homme_gauche_fin" src="images/homme_droite.gif" alt="Homme dansant à gauche">
+            <img class="homme_droit_fin" src="images/hommegauche.gif" alt="Homme dansant à gauche">
         </div>
     </div>
 </div>

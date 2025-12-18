@@ -1,4 +1,4 @@
-<x-layout.app >
+<x-layout.app title="Connexion">
      <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
         <div class="blanc"></div>
 
@@ -26,5 +26,4 @@
         <button type="submit">Se connecter</button>
     </form>
     </div>
-
 </x-layout.app>
