@@ -122,6 +122,11 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    /* --- LES AJOUTS IMPORTANTS --- */
+    position: relative; /* Définit le cadre de référence */
+    overflow: visible;  /* Autorise l'image à dépasser du cadre */
+    margin-top: 50px;   /* Optionnel : laisse de la place au dessus pour la tête du perso */
 }
 
 footer p {
@@ -131,7 +136,6 @@ footer p {
 }
 
 footer h4 {
-    margin: 0;
     font-size: 16px;
     text-transform: uppercase;
     font-weight: bold;
@@ -142,6 +146,19 @@ footer img {
     width: auto;
 }
 
+.persofooter {
+    position: absolute; /* Sort du flux pour se placer librement */
+    bottom: 20%;          /* Colle les pieds du perso tout en bas du footer */
+    transform: translateX(-50%); /* ...et on le centre parfaitement */
+    left: 70%;
+
+    /* TAILLE : Doit être plus grand que la hauteur du footer pour dépasser */
+    height: 150px !important; /* !important écrase le "40px" général */
+    width: auto;
+    
+    z-index: 10; /* S'assure qu'il passe devant le fond noir */
+    pointer-events: none; /* Optionnel : permet de cliquer à travers l'image si elle gêne */
+}
 
 /* Accueil page main content */
 
@@ -347,12 +364,25 @@ body {
 }
 
 
+/*archives*/
 
+.archive {
+    /* Espace au-dessus de l'élément */
+    margin-top: 20px; /* Ajustez cette valeur pour plus ou moins d'espace (ex: 30px, 1.5rem) */
 
+    /* Pour que le conteneur prenne toute la largeur et se comporte comme un bloc */
+    width: 100%;
+    display: block;
 
+}
 
-
-
+/* CSS pour l'image à l'intérieur */
+.archive img.damier_transition {
+    /* L'image prend toute la largeur de son conteneur */
+    width: 100%;
+    height: auto; /* Conserve les proportions de l'image */
+    display: block; /* Supprime l'espace blanc sous l'image */
+}
 
 /*CONTACT*/
 
