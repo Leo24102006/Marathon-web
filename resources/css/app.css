@@ -10,7 +10,7 @@
 /* Header area: checker stripe (first img), centered logo (second img), nav at right */
 .entete {
     z-index: 10000;
-    position: absolute;
+    position: fixed;
     width: 100%;
     min-height: 130px;
     background: #ffffff; /* blanc de départ */
