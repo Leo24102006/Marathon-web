@@ -43,21 +43,35 @@ class ArticleController extends Controller
 
     public function index(Request $request)
     {
+        // On démarre la requête
         $query = Article::query();
 
+        // --- BLOC LOGIQUE DE VISIBILITÉ (LE CŒUR DU PROBLÈME) ---
         $query->where(function($q) {
+            // Règle 1 : L'article est en ligne (explicitement égal à 1)
             $q->where('en_ligne', 1);
+
+            // Règle 2 : OU c'est MON article (si je suis connecté)
             if (Auth::check()) {
                 $q->orWhere('user_id', Auth::id());
             }
         });
 
-        if ($request->filled('rythme_id')) $query->where('rythme_id', $request->rythme_id);
-        if ($request->filled('accessibilite_id')) $query->where('accessibilite_id', $request->accessibilite_id);
-        if ($request->filled('conclusion_id')) $query->where('conclusion_id', $request->conclusion_id);
+        // --- BLOC DES FILTRES (Reste inchangé) ---
+        if ($request->filled('rythme_id')) {
+            $query->where('rythme_id', $request->rythme_id);
+        }
+        if ($request->filled('accessibilite_id')) {
+            $query->where('accessibilite_id', $request->accessibilite_id);
+        }
+        if ($request->filled('conclusion_id')) {
+            $query->where('conclusion_id', $request->conclusion_id);
+        }
 
+        // Récupération
         $articles = $query->latest()->paginate(12);
 
+        // On recharge les listes pour les menus déroulants
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
@@ -156,7 +170,7 @@ class ArticleController extends Controller
             unset($validated['image']);
         }
 
-        $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
+        $validated['en_ligne'] = $request->input('en_ligne') == '1' ? 1 : 0;
 
         $article->update($validated);
 

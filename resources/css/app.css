@@ -603,10 +603,13 @@ body {
     flex-direction: column;
     justify-content: flex-start;
     transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
 }
 
 .article-card:hover {
     transform: translateY(-3px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    cursor: pointer;
 }
 
 /* --- IMAGE --- */
@@ -645,6 +648,7 @@ body {
 .article-title,
 .article-resume,
 .read-more {
+    color: white;
     position: absolute;
     z-index: 10;
     padding: 0 15px;
@@ -964,4 +968,45 @@ hr {
     padding: 20px;
     color: #666;
     font-style: italic;
+}
+
+/* Badge Brouillon */
+.badge-draft {
+    position: absolute; /* Se place par rapport à l'image */
+    top: 10px;          /* En haut */
+    right: 10px;        /* À droite */
+    background-color: #f59e0b; /* Orange (couleur standard pour "Attention/Wait") */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 10; /* S'assure d'être au-dessus de l'image */
+}
+
+.badge-online {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #198754; /* Vert standard */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.full-link::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 20;
 }
