@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <x-layout.app>
 <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
 <video autoplay muted loop playsinline class="video-bg">
@@ -13,11 +12,7 @@
 <p class="grandtitre5">NEVILLE STAPLE, THE SPECIALS</p>
 <p class="grandtitre6">NEVILLE STAPLE, THE SPECIALS</p>
 
-=======
-<x-layout.app title="Accueil">
 
-    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
->>>>>>> ce089e8ec0175414193ddc1fbf1793b46f1a07a1
 
         <label>Filtrer par :</label>
 
