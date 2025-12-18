@@ -55,17 +55,8 @@
             </select>
         </div>
 
-        {{-- Bouton Reset --}}
-        <div>
-            <a href="{{ route('accueil') }}" style="color: red; text-decoration: none; font-weight: bold;">
-                ✕ Réinitialiser
-            </a>
-        </div>
-    </form>
+    <hr>
 
-    <h2 style="margin-bottom: 20px;">Les plus récents</h2>
-
-    {{-- PARTIE 3 : LA GRILLE DES ARTICLES --}}
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
 
         @forelse($articles as $article)
