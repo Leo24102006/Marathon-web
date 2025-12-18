@@ -6,11 +6,12 @@ use App\Models\Accessibilite;
 use App\Models\Article;
 use App\Models\Avis;
 use App\Models\Conclusion;
+use App\Models\Rythme;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-use App\Models\Rythme;
 use Illuminate\Support\Facades\Auth;
-use Nette\Utils\Paginator;
+use Illuminate\Support\Str;
+
 class ArticleController extends Controller
 {
     use AuthorizesRequests;
@@ -18,12 +19,14 @@ class ArticleController extends Controller
     public function home(Request $request)
     {
         $query = Article::query();
+
         $query->where(function($q) {
             $q->where('en_ligne', 1);
             if (Auth::check()) {
                 $q->orWhere('user_id', Auth::id());
             }
         });
+
         if ($request->filled('rythme_id')) $query->where('rythme_id', $request->rythme_id);
         if ($request->filled('accessibilite_id')) $query->where('accessibilite_id', $request->accessibilite_id);
         if ($request->filled('conclusion_id')) $query->where('conclusion_id', $request->conclusion_id);
@@ -39,16 +42,14 @@ class ArticleController extends Controller
 
     public function index(Request $request)
     {
-
         $query = Article::query();
+
         $query->where(function($q) {
             $q->where('en_ligne', 1);
             if (Auth::check()) {
                 $q->orWhere('user_id', Auth::id());
             }
         });
-        $articles = $query->get();
-        $query = Article::where('en_ligne', 1);
 
         if ($request->filled('rythme_id')) $query->where('rythme_id', $request->rythme_id);
         if ($request->filled('accessibilite_id')) $query->where('accessibilite_id', $request->accessibilite_id);
@@ -93,7 +94,7 @@ class ArticleController extends Controller
             'resume' => 'required|string',
             'texte' => 'required|string',
             'image' => 'required|image|max:2048',
-            'media' => 'required|file|max:10240',
+            'media' => 'required|url',
             'rythme_id' => 'required|exists:rythmes,id',
             'accessibilite_id' => 'required|exists:accessibilites,id',
             'conclusion_id' => 'required|exists:conclusions,id',
@@ -102,11 +103,6 @@ class ArticleController extends Controller
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('articles/images', 'public');
             $validated['image'] = '/storage/' . $path;
-        }
-
-        if ($request->hasFile('media')) {
-            $path = $request->file('media')->store('articles/medias', 'public');
-            $validated['media'] = '/storage/' . $path;
         }
 
         $validated['user_id'] = Auth::id();
@@ -118,10 +114,14 @@ class ArticleController extends Controller
         return redirect()->route('accueil')->with('success', 'Article créé avec succès !');
     }
 
-    // --- MODIFICATION ---
     public function edit($id)
     {
         $article = Article::findOrFail($id);
+
+        if ($article->user_id !== Auth::id()) {
+            abort(403);
+        }
+
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
@@ -131,15 +131,17 @@ class ArticleController extends Controller
     public function update(Request $request, $id)
     {
         $article = Article::findOrFail($id);
+
         if ($article->user_id !== Auth::id()) {
             abort(403);
         }
+
         $validated = $request->validate([
             'titre' => 'required|string|max:255',
             'resume' => 'required|string',
             'texte' => 'required|string',
             'image' => 'nullable|image|max:2048',
-            'media' => 'nullable|file|max:10240',
+            'media' => 'required|url',
             'rythme_id' => 'required|exists:rythmes,id',
             'accessibilite_id' => 'required|exists:accessibilites,id',
             'conclusion_id' => 'required|exists:conclusions,id',
@@ -152,70 +154,39 @@ class ArticleController extends Controller
             unset($validated['image']);
         }
 
-        if ($request->hasFile('media')) {
-            $path = $request->file('media')->store('articles/medias', 'public');
-            $validated['media'] = '/storage/' . $path;
-        } else {
-            unset($validated['media']);
-        }
-
         $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
 
         $article->update($validated);
 
         return redirect()->route('articles.show', $article)->with('success', 'Article modifié avec succès !');
     }
+
     public function rythme(Rythme $rythme)
     {
-        $articles = $rythme->articles()
-            ->where(function($q) {
-                $q->where('en_ligne', 1);
-                if (Auth::check()) {
-                    $q->orWhere('user_id', Auth::id());
-                }
-            })
-            ->get();
-        return view('welcome', [
-            'articles' => $articles,
-            'title' => 'Genre : ' . $rythme->texte,
-            'rythmes' => Rythme::all(),
-            'accessibilites' => Accessibilite::all(),
-            'conclusions' => Conclusion::all()
-        ]);
+        return $this->filtreVieux($rythme->articles(), 'Genre : ' . $rythme->texte);
     }
 
     public function accessibilite(Accessibilite $accessibilite)
     {
-        $articles = $accessibilite->articles()
-            ->where(function($q) {
-                $q->where('en_ligne', 1);
-                if (Auth::check()) {
-                    $q->orWhere('user_id', Auth::id());
-                }
-            })
-            ->get();
-        return view('welcome', [
-            'articles' => $articles,
-            'title' => 'Accessibilité : ' . $accessibilite->texte,
-            'rythmes' => Rythme::all(),
-            'accessibilites' => Accessibilite::all(),
-            'conclusions' => Conclusion::all()
-        ]);
+        return $this->filtreVieux($accessibilite->articles(), 'Accessibilité : ' . $accessibilite->texte);
     }
 
     public function conclusion(Conclusion $conclusion)
     {
-        $articles = $conclusion->articles()
-            ->where(function($q) {
-                $q->where('en_ligne', 1);
-                if (Auth::check()) {
-                    $q->orWhere('user_id', Auth::id());
-                }
-            })
-            ->get();
+        return $this->filtreVieux($conclusion->articles(), 'Avis : ' . $conclusion->texte);
+    }
+
+    private function filtreVieux($relation, $titre) {
+        $articles = $relation->where(function($q) {
+            $q->where('en_ligne', 1);
+            if (Auth::check()) {
+                $q->orWhere('user_id', Auth::id());
+            }
+        })->get();
+
         return view('welcome', [
             'articles' => $articles,
-            'title' => 'Avis : ' . $conclusion->texte,
+            'title' => $titre,
             'rythmes' => Rythme::all(),
             'accessibilites' => Accessibilite::all(),
             'conclusions' => Conclusion::all()
@@ -226,6 +197,7 @@ class ArticleController extends Controller
     {
         $article = Article::findOrFail($id);
         $userId = Auth::id();
+
         $existingVote = $article->likes()->where('user_id', $userId)->first();
 
         if ($existingVote) {
@@ -238,7 +210,6 @@ class ArticleController extends Controller
             $article->likes()->attach($userId, ['nature' => 1]);
         }
 
-        // On renvoie les nouvelles infos au JavaScript
         return response()->json([
             'likes' => $article->getLikesCountAttribute(),
             'dislikes' => $article->getDislikesCountAttribute(),
@@ -250,6 +221,7 @@ class ArticleController extends Controller
     {
         $article = Article::findOrFail($id);
         $userId = Auth::id();
+
         $existingVote = $article->likes()->where('user_id', $userId)->first();
 
         if ($existingVote) {
@@ -271,7 +243,6 @@ class ArticleController extends Controller
 
     public function storeAvis(Request $request, $id)
     {
-        // 1. Validation
         $request->validate([
             'contenu' => 'required|string|max:1000',
         ]);
@@ -282,7 +253,6 @@ class ArticleController extends Controller
             'article_id' => $id,
         ]);
 
-        // 3. Redirection
         return back()->with('success', 'Merci pour votre commentaire !');
     }
 
@@ -290,13 +260,12 @@ class ArticleController extends Controller
     {
         $article = Article::findOrFail($id);
 
-        // 1. Construction du contenu Markdown
         $content = "# " . $article->titre . "\n\n";
         $content .= "**Auteur :** " . ($article->user->name ?? 'Inconnu') . "\n";
         $content .= "**Date de publication :** " . $article->created_at->format('d/m/Y') . "\n";
         $content .= "**Lien original :** " . route('articles.show', $article->id) . "\n\n";
 
-        $content .= "---\n\n"; // Séparateur horizontal
+        $content .= "---\n\n";
 
         $content .= "## Résumé\n\n";
         $content .= $article->resume . "\n\n";
@@ -304,17 +273,15 @@ class ArticleController extends Controller
         $content .= "## Contenu\n\n";
         $content .= $article->texte . "\n\n";
 
-        // Ajout des caractéristiques
         $content .= "---\n\n";
         $content .= "### Caractéristiques\n";
         $content .= "- **Genre :** " . ($article->rythme->texte ?? 'Non défini') . "\n";
         $content .= "- **Accessibilité :** " . ($article->accessibilite->texte ?? 'Non défini') . "\n";
         $content .= "- **Avis global :** " . ($article->conclusion->texte ?? 'Non défini') . "\n";
+        $content .= "- **Média associé :** " . $article->media . "\n";
 
-        // 2. Génération du nom de fichier (ex: mon-super-article.md)
-        $filename = \Illuminate\Support\Str::slug($article->titre) . '.md';
+        $filename = Str::slug($article->titre) . '.md';
 
-        // 3. Retourne le fichier en téléchargement
         return response($content)
             ->header('Content-Type', 'text/markdown')
             ->header('Content-Disposition', "attachment; filename=\"{$filename}\"");
