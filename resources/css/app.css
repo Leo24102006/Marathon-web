@@ -965,3 +965,135 @@ hr {
     color: #666;
     font-style: italic;
 }
+
+/* EDIT PROFIL PAGE STYLES */
+
+.edit-profil-container {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.edit-profil-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+.edit-profil-errors {
+    background: #ffebee;
+    border: 2px solid #c62828;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+}
+
+.edit-profil-error-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: #c62828;
+    font-weight: 600;
+}
+
+.edit-profil-error-list li {
+    padding: 5px 0;
+}
+
+.edit-profil-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.edit-profil-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.edit-profil-label {
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    color: #000;
+}
+
+.edit-profil-input,
+.edit-profil-file-input {
+    padding: 12px 15px;
+    border: 2px solid #000;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+    transition: all 0.3s ease;
+}
+
+.edit-profil-input:focus,
+.edit-profil-file-input:focus {
+    outline: none;
+    background: #f5f5f5;
+    box-shadow: inset 0 0 0 2px #000;
+}
+
+.edit-profil-current-avatar {
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.edit-profil-avatar-preview {
+    border: 2px solid #000;
+    border-radius: 4px;
+    margin-left: 10px;
+}
+
+.edit-profil-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.edit-profil-btn-save,
+.edit-profil-btn-cancel {
+    flex: 1;
+    padding: 12px 30px;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 2px solid #000;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edit-profil-btn-save {
+    background: #000;
+    color: #fff;
+}
+
+.edit-profil-btn-save:hover {
+    background: #fff;
+    color: #000;
+}
+
+.edit-profil-btn-cancel {
+    background: #fff;
+    color: #000;
+}
+
+.edit-profil-btn-cancel:hover {
+    background: #000;
+    color: #fff;
+}
+
+.largeur_maximum {
+    max-width: 800px;
+    margin: 0 auto;
+}
