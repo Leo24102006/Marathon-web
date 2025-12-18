@@ -1,5 +1,8 @@
 <x-layout.app>
-    <div>
+    <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
+
+    <div class="blanc"></div>
+    <div class="formulaire-contact">
         <h1>Contactez-nous</h1>
         <p>
             Une question, une suggestion ou un problème ?<br>

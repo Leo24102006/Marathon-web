@@ -4,11 +4,9 @@
 
     <hr>
 
-    {{-- En-tête avec Titre et Bouton Markdown --}}
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
         <h1 style="margin-top: 0;">{{ $article->titre }}</h1>
 
-        {{-- BOUTON DOWNLOAD MARKDOWN --}}
         <a href="{{ route('articles.download', $article->id) }}"
            style="background-color: #6c757d; color: white; padding: 8px 12px; text-decoration: none; border-radius: 5px; font-size: 0.9em; display: flex; align-items: center; gap: 5px;">
             ⬇️ Markdown
@@ -62,12 +60,10 @@
         </a>
     </div>
 
-    {{-- BLOC VOTES AJAX --}}
     <div style="margin: 20px 0; padding: 15px; background-color: #f8f9fa; border: 1px solid #ddd; border-radius: 8px; display: inline-block;">
 
         <div style="display: flex; gap: 15px; align-items: center;">
 
-            {{-- BOUTON J'AIME --}}
             <button onclick="vote({{ $article->id }}, 'like')"
                     id="btn-like"
                     style="border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem;
@@ -76,7 +72,6 @@
                 👍 <span id="count-likes">{{ $article->likes_count }}</span>
             </button>
 
-            {{-- BOUTON JE N'AIME PAS --}}
             <button onclick="vote({{ $article->id }}, 'dislike')"
                     id="btn-dislike"
                     style="border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem;
@@ -139,12 +134,10 @@
     </script>
     <hr style="margin-top: 40px; border-top: 2px solid #eee;">
 
-    {{-- SECTION COMMENTAIRES --}}
     <div style="margin-top: 30px;">
 
         <h2>Discussion ({{ $article->avis->count() }})</h2>
 
-        {{-- 1. FORMULAIRE D'AJOUT (Visible seulement si connecté) --}}
         <div style="background-color: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #ddd;">
             @auth
                 <form action="{{ route('articles.avis.store', $article->id) }}" method="POST">
