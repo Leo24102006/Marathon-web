@@ -140,14 +140,6 @@ class ArticleController extends Controller
         return redirect()->route('accueil')->with('success', 'Article créé avec succès !');
     }
 
-
-    public function edit($id)
-    {
-        $article = Article::findOrFail($id);
-        if ($article->user_id !== Auth::id()) {
-            abort(403, "Vous n'avez pas le droit de modifier cet article.");
-        }
-
     // --- MODIFICATION ---
     public function edit($id)
     {

@@ -19,11 +19,11 @@
     <form action="{{ route('accueil') }}" method="GET"
           style="display: flex; gap: 10px; align-items: flex-end; margin-bottom: 20px; padding: 15px; background: #f9f9f9; border-radius: 8px;">
 
-        {{-- 1. Genre --}}
+        {{-- 1. Rythme --}}
         <div>
             <label style="font-weight: bold;">Filtrer par :</label><br>
             <select name="rythme_id" onchange="this.form.submit()">
-                <option value="">-- Tous les genres --</option>
+                <option value="">-- Tous les rythmes --</option>
                 @foreach($rythmes as $r)
                     <option value="{{ $r->id }}" {{ request('rythme_id') == $r->id ? 'selected' : '' }}>
                         {{ $r->texte }}
