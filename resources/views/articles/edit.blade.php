@@ -38,7 +38,7 @@
         </div>
         <br>
 
-        {{-- Image (Optionnelle à la modification) --}}
+        {{-- Image --}}
         <div>
             <label>Image (laisser vide pour garder l'actuelle) :</label>
             <br>
@@ -48,7 +48,7 @@
         </div>
         <br>
 
-        {{-- Média (Optionnel à la modification) --}}
+        {{-- Média --}}
         <div>
             <label>Fichier Média (laisser vide pour garder l'actuel) :</label>
             <br>
@@ -58,7 +58,7 @@
         </div>
         <br>
 
-        {{-- Menus déroulants (Avec pré-sélection) --}}
+        {{-- Menus déroulants --}}
         <div>
             <label>Rythme :</label>
             <select name="rythme_id" required>

@@ -21,36 +21,77 @@
 
     <h2 style="margin-bottom: 20px;">Les nouveautés</h2>
 
-    {{-- PARTIE 2 : LA GRILLE DES ARTICLES --}}
+        {{-- 2. Accessibilité --}}
+        <div>
+            <select name="accessibilite_id" onchange="this.form.submit()">
+                <option value="">-- Accessibilité --</option>
+                @foreach($accessibilites as $a)
+                    <option value="{{ $a->id }}" {{ request('accessibilite_id') == $a->id ? 'selected' : '' }}>
+                        {{ $a->texte }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
+        {{-- 3. Avis --}}
+        <div>
+            <select name="conclusion_id" onchange="this.form.submit()">
+                <option value="">-- Avis --</option>
+                @foreach($conclusions as $c)
+                    <option value="{{ $c->id }}" {{ request('conclusion_id') == $c->id ? 'selected' : '' }}>
+                        {{ $c->texte }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
+        {{-- Bouton Reset --}}
+        <div>
+            <a href="{{ route('accueil') }}" style="color: red; text-decoration: none; font-weight: bold;">
+                ✕ Réinitialiser
+            </a>
+        </div>
+    </form>
+
+    <h2 style="margin-bottom: 20px;">Les plus récents</h2>
+
+    {{-- PARTIE 3 : LA GRILLE DES ARTICLES --}}
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
 
         @forelse($articles as $article)
 
             <div style="border: 1px solid #ddd; padding: 15px; background: white; border-radius: 5px;">
+
+                {{-- Image --}}
                 <div style="height: 200px; overflow: hidden; margin-bottom: 10px;">
                     <img src="{{ $article->image ? asset($article->image) : 'https://via.placeholder.com/400x200' }}"
                          alt="{{ $article->titre }}"
                          style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
 
+                {{-- Titre --}}
                 <h3 style="margin-top: 0;">
                     <a href="{{ route('articles.show', $article->id) }}" style="text-decoration: none; color: black;">
                         {{ $article->titre }}
                     </a>
                 </h3>
 
+                {{-- Résumé --}}
                 <p style="color: #666; font-size: 0.9em;">
                     {{ Str::limit($article->resume, 100) }}
                 </p>
 
+                {{-- Auteur --}}
                 <p style="font-size: 0.8em; color: #888;">
                     Par {{ $article->user->name ?? 'Inconnu' }}
                 </p>
 
+                {{-- Bouton --}}
                 <a href="{{ route('articles.show', $article->id) }}"
                    style="display: inline-block; background: black; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px;">
                     Lire la suite
                 </a>
+
             </div>
 
         @empty
