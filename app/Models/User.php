@@ -12,23 +12,28 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
-    public function mesArticles() {
+    public function mesArticles()
+    {
         return $this->hasMany(Article::class, "user_id");
     }
 
-    public function avis() {
+    public function avis()
+    {
         return $this->hasMany(Avis::class, "user_id");
     }
 
-    public function likes() {
+    public function likes()
+    {
         return $this->belongsToMany(Article::class, 'likes');
     }
 
-    public function suivis() {
+    public function suivis()
+    {
         return $this->belongsToMany(User::class, 'suivis', 'suiveur_id', 'suivi_id');
     }
 
-    public function suiveurs() {
+    public function suiveurs()
+    {
         return $this->belongsToMany(User::class, 'suivis', 'suivi_id', 'suiveur_id');
     }
 
@@ -65,5 +70,17 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function likesRecus()
+    {
+        return $this->hasManyThrough(
+            Like::class,
+            Article::class,
+            'user_id',
+            'article_id',
+            'id',           // Clé locale sur la table users
+            'id'            // Clé locale sur la table articles
+        );
     }
 }
