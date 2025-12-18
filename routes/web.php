@@ -64,3 +64,4 @@ Route::middleware(['auth'])->group(function () {
 // --- 3. ROUTES "WILDCARD" (À la fin !) ---
 
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
+Route::get('/articles/{id}/download', [ArticleController::class, 'downloadMarkdown'])->name('articles.download');

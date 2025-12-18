@@ -4,7 +4,16 @@
 
     <hr>
 
-    <h1>{{ $article->titre }}</h1>
+    {{-- En-tête avec Titre et Bouton Markdown --}}
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <h1 style="margin-top: 0;">{{ $article->titre }}</h1>
+
+        {{-- BOUTON DOWNLOAD MARKDOWN --}}
+        <a href="{{ route('articles.download', $article->id) }}"
+           style="background-color: #6c757d; color: white; padding: 8px 12px; text-decoration: none; border-radius: 5px; font-size: 0.9em; display: flex; align-items: center; gap: 5px;">
+            ⬇️ Markdown
+        </a>
+    </div>
 
     <div>
         <img src="{{ asset($article->image) }}" alt="Image de {{ $article->titre }}" width="400">
@@ -59,7 +68,6 @@
         <div style="display: flex; gap: 15px; align-items: center;">
 
             {{-- BOUTON J'AIME --}}
-            {{-- Note : On passe l'ID de l'article à la fonction JS --}}
             <button onclick="vote({{ $article->id }}, 'like')"
                     id="btn-like"
                     style="border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem;
