@@ -15,10 +15,8 @@ class ArticleController extends Controller
 {
     use AuthorizesRequests;
 
-    // PAGE D'ACCUEIL : 9 articles récents
     public function home(Request $request)
     {
-<<<<<<< HEAD
         $query = Article::query();
         $query->where(function($q) {
             $q->where('en_ligne', 1);
@@ -26,29 +24,13 @@ class ArticleController extends Controller
                 $q->orWhere('user_id', Auth::id());
             }
         });
-
-        if ($request->filled('rythme_id')) {
-            $query->where('rythme_id', $request->rythme_id);
-        }
-
-        if ($request->filled('accessibilite_id')) {
-            $query->where('accessibilite_id', $request->accessibilite_id);
-        }
-
-        if ($request->filled('conclusion_id')) {
-            $query->where('conclusion_id', $request->conclusion_id);
-        }
-
-=======
-        $query = Article::where('en_ligne', 1);
-
         // Filtres
         if ($request->filled('rythme_id')) $query->where('rythme_id', $request->rythme_id);
         if ($request->filled('accessibilite_id')) $query->where('accessibilite_id', $request->accessibilite_id);
         if ($request->filled('conclusion_id')) $query->where('conclusion_id', $request->conclusion_id);
 
         // Limite à 9
->>>>>>> 4e4e02b844916cf07df7f63f37b47294a5a61f63
+
         $articles = $query->latest()->take(9)->get();
 
         $rythmes = Rythme::all();
@@ -60,7 +42,7 @@ class ArticleController extends Controller
     // PAGE BIBLIOTHÈQUE : TOUS les articles (avec pagination)
     public function index(Request $request)
     {
-<<<<<<< HEAD
+
         $query = Article::query();
         $query->where(function($q) {
             $q->where('en_ligne', 1);
@@ -69,7 +51,6 @@ class ArticleController extends Controller
             }
         });
         $articles = $query->get();
-=======
         $query = Article::where('en_ligne', 1);
 
         // Filtres (Identiques à l'accueil pour que la recherche marche ici aussi)
@@ -80,7 +61,6 @@ class ArticleController extends Controller
         // PAGINATION (12 par page)
         $articles = $query->latest()->paginate(12);
 
->>>>>>> 4e4e02b844916cf07df7f63f37b47294a5a61f63
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
@@ -89,11 +69,8 @@ class ArticleController extends Controller
         return view('articles.index', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));
     }
 
-<<<<<<< HEAD
 
-=======
     // Affiche un article seul
->>>>>>> 4e4e02b844916cf07df7f63f37b47294a5a61f63
     public function show($id)
     {
         //Protege pour pas voir un article hors ligne en deviant l'ID
@@ -110,15 +87,12 @@ class ArticleController extends Controller
         return view('articles.show', compact('article'));
     }
 
-<<<<<<< HEAD
     // --- AJOUTS POUR LA CRÉATION ---
 
     /**
      * Affiche le formulaire de création
      */
-=======
     // --- CRÉATION ---
->>>>>>> 4e4e02b844916cf07df7f63f37b47294a5a61f63
     public function create()
     {
         // On récupère les données pour les listes déroulantes (Select)
@@ -166,7 +140,6 @@ class ArticleController extends Controller
         return redirect()->route('accueil')->with('success', 'Article créé avec succès !');
     }
 
-<<<<<<< HEAD
 
     public function edit($id)
     {
@@ -175,12 +148,10 @@ class ArticleController extends Controller
             abort(403, "Vous n'avez pas le droit de modifier cet article.");
         }
 
-=======
     // --- MODIFICATION ---
     public function edit($id)
     {
         $article = Article::findOrFail($id);
->>>>>>> 4e4e02b844916cf07df7f63f37b47294a5a61f63
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
@@ -224,7 +195,6 @@ class ArticleController extends Controller
 
         return redirect()->route('articles.show', $article)->with('success', 'Article modifié avec succès !');
     }
-<<<<<<< HEAD
     public function rythme(Rythme $rythme)
     {
         $articles = $rythme->articles()
@@ -281,6 +251,4 @@ class ArticleController extends Controller
             'conclusions' => Conclusion::all()
         ]);
     }
-=======
->>>>>>> 4e4e02b844916cf07df7f63f37b47294a5a61f63
 }
