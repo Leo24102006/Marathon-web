@@ -20,7 +20,7 @@
         <label>Filtrer par :</label>
 
         <select onchange="window.location.href=this.value">
-            <option value="{{ route('accueil') }}">-- Tous les genres --</option>
+            <option value="{{ route('accueil') }}">-- Tous les rythmes --</option>
             @foreach($rythmes as $r)
                 <option value="{{ route('articles.rythme', $r->id) }}">
                     {{ $r->texte }}
@@ -85,11 +85,13 @@
     
 
 </div>
+    <div class = "ss_damier">
     <img class="damier_transition" src="images/damier.png">
-    <img class="homme_gauche_fin" src="images/homme_gauche.png" alt="Homme dansant à gauche">
-    <img class="homme_droit_fin" src="images/homme_droit.png" alt="Homme dansant à gauche">
-
-
+        <div class = "assemblage_perso">
+            <img class="homme_gauche_fin" src="images/homme_gauche.png" alt="Homme dansant à gauche">
+            <img class="homme_droit_fin" src="images/homme_droit.png" alt="Homme dansant à gauche">
+        </div>
+    </div>
 </div>
 
 </x-layout.app>

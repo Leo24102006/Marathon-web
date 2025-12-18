@@ -183,11 +183,7 @@ body {
     overflow-x: auto; 
     scroll-snap-type: x mandatory; 
     -ms-overflow-style: none; 
-    scrollbar-width: none; 
-    
-}
-.carousel::-webkit-scrollbar {
-    display: none;
+
 }
 
 .group {
@@ -195,7 +191,7 @@ body {
     flex-wrap: nowrap; 
     gap: 75px; 
     width: fit-content; 
-    padding: 120px 0;
+    padding: 10px 0;
     z-index: 1;
 }
 
@@ -286,13 +282,15 @@ body {
     
    
 }
+.ss_damier{
+    padding-top : 140px;
 
+}
 .damier_transition {
     position: relative;
     width: 100%;
     z-index: 1;
     padding-bottom: 130px;
-    padding-top: 30px;
 }
 
 /* Image de gauche */
@@ -302,7 +300,7 @@ body {
     
     right: 0; 
     
-    transform: translateY(-35%) translateX(-300%); 
+    transform: translateY(-103%) translateX(-300%);
 }
 
 
@@ -313,7 +311,7 @@ body {
     
     left: 0; 
     
-    transform: translateY(-35%) translateX(300%); 
+    transform: translateY(-103%) translateX(300%);
 }
 
 
