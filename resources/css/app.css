@@ -10,7 +10,7 @@
 /* Header area: checker stripe (first img), centered logo (second img), nav at right */
 .entete {
     z-index: 10000;
-    position: absolute;
+    position: fixed;
     width: 100%;
     min-height: 130px;
     background: #ffffff; /* blanc de départ */
@@ -21,9 +21,6 @@
             rgba(240, 240, 240, 0) 100%
     );
 }
-
-
-
 
 
 
@@ -61,6 +58,7 @@
     padding: 22px 28px 10px 28px;
 }
 
+/* 1. Modifiez légèrement le bloc existant pour ajouter la fluidité */
 .entete nav a {
     color: #111;
     text-decoration: none;
@@ -69,24 +67,57 @@
     text-transform: uppercase;
     font-size: 14px;
     transform: translateY(350%);
-    text-shadow:
-    -0.5px -0.5px 0 #fff,
-     0.5px -0.5px 0 #fff,
-    -0.5px  0.5px 0 #fff,
-     0.5px  0.5px 0 #fff;
-
+    
+    /* AJOUT : Permet une animation fluide de 0.3s */
+    transition: all 0.3s ease; 
 }
 
+/* 2. Ajoutez ce nouveau bloc pour l'effet au passage de la souris */
 .entete nav a:hover {
+    color: #ffffff; /* Le texte devient blanc (ou une autre couleur) */
+    
+    /* Astuce pour créer un contour noir autour des lettres */
+    text-shadow: 
+       -0.5px -0.5px 0 #111,  
+        0.5px -0.5px 0 #111,
+       -0.5px  0.5px 0 #111,
+        0.5px  0.5px 0 #111;
+}
+.entete nav a:hover {
+    opacity: 0.85;
+}
+
+.entete nav button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    transform: translateY(350%);
+    transition: all 0.3s ease;
+}
+
+.entete nav button:hover {
+    color: #ffffff;
+    text-shadow:
+            -0.5px -0.5px 0 #111,
+            0.5px -0.5px 0 #111,
+            -0.5px  0.5px 0 #111,
+            0.5px  0.5px 0 #111;
     opacity: 0.85;
 }
 
 /* Layout for main and footer */
 
 footer {
-    color: #333;
+    color: #000000;
     /* Le fond est déjà gris clair dans votre HTML/environnement, mais si on voulait le forcer: */
-    background-color: #f0f0f0;
+    background-color: #000000;
     padding: 35px 40px;
     display: flex;
     justify-content: space-between;
@@ -96,7 +127,7 @@ footer {
 footer p {
     margin: 0;
     font-size: 14px;
-    color: #666;
+    color: #ffffff;
 }
 
 footer h4 {
@@ -117,7 +148,7 @@ footer img {
 .video-bg {
    
   width: 100%;
-  height: 600px;   /* 👈 ajuste ici */
+  height: 600px;
   object-fit: cover;
 }
 
@@ -172,7 +203,7 @@ body {
 
 .homme_gauche_mi_banniere{
     position: absolute;
-    transform: translateY(-50%) translateX(830%);
+    transform: translateY(-50%) translateX(1000%);
     height: 400px;
 }
 

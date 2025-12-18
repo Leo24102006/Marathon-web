@@ -1,5 +1,5 @@
+<x-layout.app title="Accueil">
 
-<x-layout.app >
 <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
 <video autoplay muted loop playsinline class="video-bg">
   <source src="videos/danse.mp4" type="video/mp4">
@@ -49,8 +49,8 @@
     <div class = "ss_damier">
     <img class="damier_transition" src="images/damier.png">
         <div class = "assemblage_perso">
-            <img class="homme_gauche_fin" src="images/homme_gauche.png" alt="Homme dansant à gauche">
-            <img class="homme_droit_fin" src="images/homme_droit.png" alt="Homme dansant à gauche">
+            <img class="homme_gauche_fin" src="images/homme_droite.gif" alt="Homme dansant à gauche">
+            <img class="homme_droit_fin" src="images/hommegauche.gif" alt="Homme dansant à gauche">
         </div>
     </div>
 </div>
