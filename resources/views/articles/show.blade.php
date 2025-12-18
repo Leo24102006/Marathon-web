@@ -64,74 +64,34 @@
 
         <div style="display: flex; gap: 15px; align-items: center;">
 
-            <button onclick="vote({{ $article->id }}, 'like')"
-                    id="btn-like"
-                    style="border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem;
+            <form action="{{ route('articles.like', $article->id) }}" method="POST" style="margin:0;">
+                @csrf
+                <button type="submit"
+                        style="border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem;
                     background-color: {{ $article->current_user_vote === 1 ? '#d4edda' : '#e2e6ea' }};
                     color: {{ $article->current_user_vote === 1 ? '#155724' : '#6c757d' }};">
-                👍 <span id="count-likes">{{ $article->likes_count }}</span>
-            </button>
+                    👍 {{ $article->likes_count }}
+                </button>
+            </form>
 
-            <button onclick="vote({{ $article->id }}, 'dislike')"
-                    id="btn-dislike"
-                    style="border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem;
+            <form action="{{ route('articles.dislike', $article->id) }}" method="POST" style="margin:0;">
+                @csrf
+                <button type="submit"
+                        style="border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem;
                     background-color: {{ $article->current_user_vote === 0 ? '#f8d7da' : '#e2e6ea' }};
                     color: {{ $article->current_user_vote === 0 ? '#721c24' : '#6c757d' }};">
-                👎 <span id="count-dislikes">{{ $article->dislikes_count }}</span>
-            </button>
+                    👎 {{ $article->dislikes_count }}
+                </button>
+            </form>
 
         </div>
 
         @guest
             <p style="font-size: 0.8em; color: gray; margin-top: 8px; margin-bottom: 0;">
-                <a href="{{ route('login') }}" style="color: blue;">Connectez-vous</a> pour voter.
+                <a href="{{ route('login') }}" style="color: blue;">Connectez-vous</a> pour donner votre avis.
             </p>
         @endguest
     </div>
-
-    <script>
-        function vote(articleId, type) {
-            let url = `/articles/${articleId}/${type}`;
-
-            fetch(url, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                }
-            })
-                .then(response => {
-                    if (response.ok) {
-                        return response.json();
-                    }
-                    if (response.status === 401) {
-                        window.location.href = "{{ route('login') }}";
-                    }
-                })
-                .then(data => {
-
-                    document.getElementById('count-likes').innerText = data.likes;
-                    document.getElementById('count-dislikes').innerText = data.dislikes;
-
-                    const btnLike = document.getElementById('btn-like');
-                    const btnDislike = document.getElementById('btn-dislike');
-
-                    btnLike.style.backgroundColor = '#e2e6ea';
-                    btnLike.style.color = '#6c757d';
-                    btnDislike.style.backgroundColor = '#e2e6ea';
-                    btnDislike.style.color = '#6c757d';
-
-                    if (data.status === 1) {
-                        btnLike.style.backgroundColor = '#d4edda';
-                        btnLike.style.color = '#155724';
-                    } else if (data.status === 0) {
-                        btnDislike.style.backgroundColor = '#f8d7da';
-                        btnDislike.style.color = '#721c24';
-                    }
-                })
-                .catch(error => console.error('Erreur:', error));
-        }
-    </script>
     <hr style="margin-top: 40px; border-top: 2px solid #eee;">
 
     <div style="margin-top: 30px;">

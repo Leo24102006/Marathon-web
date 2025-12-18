@@ -118,7 +118,6 @@ class ArticleController extends Controller
         return redirect()->route('accueil')->with('success', 'Article créé avec succès !');
     }
 
-    // --- MODIFICATION ---
     public function edit($id)
     {
         $article = Article::findOrFail($id);
@@ -226,6 +225,7 @@ class ArticleController extends Controller
     {
         $article = Article::findOrFail($id);
         $userId = Auth::id();
+
         $existingVote = $article->likes()->where('user_id', $userId)->first();
 
         if ($existingVote) {
@@ -238,18 +238,14 @@ class ArticleController extends Controller
             $article->likes()->attach($userId, ['nature' => 1]);
         }
 
-        // On renvoie les nouvelles infos au JavaScript
-        return response()->json([
-            'likes' => $article->getLikesCountAttribute(),
-            'dislikes' => $article->getDislikesCountAttribute(),
-            'status' => $article->getCurrentUserVoteAttribute()
-        ]);
+        return back();
     }
 
     public function dislike($id)
     {
         $article = Article::findOrFail($id);
         $userId = Auth::id();
+
         $existingVote = $article->likes()->where('user_id', $userId)->first();
 
         if ($existingVote) {
@@ -262,16 +258,11 @@ class ArticleController extends Controller
             $article->likes()->attach($userId, ['nature' => 0]);
         }
 
-        return response()->json([
-            'likes' => $article->getLikesCountAttribute(),
-            'dislikes' => $article->getDislikesCountAttribute(),
-            'status' => $article->getCurrentUserVoteAttribute()
-        ]);
+        return back();
     }
 
     public function storeAvis(Request $request, $id)
     {
-        // 1. Validation
         $request->validate([
             'contenu' => 'required|string|max:1000',
         ]);
@@ -282,7 +273,6 @@ class ArticleController extends Controller
             'article_id' => $id,
         ]);
 
-        // 3. Redirection
         return back()->with('success', 'Merci pour votre commentaire !');
     }
 
@@ -290,13 +280,12 @@ class ArticleController extends Controller
     {
         $article = Article::findOrFail($id);
 
-        // 1. Construction du contenu Markdown
         $content = "# " . $article->titre . "\n\n";
         $content .= "**Auteur :** " . ($article->user->name ?? 'Inconnu') . "\n";
         $content .= "**Date de publication :** " . $article->created_at->format('d/m/Y') . "\n";
         $content .= "**Lien original :** " . route('articles.show', $article->id) . "\n\n";
 
-        $content .= "---\n\n"; // Séparateur horizontal
+        $content .= "---\n\n";
 
         $content .= "## Résumé\n\n";
         $content .= $article->resume . "\n\n";
@@ -304,17 +293,14 @@ class ArticleController extends Controller
         $content .= "## Contenu\n\n";
         $content .= $article->texte . "\n\n";
 
-        // Ajout des caractéristiques
         $content .= "---\n\n";
         $content .= "### Caractéristiques\n";
         $content .= "- **Genre :** " . ($article->rythme->texte ?? 'Non défini') . "\n";
         $content .= "- **Accessibilité :** " . ($article->accessibilite->texte ?? 'Non défini') . "\n";
         $content .= "- **Avis global :** " . ($article->conclusion->texte ?? 'Non défini') . "\n";
 
-        // 2. Génération du nom de fichier (ex: mon-super-article.md)
         $filename = \Illuminate\Support\Str::slug($article->titre) . '.md';
 
-        // 3. Retourne le fichier en téléchargement
         return response($content)
             ->header('Content-Type', 'text/markdown')
             ->header('Content-Disposition', "attachment; filename=\"{$filename}\"");

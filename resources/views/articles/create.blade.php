@@ -1,8 +1,6 @@
 <x-layout.app title="Nouvel Article">
 
     <h1>Nouvel Article</h1>
-
-    {{-- Affichage des erreurs de validation --}}
     @if ($errors->any())
         <div style="background-color: #f8d7da; color: #721c24; padding: 10px; margin-bottom: 20px; border-radius: 5px;">
             <ul>
@@ -47,7 +45,6 @@
             <input type="file" name="media" required>
         </div>
 
-        {{-- Menus déroulants (CORRIGÉS ICI : nom -> texte) --}}
         <div style="margin-bottom: 15px;">
             <label style="font-weight: bold;">Rythme :</label><br>
             <select name="rythme_id" required style="width: 100%; padding: 8px;">
@@ -76,7 +73,6 @@
             </select>
         </div>
 
-        {{-- Checkbox --}}
         <div style="margin-bottom: 20px;">
             <input type="checkbox" name="en_ligne" value="1" id="en_ligne" checked>
             <label for="en_ligne">Mettre en ligne immédiatement</label>
