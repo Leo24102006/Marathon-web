@@ -7,6 +7,7 @@
     <nav>
         <a href="{{ route('accueil') }}">Accueil</a>
         <a href="{{ route('articles.index') }}">Articles</a>
+        <a href="{{ route('users.index') }}">Communauté</a>
         <a href="{{ route('contact') }}">Contact</a>
 
         @auth
