@@ -1,29 +1,29 @@
 
 <x-layout.app title="Bibliothèque">
-<div class="blanc"></div>
+    <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
 
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-        <h1>Bibliothèque complète</h1>
+    <div class="blanc"></div>
+
+    {{-- HEADER --}}
+    <div class="page-header">
 
         <div>
             @auth
-                <a href="{{ route('articles.create') }}"
-                   style="background-color: black; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; font-weight: bold;">
+                <a href="{{ route('articles.create') }}" class="btn-add">
                     + Ajouter un article
                 </a>
             @else
-                <a href="{{ route('login') }}" style="color: blue; text-decoration: underline; font-size: 0.9em;">
+                <a href="{{ route('login') }}" class="login-link">
                     Connecte-toi pour ajouter un article
                 </a>
             @endauth
         </div>
     </div>
 
-    <form action="{{ route('articles.index') }}" method="GET"
-          style="display: flex; gap: 10px; margin-bottom: 20px; padding: 15px; background: #f9f9f9; border: 1px solid #ddd; align-items: center; flex-wrap: wrap;">
+    {{-- FILTRES --}}
+    <form action="{{ route('articles.index') }}" method="GET" class="filters">
 
-        {{-- Filtre Genre --}}
-        <select name="rythme_id" onchange="this.form.submit()" style="padding: 5px;">
+        <select name="rythme_id" onchange="this.form.submit()">
             <option value="">-- Tous les genres --</option>
             @foreach($rythmes as $r)
                 <option value="{{ $r->id }}" {{ request('rythme_id') == $r->id ? 'selected' : '' }}>
@@ -32,8 +32,7 @@
             @endforeach
         </select>
 
-        {{-- Filtre Accessibilité --}}
-        <select name="accessibilite_id" onchange="this.form.submit()" style="padding: 5px;">
+        <select name="accessibilite_id" onchange="this.form.submit()">
             <option value="">-- Accessibilité --</option>
             @foreach($accessibilites as $a)
                 <option value="{{ $a->id }}" {{ request('accessibilite_id') == $a->id ? 'selected' : '' }}>
@@ -42,8 +41,7 @@
             @endforeach
         </select>
 
-        {{-- Filtre Avis --}}
-        <select name="conclusion_id" onchange="this.form.submit()" style="padding: 5px;">
+        <select name="conclusion_id" onchange="this.form.submit()">
             <option value="">-- Avis --</option>
             @foreach($conclusions as $c)
                 <option value="{{ $c->id }}" {{ request('conclusion_id') == $c->id ? 'selected' : '' }}>
@@ -52,52 +50,45 @@
             @endforeach
         </select>
 
-        {{-- Bouton Reset --}}
-        <a href="{{ route('articles.index') }}" style="color: #d9534f; margin-left: auto; text-decoration: none; font-weight: bold;">
+        <a href="{{ route('articles.index') }}" class="reset-link">
             ✕ Réinitialiser
         </a>
     </form>
 
-    <hr>
+    
 
     {{-- GRILLE DES ARTICLES --}}
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+    <div class="articles-grid">
         @forelse($articles as $article)
-            <div style="border: 1px solid #ddd; padding: 15px; background: white; border-radius: 5px;">
+            <div class="article-card">
 
-                {{-- Image --}}
-                <div style="height: 150px; overflow: hidden; margin-bottom: 10px;">
-                    <img src="{{ $article->image ? asset($article->image) : 'https://via.placeholder.com/400x200' }}"
-                         style="width: 100%; height: 100%; object-fit: cover;">
+                <div class="article-image">
+                    <img src="{{ $article->image ? asset($article->image) : 'https://via.placeholder.com/400x200' }}">
                 </div>
 
-                {{-- Titre --}}
-                <h3 style="margin-top: 0; font-size: 1.2em;">
-                    <a href="{{ route('articles.show', $article->id) }}" style="text-decoration: none; color: black;">
+                <h3 class="article-title">
+                    <a href="{{ route('articles.show', $article->id) }}">
                         {{ $article->titre }}
                     </a>
                 </h3>
 
-                {{-- Résumé court --}}
-                <p style="color: #666; font-size: 0.9em;">
+                <p class="article-resume">
                     {{ Str::limit($article->resume, 60) }}
                 </p>
 
-                {{-- Lien --}}
-                <a href="{{ route('articles.show', $article->id) }}" style="color: blue; text-decoration: underline;">
+                <a href="{{ route('articles.show', $article->id) }}" class="read-more">
                     Lire la suite
                 </a>
             </div>
         @empty
-            <div style="grid-column: 1 / -1; text-align: center; padding: 20px;">
+            <div class="no-articles">
                 <p>Aucun article trouvé.</p>
             </div>
         @endforelse
     </div>
 
     {{-- PAGINATION --}}
-    <div style="margin-top: 30px;">
+    <div class="pagination-wrapper">
         {{ $articles->links() }}
     </div>
-
 </x-layout.app>
