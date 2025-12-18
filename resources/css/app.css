@@ -398,7 +398,7 @@ body {
     width: 100%;
 
     position: absolute; /* Sort du flux pour se placer librement */
-    top: 2042px;          /* Colle le texte tout en bas de l'image */
+    top: 2042px;          /* Colle le texte tout en bas de l'imageé */
 }
 
 .pres-archive h3 {
@@ -694,7 +694,7 @@ body {
     top: 0;
     left: 0;
     border-radius: 0 !important;
-    color: #fff;
+    color: #000000;
     padding: 0;
 }
 
