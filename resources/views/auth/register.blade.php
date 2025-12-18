@@ -1,6 +1,14 @@
 <x-layout.app title="Inscription">
+    <div class="blanc"></div>
+         <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
 
+    
+    <div class="formulaire-contact">
     <h1>Inscription</h1>
+    <p>
+            Bienvenue dans notre page d'inscription<br>
+            Inscrivez-vous pour créer votre compte.
+        </p>
 
     @if ($errors->any())
         <div style="color: red;">
@@ -16,34 +24,37 @@
         @csrf
 
         <div>
-            <label for="name">Nom</label><br>
-            <input type="text" name="name" id="name" required value="{{ old('name') }}">
+            <label for="name">Nom</label>
+            <input type="text" name="name" id="name" required placeholder="name" required value="{{ old('name') }}">
         </div>
-        <br>
+        
 
         <div>
-            <label for="email">Email</label><br>
-            <input type="email" name="email" id="email" required value="{{ old('email') }}">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" required placeholder="nom@example.com" required value="{{ old('email') }}">
         </div>
-        <br>
+        
 
         <div>
-            <label for="password">Mot de passe</label><br>
-            <input type="password" name="password" id="password" required>
+            <label for="password">Mot de passe</label>
+            <input type="password" name="password" required placeholder="passworld" id="password" required>
         </div>
-        <br>
+        
 
         <div>
-            <label for="password_confirmation">Confirmer le mot de passe</label><br>
-            <input type="password" name="password_confirmation" id="password_confirmation" required>
+            <label for="password_confirmation">Confirmer le mot de passe</label>
+            <input type="password" name="password_confirmation" required placeholder="passworld ( et oui encore )" id="password_confirmation" required>
         </div>
-        <br>
+        
 
         <button type="submit">S'inscrire</button>
     </form>
 
+    <br><br>
+
     <p>
         Déjà un compte ? <a href="{{ route('login') }}">Se connecter</a>
     </p>
+</div>
 
 </x-layout.app>

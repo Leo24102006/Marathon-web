@@ -1,18 +1,17 @@
-<x-layout.app title="Bibliothèque">
 
-    {{-- 1. EN-TÊTE : Titre + BOUTON AJOUTER --}}
+<x-layout.app title="Bibliothèque">
+<div class="blanc"></div>
+
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
         <h1>Bibliothèque complète</h1>
 
         <div>
             @auth
-                {{-- Visible seulement si connecté --}}
                 <a href="{{ route('articles.create') }}"
                    style="background-color: black; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; font-weight: bold;">
                     + Ajouter un article
                 </a>
             @else
-                {{-- Lien de connexion si déconnecté --}}
                 <a href="{{ route('login') }}" style="color: blue; text-decoration: underline; font-size: 0.9em;">
                     Connecte-toi pour ajouter un article
                 </a>
@@ -20,7 +19,6 @@
         </div>
     </div>
 
-    {{-- 2. FILTRES DE RECHERCHE (Remis ici) --}}
     <form action="{{ route('articles.index') }}" method="GET"
           style="display: flex; gap: 10px; margin-bottom: 20px; padding: 15px; background: #f9f9f9; border: 1px solid #ddd; align-items: center; flex-wrap: wrap;">
 
@@ -62,7 +60,7 @@
 
     <hr>
 
-    {{-- 3. GRILLE DES ARTICLES --}}
+    {{-- GRILLE DES ARTICLES --}}
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
         @forelse($articles as $article)
             <div style="border: 1px solid #ddd; padding: 15px; background: white; border-radius: 5px;">
@@ -97,7 +95,7 @@
         @endforelse
     </div>
 
-    {{-- 4. PAGINATION --}}
+    {{-- PAGINATION --}}
     <div style="margin-top: 30px;">
         {{ $articles->links() }}
     </div>

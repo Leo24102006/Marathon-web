@@ -24,7 +24,7 @@
     </div>
 
     <a href="{{ route('accueil') }}">
-        <img src="{{ asset('images/logo.png') }}" alt="Logo Footer" style="opacity: 0.5;">
+        <img src="{{ asset('images/logo.png') }}" alt="Logo Footer">
     </a>
 </footer>
 

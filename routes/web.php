@@ -54,9 +54,14 @@ Route::middleware(['auth'])->group(function () {
 
     // SUIVRE UN UTILISATEUR
     Route::post('/user/{user}/follow', [UserController::class, 'toggleFollow'])->name('users.follow');
+
+    Route::post('/articles/{id}/like', [ArticleController::class, 'like'])->name('articles.like');
+    Route::post('/articles/{id}/dislike', [ArticleController::class, 'dislike'])->name('articles.dislike');
+    Route::post('/articles/{id}/avis', [ArticleController::class, 'storeAvis'])->name('articles.avis.store');
 });
 
 
 // --- 3. ROUTES "WILDCARD" (À la fin !) ---
 
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
+Route::get('/articles/{id}/download', [ArticleController::class, 'downloadMarkdown'])->name('articles.download');
