@@ -52,9 +52,16 @@ class ArticleController extends Controller
             }
         });
 
-        if ($request->filled('rythme_id')) $query->where('rythme_id', $request->rythme_id);
-        if ($request->filled('accessibilite_id')) $query->where('accessibilite_id', $request->accessibilite_id);
-        if ($request->filled('conclusion_id')) $query->where('conclusion_id', $request->conclusion_id);
+        // --- BLOC DES FILTRES (Reste inchangé) ---
+        if ($request->filled('rythme_id')) {
+            $query->where('rythme_id', $request->rythme_id);
+        }
+        if ($request->filled('accessibilite_id')) {
+            $query->where('accessibilite_id', $request->accessibilite_id);
+        }
+        if ($request->filled('conclusion_id')) {
+            $query->where('conclusion_id', $request->conclusion_id);
+        }
 
         $articles = $query->latest()->paginate(12);
 
@@ -153,7 +160,6 @@ class ArticleController extends Controller
             'conclusion_id' => 'required|exists:conclusions,id',
         ]);
 
-        // Gestion Image
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('articles/images', 'public');
             $validated['image'] = '/storage/' . $path;
@@ -173,7 +179,8 @@ class ArticleController extends Controller
 
         $article->update($validated);
 
-        return redirect()->route('articles.show', $article)->with('success', 'Article modifié avec succès !');
+        return redirect()->route('articles.index')
+        ->with('success', 'Article modifié avec succès !');
     }
     public function destroy($id) {
         $article = Article::findOrFail($id);
