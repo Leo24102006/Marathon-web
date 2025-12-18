@@ -11,35 +11,29 @@
         </div>
     @endif
 
-    {{-- Formulaire --}}
     <form method="POST" action="{{ route('articles.store') }}" enctype="multipart/form-data" style="max-width: 600px;">
         @csrf
 
-        {{-- Titre --}}
         <div style="margin-bottom: 15px;">
             <label style="font-weight: bold;">Titre :</label><br>
             <input type="text" name="titre" required style="width: 100%; padding: 8px;" value="{{ old('titre') }}">
         </div>
 
-        {{-- Résumé --}}
         <div style="margin-bottom: 15px;">
             <label style="font-weight: bold;">Résumé :</label><br>
             <textarea name="resume" required style="width: 100%; padding: 8px;">{{ old('resume') }}</textarea>
         </div>
 
-        {{-- Texte --}}
         <div style="margin-bottom: 15px;">
             <label style="font-weight: bold;">Texte complet :</label><br>
             <textarea name="texte" rows="10" required style="width: 100%; padding: 8px;">{{ old('texte') }}</textarea>
         </div>
 
-        {{-- Image --}}
         <div style="margin-bottom: 15px;">
             <label style="font-weight: bold;">Image (JPG, PNG) :</label><br>
             <input type="file" name="image" required accept="image/*">
         </div>
 
-        {{-- Média --}}
         <div style="margin-bottom: 15px;">
             <label style="font-weight: bold;">Fichier Média (Audio/Partition) :</label><br>
             <input type="file" name="media" required>
@@ -49,7 +43,6 @@
             <label style="font-weight: bold;">Rythme :</label><br>
             <select name="rythme_id" required style="width: 100%; padding: 8px;">
                 @foreach($rythmes as $rythme)
-                    {{-- On utilise ->texte --}}
                     <option value="{{ $rythme->id }}">{{ $rythme->texte }}</option>
                 @endforeach
             </select>
@@ -78,7 +71,6 @@
             <label for="en_ligne">Mettre en ligne immédiatement</label>
         </div>
 
-        {{-- BOUTON ENREGISTRER --}}
         <button type="submit"
                 style="background-color: black; color: white; padding: 10px 20px; border: none; font-size: 16px; cursor: pointer;">
             Enregistrer l'article

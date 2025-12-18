@@ -97,7 +97,7 @@
 
     <div style="margin-top: 30px;">
 
-        <h2>Discussion ({{ $article->avis->count() }})</h2>
+        <h2>Commentaire(s) ({{ $article->avis->count() }})</h2>
 
         <div style="background-color: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #ddd;">
             @auth

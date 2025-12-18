@@ -13,45 +13,6 @@
 <p class="grandtitre5">NEVILLE STAPLE, THE SPECIALS</p>
 <p class="grandtitre6">NEVILLE STAPLE, THE SPECIALS</p>
 <img class="homme_gauche_mi_banniere" src="images/homme_gauche.png" alt="Homme dansant à gauche">
-{{--
-    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
-
-
-        <label>Filtrer par :</label>
-
-        <select onchange="window.location.href=this.value">
-            <option value="{{ route('accueil') }}">-- Tous les rythmes --</option>
-            @foreach($rythmes as $r)
-                <option value="{{ route('articles.rythme', $r->id) }}">
-                    {{ $r->texte }}
-                </option>
-            @endforeach
-        </select>
-
-        <select onchange="window.location.href=this.value">
-            <option value="{{ route('accueil') }}">-- Accessibilité --</option>
-            @foreach($accessibilites as $a)
-                <option value="{{ route('articles.accessibilite', $a->id) }}">
-                    {{ $a->texte }}
-                </option>
-            @endforeach
-        </select>
-
-        <select onchange="window.location.href=this.value">
-            <option value="{{ route('accueil') }}">-- Avis --</option>
-            @foreach($conclusions as $c)
-                <option value="{{ route('articles.conclusion', $c->id) }}">
-                    {{ $c->texte }}
-                </option>
-            @endforeach
-        </select>
-
-        <a href="{{ route('accueil') }}">Réinitialiser</a>
-    </div>
-
-    <hr>
-
---}}
 
     <div class="carousel">
     <div class="group">
