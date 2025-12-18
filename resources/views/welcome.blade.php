@@ -1,5 +1,5 @@
-<<<<<<< HEAD
-<x-layout.app>
+
+<x-layout.app >
 <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
 <video autoplay muted loop playsinline class="video-bg">
   <source src="videos/danse.mp4" type="video/mp4">
@@ -12,12 +12,10 @@
 <p class="grandtitre4">BUT IT ALSO MAKES YOU THINK."</p>
 <p class="grandtitre5">NEVILLE STAPLE, THE SPECIALS</p>
 <p class="grandtitre6">NEVILLE STAPLE, THE SPECIALS</p>
-
-=======
-<x-layout.app title="Accueil">
+<img class="homme_gauche_mi_banniere" src="images/homme_gauche.png" alt="Homme dansant à gauche">
 
     <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
->>>>>>> ce089e8ec0175414193ddc1fbf1793b46f1a07a1
+
 
         <label>Filtrer par :</label>
 
@@ -53,14 +51,14 @@
 
     <hr>
 
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+    
 
-        @forelse($articles as $article)
-
-            <div style="border: 1px solid black; padding: 10px;">
-
+    <div class="carousel">
+    <div class="group">
+        @foreach($articles as $article)
+            <div class="carousel-item">
                 @if($article->image)
-                    <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}" style="width: 100%;">
+                    <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}">
                 @endif
 
                 <h3>
@@ -69,31 +67,30 @@
                     </a>
                 </h3>
 
-                <p>
-                    {{ Str::limit($article->resume, 100) }}
-                </p>
+                <p>{{ Str::limit($article->resume, 100) }}</p>
 
-                <p>
-                    <small>
-                        Par
-                        @if($article->user)
-                            <a href="{{ route('users.show', $article->user) }}">
-                                {{ $article->user->name }}
-                            </a>
-                        @else
-                            Inconnu
-                        @endif
-                    </small>
-                </p>
-
-                <a href="{{ route('articles.show', $article) }}">Lire la suite</a>
-
+                <small>
+                    Par
+                    @if($article->user)
+                        <a href="{{ route('users.show', $article->user) }}">
+                            {{ $article->user->name }}
+                        </a>
+                    @else
+                        Inconnu
+                    @endif
+                </small>
             </div>
-
-        @empty
-            <p>Aucun article ne correspond à votre recherche.</p>
-        @endforelse
-
+        @endforeach
     </div>
+    
+
+</div>
+    <img class="damier_transition" src="images/damier.png">
+    <img class="homme_gauche_fin" src="images/homme_gauche.png" alt="Homme dansant à gauche">
+    <img class="homme_droit_fin" src="images/homme_droit.png" alt="Homme dansant à gauche">
+
+
+</div>
 
 </x-layout.app>
+
