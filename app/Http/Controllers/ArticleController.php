@@ -217,23 +217,23 @@ class ArticleController extends Controller
         $article = Article::findOrFail($id);
         $userId = Auth::id();
 
+        // On regarde si l'utilisateur a déjà voté pour cet article
         $existingVote = $article->likes()->where('user_id', $userId)->first();
 
         if ($existingVote) {
             if ($existingVote->pivot->nature == 1) {
+                // Il avait déjà Liké : on annule le vote (Toggle)
                 $article->likes()->detach($userId);
             } else {
+                // Il avait Disliké : on change en Like (Mise à jour nature = 1)
                 $article->likes()->updateExistingPivot($userId, ['nature' => 1]);
             }
         } else {
+            // Aucun vote : on crée un Like (nature = 1)
             $article->likes()->attach($userId, ['nature' => 1]);
         }
 
-        return response()->json([
-            'likes' => $article->getLikesCountAttribute(),
-            'dislikes' => $article->getDislikesCountAttribute(),
-            'status' => $article->getCurrentUserVoteAttribute()
-        ]);
+        return back();
     }
 
     public function dislike($id)
@@ -245,19 +245,18 @@ class ArticleController extends Controller
 
         if ($existingVote) {
             if ($existingVote->pivot->nature == 0) {
+                // Il avait déjà Disliké : on annule le vote (Toggle)
                 $article->likes()->detach($userId);
             } else {
+                // Il avait Liké : on change en Dislike (Mise à jour nature = 0)
                 $article->likes()->updateExistingPivot($userId, ['nature' => 0]);
             }
         } else {
+            // Aucun vote : on crée un Dislike (nature = 0)
             $article->likes()->attach($userId, ['nature' => 0]);
         }
 
-        return response()->json([
-            'likes' => $article->getLikesCountAttribute(),
-            'dislikes' => $article->getDislikesCountAttribute(),
-            'status' => $article->getCurrentUserVoteAttribute()
-        ]);
+        return back();
     }
 
     public function storeAvis(Request $request, $id)

@@ -31,28 +31,22 @@ Route::get('/rythme/{rythme}', [ArticleController::class, 'rythme'])->name('arti
 Route::get('/accessibilite/{accessibilite}', [ArticleController::class, 'accessibilite'])->name('articles.accessibilite');
 Route::get('/conclusion/{conclusion}', [ArticleController::class, 'conclusion'])->name('articles.conclusion');
 
-// Profil public d'un utilisateur
 Route::get('/user/{user}', [UserController::class, 'show'])->name('users.show');
 
 
-// --- 2. ESPACE MEMBRE (Nécessite d'être connecté) ---
 
 Route::middleware(['auth'])->group(function () {
 
-    // ARTICLES : CRÉATION
     Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
     Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
 
-    // ARTICLES : MODIFICATION (C'est ici que ça manquait !)
     Route::get('/articles/{id}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
     Route::put('/articles/{id}', [ArticleController::class, 'update'])->name('articles.update');
 
-    // PROFIL UTILISATEUR
     Route::get('/profil', [ProfilController::class, 'index'])->name('profil.index');
     Route::get('/profil/edit', [ProfilController::class, 'edit'])->name('profil.edit');
     Route::patch('/profil', [ProfilController::class, 'update'])->name('profil.update');
 
-    // SUIVRE UN UTILISATEUR
     Route::post('/user/{user}/follow', [UserController::class, 'toggleFollow'])->name('users.follow');
 
     Route::post('/articles/{id}/like', [ArticleController::class, 'like'])->name('articles.like');
@@ -63,7 +57,8 @@ Route::middleware(['auth'])->group(function () {
 });
 
 
-// --- 3. ROUTES "WILDCARD" (À la fin !) ---
 
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');
 Route::get('/articles/{id}/download', [ArticleController::class, 'downloadMarkdown'])->name('articles.download');
+
+Route::view('/interview', 'interview.show')->name('interview.show');
