@@ -143,12 +143,17 @@ class ArticleController extends Controller
             'resume' => 'required|string',
             'texte' => 'required|string',
             'image' => 'nullable|image|max:2048',
-            'media' => 'required|url',
+
+            // MODIFICATION ICI : On attend un fichier (file) et non une URL
+            // On le rend 'nullable' pour ne pas obliger à le changer à chaque fois
+            'media' => 'nullable|file|mimes:mp3,wav,ogg|max:20480',
+
             'rythme_id' => 'required|exists:rythmes,id',
             'accessibilite_id' => 'required|exists:accessibilites,id',
             'conclusion_id' => 'required|exists:conclusions,id',
         ]);
 
+        // Gestion Image
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('articles/images', 'public');
             $validated['image'] = '/storage/' . $path;
@@ -156,12 +161,19 @@ class ArticleController extends Controller
             unset($validated['image']);
         }
 
+        // GESTION DU FICHIER AUDIO (MP3)
+        if ($request->hasFile('media')) {
+            $path = $request->file('media')->store('articles/medias', 'public');
+            $validated['media'] = '/storage/' . $path;
+        } else {
+            unset($validated['media']);
+        }
+
         $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
 
         $article->update($validated);
 
-        return redirect()->route('articles.index')
-        ->with('success', 'Article modifié avec succès !');
+        return redirect()->route('articles.show', $article)->with('success', 'Article modifié avec succès !');
     }
     public function destroy($id) {
         $article = Article::findOrFail($id);

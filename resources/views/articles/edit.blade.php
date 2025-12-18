@@ -2,7 +2,6 @@
 
     <h1>Modifier l'article : {{ $article->titre }}</h1>
 
-    {{-- Affichage des erreurs --}}
     @if ($errors->any())
         <div>
             <ul>
@@ -53,11 +52,19 @@
 
         <br>
 
-        {{-- CORRECTION ICI : Input URL et non File --}}
         <div>
-            <label for="media">Lien Média (URL) :</label>
+            <label for="media">Fichier Audio Actuel (MP3) :</label>
             <br>
-            <input type="url" name="media" id="media" value="{{ old('media', $article->media) }}" required>
+
+            <div style="margin-bottom: 5px;">
+                <audio controls src="{{ asset($article->media) }}" style="height: 30px;"></audio>
+            </div>
+
+            <label style="font-size: 0.9em; color: gray;">
+                Sélectionner un nouveau fichier pour remplacer l'actuel (sinon laisser vide) :
+            </label>
+            <br>
+            <input type="file" name="media" id="media" accept=".mp3,audio/mpeg">
         </div>
 
         <br>
