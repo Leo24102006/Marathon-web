@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class ArticleController extends Controller
 {
@@ -160,7 +161,25 @@ class ArticleController extends Controller
 
         return redirect()->route('articles.show', $article)->with('success', 'Article modifié avec succès !');
     }
+    public function destroy($id) {
+        $article = Article::findOrFail($id);
+        
+        // On compare l'ID de l'utilisateur connecté avec le user_id de l'article
+        if ($article->user_id !== Auth::id()) {
+            abort(403, "Vous n'êtes pas autorisé à supprimer cet article.");
+        }
+        
+        if ($article->image) {
+            // On retire le '/storage/' du début pour avoir le chemin relatif
+            $path = str_replace('/storage/', '', $article->image);
+            Storage::disk('public')->delete($path);
+        }
+        
+        $article->delete();
 
+        return redirect()->route('accueil')->with('success', 'Article supprimé avec succès !');
+
+}
     public function rythme(Rythme $rythme)
     {
         return $this->filtreVieux($rythme->articles(), 'Genre : ' . $rythme->texte);
