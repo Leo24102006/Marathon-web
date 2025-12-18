@@ -453,3 +453,53 @@ body {
     background-color: #fff;
 }
 
+.flash-notification {
+    position: fixed;
+    top: 150px;
+    right: 20px;
+    z-index: 99999;
+
+    background-color: white;
+    color: #333;
+    padding: 15px 25px;
+    border-left: 6px solid #28a745;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1rem;
+
+    animation: slideIn 0.5s ease-out, fadeOut 0.5s 3.5s forwards;
+    font-family: inherit;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* --- Groupe Case à cocher (Se souvenir / Consentement) --- */
+.formulaire-contact .checkbox-group {
+    display: flex;
+    align-items: center; /* Aligne verticalement la case et le texte */
+    gap: 10px;           /* Espace entre la case et le texte */
+    margin-bottom: 20px;
+}
+
+.formulaire-contact .checkbox-group input[type="checkbox"] {
+    width: auto; /* Empêche la case de prendre toute la largeur */
+    margin: 0;
+    cursor: pointer;
+}
+
+.formulaire-contact .checkbox-group label {
+    font-weight: normal;
+    text-transform: none;
+    margin: 0;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
