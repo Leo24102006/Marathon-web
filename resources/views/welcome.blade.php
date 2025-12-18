@@ -70,44 +70,41 @@
 
         @forelse($articles as $article)
 
-            <div style="border: 1px solid #ddd; padding: 15px; background: white; border-radius: 5px;">
+            <div style="border: 1px solid black; padding: 10px;">
 
-                {{-- Image --}}
-                <div style="height: 200px; overflow: hidden; margin-bottom: 10px;">
-                    <img src="{{ $article->image ? asset($article->image) : 'https://via.placeholder.com/400x200' }}"
-                         alt="{{ $article->titre }}"
-                         style="width: 100%; height: 100%; object-fit: cover;">
-                </div>
+                @if($article->image)
+                    <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}" style="width: 100%;">
+                @endif
 
-                {{-- Titre --}}
-                <h3 style="margin-top: 0;">
-                    <a href="{{ route('articles.show', $article->id) }}" style="text-decoration: none; color: black;">
+                <h3>
+                    <a href="{{ route('articles.show', $article) }}">
                         {{ $article->titre }}
                     </a>
                 </h3>
 
-                {{-- Résumé --}}
-                <p style="color: #666; font-size: 0.9em;">
+                <p>
                     {{ Str::limit($article->resume, 100) }}
                 </p>
 
-                {{-- Auteur --}}
-                <p style="font-size: 0.8em; color: #888;">
-                    Par {{ $article->user->name ?? 'Inconnu' }}
+                <p>
+                    <small>
+                        Par
+                        @if($article->user)
+                            <a href="{{ route('users.show', $article->user) }}">
+                                {{ $article->user->name }}
+                            </a>
+                        @else
+                            Inconnu
+                        @endif
+                    </small>
                 </p>
 
-                {{-- Bouton --}}
-                <a href="{{ route('articles.show', $article->id) }}"
-                   style="display: inline-block; background: black; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px;">
-                    Lire la suite
-                </a>
+                <a href="{{ route('articles.show', $article) }}">Lire la suite</a>
 
             </div>
 
         @empty
-            <div style="grid-column: 1 / -1; text-align: center; padding: 20px;">
-                <p>Aucun article pour le moment.</p>
-            </div>
+            <p>Aucun article ne correspond à votre recherche.</p>
         @endforelse
 
     </div>
