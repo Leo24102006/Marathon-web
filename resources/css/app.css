@@ -557,6 +557,56 @@ body {
     background-color: #fff;
 }
 
+.flash-notification {
+    position: fixed;
+    top: 150px;
+    right: 20px;
+    z-index: 99999;
+
+    background-color: white;
+    color: #333;
+    padding: 15px 25px;
+    border-left: 6px solid #28a745;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1rem;
+
+    animation: slideIn 0.5s ease-out, fadeOut 0.5s 3.5s forwards;
+    font-family: inherit;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* --- Groupe Case à cocher (Se souvenir / Consentement) --- */
+.formulaire-contact .checkbox-group {
+    display: flex;
+    align-items: center; /* Aligne verticalement la case et le texte */
+    gap: 10px;           /* Espace entre la case et le texte */
+    margin-bottom: 20px;
+}
+
+.formulaire-contact .checkbox-group input[type="checkbox"] {
+    width: auto; /* Empêche la case de prendre toute la largeur */
+    margin: 0;
+    cursor: pointer;
+}
+
+.formulaire-contact .checkbox-group label {
+    font-weight: normal;
+    text-transform: none;
+    margin: 0;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
 
 /* ARTICLE */
 
@@ -804,4 +854,319 @@ hr {
     text-decoration: none !important;
     font-weight: bold;
     transition: color 0.3s;
+}
+
+/* PROFIL PAGE STYLES */
+
+.profil-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.profil-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+.profil-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+}
+
+.profil-content {
+    display: flex;
+    gap: 40px;
+    flex: 1;
+}
+
+.profil-info {
+    flex-shrink: 0;
+}
+
+.profil-avatar {
+    border-radius: 50%;
+    border: 3px solid #000;
+    width: 150px !important;
+    height: 150px !important;
+    object-fit: cover;
+}
+
+.profil-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.profil-details p {
+    margin: 0;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+}
+
+.profil-details strong {
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.profil-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: right;
+}
+
+.profil-edit-link {
+    color: #000;
+    text-decoration: underline;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.profil-edit-link:hover {
+    opacity: 0.7;
+}
+
+.profil-logout-form {
+    margin: 0;
+}
+
+.profil-logout-btn {
+    background: #000;
+    color: #fff;
+    padding: 8px 20px;
+    border: 2px solid #000;
+    border-radius: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.profil-logout-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+.profil-separator {
+    border: none;
+    border-top: 2px solid #000;
+    margin: 30px 0;
+}
+
+.profil-section-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 30px 0 20px 0;
+    color: #000;
+}
+
+.profil-stats {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-item {
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    padding: 15px;
+    background: #f5f5f5;
+    border-left: 4px solid #000;
+}
+
+.profil-articles-table {
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+
+.profil-articles-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.profil-articles-table th {
+    background: #000;
+    color: #fff;
+    padding: 12px;
+    text-align: left;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.profil-articles-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.profil-articles-table tbody tr:hover {
+    background: #f9f9f9;
+}
+
+.profil-articles-table a {
+    color: #000;
+    text-decoration: underline;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.profil-articles-table a:hover {
+    opacity: 0.6;
+}
+
+.profil-no-articles {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+}
+
+/* EDIT PROFIL PAGE STYLES */
+
+.edit-profil-container {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.edit-profil-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+.edit-profil-errors {
+    background: #ffebee;
+    border: 2px solid #c62828;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+}
+
+.edit-profil-error-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: #c62828;
+    font-weight: 600;
+}
+
+.edit-profil-error-list li {
+    padding: 5px 0;
+}
+
+.edit-profil-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.edit-profil-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.edit-profil-label {
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    color: #000;
+}
+
+.edit-profil-input,
+.edit-profil-file-input {
+    padding: 12px 15px;
+    border: 2px solid #000;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+    transition: all 0.3s ease;
+}
+
+.edit-profil-input:focus,
+.edit-profil-file-input:focus {
+    outline: none;
+    background: #f5f5f5;
+    box-shadow: inset 0 0 0 2px #000;
+}
+
+.edit-profil-current-avatar {
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.edit-profil-avatar-preview {
+    border: 2px solid #000;
+    border-radius: 4px;
+    margin-left: 10px;
+}
+
+.edit-profil-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.edit-profil-btn-save,
+.edit-profil-btn-cancel {
+    flex: 1;
+    padding: 12px 30px;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 2px solid #000;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edit-profil-btn-save {
+    background: #000;
+    color: #fff;
+}
+
+.edit-profil-btn-save:hover {
+    background: #fff;
+    color: #000;
+}
+
+.edit-profil-btn-cancel {
+    background: #fff;
+    color: #000;
+}
+
+.edit-profil-btn-cancel:hover {
+    background: #000;
+    color: #fff;
+}
+
+.largeur_maximum {
+    max-width: 800px;
+    margin: 0 auto;
 }

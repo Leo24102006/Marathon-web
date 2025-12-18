@@ -2,8 +2,6 @@
 
     <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
 
-
-
     <h1>{{ $article->titre }}</h1>
 
     <div>
@@ -12,7 +10,17 @@
 
     <p>
         <strong>Publié le :</strong> {{ $article->created_at->format('d/m/Y') }} <br>
-        <strong>Créé par :</strong> {{ $article->user->name ?? 'Inconnu' }} <br>
+
+        <strong>Créé par :</strong>
+        @if($article->user)
+            <a href="{{ route('users.show', $article->user) }}" style="color: blue; text-decoration: underline;">
+                {{ $article->user->name }}
+            </a>
+        @else
+            Inconnu
+        @endif
+        <br>
+
         <span style="color: red; font-weight: bold;">{{ $article->nb_vues }} vues</span>
     </p>
 
@@ -25,16 +33,12 @@
         @endif
     </p>
 
-
-
     <h3>Caractéristiques</h3>
     <ul>
         <li><strong>Rythme :</strong> {{ $article->rythme->texte ?? 'Non défini' }}</li>
         <li><strong>Accessibilité :</strong> {{ $article->accessibilite->texte ?? 'Non défini' }}</li>
         <li><strong>Conclusion :</strong> {{ $article->conclusion->texte ?? 'Non défini' }}</li>
     </ul>
-
-
 
     <h3>Résumé</h3>
     <p>
@@ -122,7 +126,13 @@
                 <div style="border-bottom: 1px solid #eee; padding: 15px 0;">
                     <div style="margin-bottom: 5px; display: flex; align-items: center; gap: 10px;">
                         <strong style="font-size: 1.1em;">
-                            {{ $avis->user->name ?? 'Utilisateur supprimé' }}
+                            @if($avis->user)
+                                <a href="{{ route('users.show', $avis->user) }}" style="color: inherit; text-decoration: none;">
+                                    {{ $avis->user->name }}
+                                </a>
+                            @else
+                                Utilisateur supprimé
+                            @endif
                         </strong>
                         <span style="color: gray; font-size: 0.85em;">
                             • {{ $avis->created_at->diffForHumans() }}
@@ -142,15 +152,16 @@
     </div>
 
     @auth
-        <div style="margin-top: 20px; padding: 15px;">
-            <a href="{{ route('articles.edit', $article->id) }}">
-                <button>Modifier cet article</button>
-            </a>
-        </div>
-        @if(Auth::id() === $article->user_id)
+        <div style="margin-top: 20px; padding: 15px; border-top: 1px solid #eee;">
 
+            <a href="{{ route('articles.edit', $article->id) }}" style="text-decoration: none;">
+                <button style="cursor: pointer; padding: 10px 20px;">Modifier cet article</button>
+            </a>
+
+            @if(Auth::id() === $article->user_id)
                 <form action="{{ route('articles.destroy', $article->id) }}" method="POST"
-                      onsubmit="return confirm('Es-tu sûr de vouloir supprimer définitivement cet article ?');">
+                      onsubmit="return confirm('Es-tu sûr de vouloir supprimer définitivement cet article ?');"
+                      style="display: inline-block; margin-left: 10px;">
                     @csrf
                     @method('DELETE')
                     <button type="submit"
@@ -158,8 +169,8 @@
                         Supprimer l'article
                     </button>
                 </form>
-            </div>
-        @endif
+            @endif
+        </div>
     @else
         <p><em>Connectez-vous pour modifier cet article.</em></p>
     @endauth
