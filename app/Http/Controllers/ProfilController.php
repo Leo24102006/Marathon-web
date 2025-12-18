@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rules;
+use Illuminate\Support\Facades\Hash;
 
 class ProfilController extends Controller
 {
@@ -22,24 +24,32 @@ class ProfilController extends Controller
     {
         $user = Auth::user();
 
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'avatar' => 'nullable|image|max:2048', // Image max 2Mo
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'avatar' => ['nullable', 'image', 'max:2048'],
+
+            // Validation spéciale pour le mot de passe
+            'current_password' => ['nullable', 'required_with:password', 'current_password'],
+            'password' => ['nullable', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $user->name = $request->input('name');
+        // Update Nom
+        $user->name = $validated['name'];
 
+        // Update Avatar
         if ($request->hasFile('avatar')) {
-            if ($user->avatar) {
-                Storage::disk('public')->delete($user->avatar);
-            }
-
             $path = $request->file('avatar')->store('avatars', 'public');
-            $user->avatar = $path;
+            $user->avatar = 'storage/' . $path;
+        }
+
+        // Update Mot de passe (seulement si rempli)
+        if ($request->filled('password')) {
+            $user->password = Hash::make($validated['password']);
         }
 
         $user->save();
 
-        return redirect()->route('profil.index');
+        return redirect()->route('profil.index')
+            ->with('success', 'Profil mis à jour avec succès !');
     }
 }

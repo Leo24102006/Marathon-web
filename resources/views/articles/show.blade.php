@@ -1,60 +1,58 @@
 <x-layout.app>
+             <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
 
-    <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
+    <div class="blanc2"></div>
+    <div class="article-page largeur_maximum">
+    <a href="{{ route('accueil') }}" class="article-back">← Retour à l'accueil</a>
+
+        <h1 class="article-title-main">{{ $article->titre }}</h1>
+
+        <div class="article-image-main">
+            <img src="{{ asset($article->image) }}" alt="Image de {{ $article->titre }}">
+        </div>
+
+        <div class="article-meta">
+            <p>
+                <strong>Publié le :</strong> {{ $article->created_at->format('d/m/Y') }}<br>
+
+                <strong>Créé par :</strong>
+                @if($article->user)
+                    <a href="{{ route('users.show', $article->user) }}" class="article-author">
+                        {{ $article->user->name }}
+                    </a>
+                @else
+                    Inconnu
+                @endif
+            </p>
+
+            <span class="article-views">{{ $article->nb_vues }} vues</span>
+        </div>
+
+        <p class="article-status">
+            <strong>Statut :</strong>
+            {{ $article->en_ligne ? 'Public' : 'Privé / Brouillon' }}
+        </p>
+
+        <h3 class="article-section-title">Caractéristiques</h3>
+        <ul class="article-features">
+            <li><strong>Rythme :</strong> {{ $article->rythme->texte ?? 'Non défini' }}</li>
+            <li><strong>Accessibilité :</strong> {{ $article->accessibilite->texte ?? 'Non défini' }}</li>
+            <li><strong>Conclusion :</strong> {{ $article->conclusion->texte ?? 'Non défini' }}</li>
+        </ul>
+
+        
+
+        <h3 class="article-section-title">Contenu</h3>
+        <div class="article-content">{{ $article->texte }}</div>
+
+        <div class="article-media">
+            <strong>Fichier joint :</strong>
+            <a href="{{ asset($article->media) }}" target="_blank">Télécharger / Voir</a>
+        </div>
 
 
-
-    <h1>{{ $article->titre }}</h1>
-
-    <div>
-        <img src="{{ asset($article->image) }}" alt="Image de {{ $article->titre }}" width="400">
-    </div>
-
-    <p>
-        <strong>Publié le :</strong> {{ $article->created_at->format('d/m/Y') }} <br>
-        <strong>Créé par :</strong> {{ $article->user->name ?? 'Inconnu' }} <br>
-        <span style="color: red; font-weight: bold;">{{ $article->nb_vues }} vues</span>
-    </p>
-
-    <p>
-        <strong>Statut :</strong>
-        @if($article->en_ligne)
-            Public
-        @else
-            Privé / Brouillon
-        @endif
-    </p>
-
-
-
-    <h3>Caractéristiques</h3>
-    <ul>
-        <li><strong>Rythme :</strong> {{ $article->rythme->texte ?? 'Non défini' }}</li>
-        <li><strong>Accessibilité :</strong> {{ $article->accessibilite->texte ?? 'Non défini' }}</li>
-        <li><strong>Conclusion :</strong> {{ $article->conclusion->texte ?? 'Non défini' }}</li>
-    </ul>
-
-
-
-    <h3>Résumé</h3>
-    <p>
-        {{ $article->resume }}
-    </p>
-
-    <h3>Contenu</h3>
-    <div style="white-space: pre-wrap; border: 1px solid #ccc; padding: 10px;">{{ $article->texte }}</div>
-
-    <br>
-
-    <div style="background-color: #eee; padding: 10px;">
-        <strong>Fichier joint (Partition/Audio) :</strong> <br>
-        <a href="{{ asset($article->media) }}" target="_blank">
-            [Télécharger / Voir le fichier]
-        </a>
-    </div>
-
-    <hr>
-    <div style="margin: 20px 0; padding: 15px; background-color: #f8f9fa; border: 1px solid #ddd; border-radius: 8px; display: inline-block;">
+    
+    <div class="article-votes" style="margin: 20px 0; padding: 15px; background-color: #f8f9fa; border: 1px solid #ddd; border-radius: 8px; display: inline-block;">
 
         <div style="display: flex; gap: 15px; align-items: center;">
 
@@ -88,11 +86,11 @@
     </div>
     <hr style="margin-top: 40px; border-top: 2px solid #eee;">
 
-    <div style="margin-top: 30px;">
+    <div class="article-comments" style="margin-top: 30px;">
 
         <h2>Commentaire(s) ({{ $article->avis->count() }})</h2>
 
-        <div style="background-color: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #ddd;">
+        <div class="comment-form" style="background-color: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #ddd;">
             @auth
                 <form action="{{ route('articles.avis.store', $article->id) }}" method="POST">
                     @csrf
@@ -116,13 +114,19 @@
                 </p>
             @endauth
         </div>
-        <div class="liste-avis">
+        <div class="comment-list">
             @forelse($article->avis->sortByDesc('created_at') as $avis)
 
                 <div style="border-bottom: 1px solid #eee; padding: 15px 0;">
                     <div style="margin-bottom: 5px; display: flex; align-items: center; gap: 10px;">
                         <strong style="font-size: 1.1em;">
-                            {{ $avis->user->name ?? 'Utilisateur supprimé' }}
+                            @if($avis->user)
+                                <a href="{{ route('users.show', $avis->user) }}" style="color: inherit; text-decoration: none;">
+                                    {{ $avis->user->name }}
+                                </a>
+                            @else
+                                Utilisateur supprimé
+                            @endif
                         </strong>
                         <span style="color: gray; font-size: 0.85em;">
                             • {{ $avis->created_at->diffForHumans() }}
@@ -142,15 +146,16 @@
     </div>
 
     @auth
-        <div style="margin-top: 20px; padding: 15px;">
-            <a href="{{ route('articles.edit', $article->id) }}">
-                <button>Modifier cet article</button>
-            </a>
-        </div>
-        @if(Auth::id() === $article->user_id)
+        <div style="margin-top: 20px; padding: 15px; border-top: 1px solid #eee;">
 
+            <a href="{{ route('articles.edit', $article->id) }}" style="text-decoration: none;">
+                <button style="cursor: pointer; padding: 10px 20px;">Modifier cet article</button>
+            </a>
+
+            @if(Auth::id() === $article->user_id)
                 <form action="{{ route('articles.destroy', $article->id) }}" method="POST"
-                      onsubmit="return confirm('Es-tu sûr de vouloir supprimer définitivement cet article ?');">
+                      onsubmit="return confirm('Es-tu sûr de vouloir supprimer définitivement cet article ?');"
+                      style="display: inline-block; margin-left: 10px;">
                     @csrf
                     @method('DELETE')
                     <button type="submit"
@@ -158,10 +163,10 @@
                         Supprimer l'article
                     </button>
                 </form>
-            </div>
-        @endif
+            @endif
+        </div>
     @else
         <p><em>Connectez-vous pour modifier cet article.</em></p>
     @endauth
-
+</div>
 </x-layout.app>
