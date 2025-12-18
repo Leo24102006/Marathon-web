@@ -58,6 +58,12 @@
 <div class="archive">
     <img class="damier_transition" src="images/galeriearchive.png">
 
-</div> 
+</div>
+    <div class="interview">
+        <a href="{{ route('interview.show') }}">
+            <img src="{{ asset('images/interview.jpg') }}" alt="Interview">
+            <p>INTERVIEW</p>
+        </a>
+    </div>
 
 </x-layout.app>
