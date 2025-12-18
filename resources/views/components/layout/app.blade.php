@@ -23,15 +23,19 @@
     {{ $slot }}
 </main>
 
-<footer>
-    <div>
+<footer>  
+
+<a href="{{ route('accueil') }}">
+        <img src="{{ asset('images/logo.png') }}" alt="Logo Footer">
+    </a>
+    
+ <div class="mention">
         <h4>IUT de Lens</h4>
         <p>Marathon du Web - {{ date('Y') }}</p>
     </div>
 
-    <a href="{{ route('accueil') }}">
-        <img src="{{ asset('images/logo.png') }}" alt="Logo Footer">
-    </a>
+    <img src="{{ asset('images/homme_gauche.png') }}" alt="homme ska" class="persofooter">
+
 </footer>
 
 </body>

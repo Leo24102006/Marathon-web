@@ -2,7 +2,7 @@
 
     <img src="{{ asset('images/damier.png') }}" alt="Damier">
 
-    <img src="{{ asset('images/logo.png') }}" alt="Logo">
+    <img src="{{ asset('images/logo.png') }}" alt="Logo" >
 
     <nav>
         <a href="{{ route('accueil') }}">Accueil</a>

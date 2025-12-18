@@ -37,13 +37,13 @@
 
         <div>
             <label for="password">Mot de passe</label>
-            <input type="password" name="password" required placeholder="passworld" id="password" required>
+            <input type="password" name="password" required placeholder="password" id="password" required>
         </div>
         
 
         <div>
             <label for="password_confirmation">Confirmer le mot de passe</label>
-            <input type="password" name="password_confirmation" required placeholder="passworld ( et oui encore )" id="password_confirmation" required>
+            <input type="password" name="password_confirmation" required placeholder="password ( et oui encore )" id="password_confirmation" required>
         </div>
         
 
