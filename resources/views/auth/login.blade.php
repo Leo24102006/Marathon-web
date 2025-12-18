@@ -1,4 +1,4 @@
-<x-layout.guest title="Connexion">
+<x-layout.app title="Connexion">
 
     <form action="{{route("login")}}" method="post">
         @csrf
@@ -8,4 +8,4 @@
         <input type="submit"/><br/>
     </form>
 
-</x-layout.guest>
+</x-layout.app>
