@@ -54,6 +54,22 @@
                 <input type="url" name="media" id="media" class="form-input"
                        value="{{ old('media', $article->media) }}" required>
             </div>
+        <br>
+
+        <div>
+            <label for="media">Fichier Audio Actuel (MP3) :</label>
+            <br>
+
+            <div style="margin-bottom: 5px;">
+                <audio controls src="{{ asset($article->media) }}" style="height: 30px;"></audio>
+            </div>
+
+            <label style="font-size: 0.9em; color: gray;">
+                Sélectionner un nouveau fichier pour remplacer l'actuel (sinon laisser vide) :
+            </label>
+            <br>
+            <input type="file" name="media" id="media" accept=".mp3,audio/mpeg">
+        </div>
 
             {{-- Rythme --}}
             <div class="form-group">

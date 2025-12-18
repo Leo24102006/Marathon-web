@@ -1,16 +1,18 @@
 <header class="entete">
 
-    <img src="{{ asset('images/damier.png') }}" alt="Damier">
+    <div class="logo-container">
+        <img src="{{ asset('images/damier.png') }}" alt="Damier" class="img-damier">
+        <img src="{{ asset('images/logo.png') }}" alt="Logo" class="img-logo">
+    </div>
 
-    <img src="{{ asset('images/logo.png') }}" alt="Logo" >
-
-    <nav>
-        <a href="{{ route('accueil') }}">Accueil</a>
+    <nav class="navbar-menu">
+        <a href="{{ route('accueil') }}">Home</a>
         <a href="{{ route('articles.index') }}">Articles</a>
+        <a href="{{ route('users.index') }}">Communauté</a>
         <a href="{{ route('contact') }}">Contact</a>
 
         @auth
-            <a href="/home">Mon Espace</a>
+            <a href="/home">Profil</a>
 
             <form method="POST" action="{{ route('logout') }}" class="logout-form">
                 @csrf

@@ -40,7 +40,7 @@
             <li><strong>Conclusion :</strong> {{ $article->conclusion->texte ?? 'Non défini' }}</li>
         </ul>
 
-        
+
 
         <h3 class="article-section-title">Contenu</h3>
         <div class="article-content">{{ $article->texte }}</div>
@@ -49,9 +49,25 @@
             <strong>Fichier joint :</strong>
             <a href="{{ asset($article->media) }}" target="_blank">Télécharger / Voir</a>
         </div>
+    <div style="background-color: #eee; padding: 15px; margin-top: 20px; border-radius: 5px;">
+        <strong style="display: block; margin-bottom: 10px;">Écouter l'extrait (Audio) :</strong>
+
+        <audio controls style="width: 100%;">
+            <source src="{{ $article->media }}">
+
+            Votre navigateur ne supporte pas le lecteur audio.
+            <a href="{{ $article->media }}">Cliquez ici pour télécharger.</a>
+        </audio>
+
+        <div style="margin-top: 8px; font-size: 0.85em; text-align: right;">
+            <a href="{{ $article->media }}" target="_blank" style="color: #666; text-decoration: underline;">
+                Ouvrir le fichier directement
+            </a>
+        </div>
+    </div>
 
 
-    
+
     <div class="article-votes" style="margin: 20px 0; padding: 15px; background-color: #f8f9fa; border: 1px solid #ddd; border-radius: 8px; display: inline-block;">
 
         <div style="display: flex; gap: 15px; align-items: center;">
