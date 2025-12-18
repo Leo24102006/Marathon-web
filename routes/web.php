@@ -59,6 +59,4 @@ Route::middleware(['auth'])->group(function () {
 
 // --- 3. ROUTES "WILDCARD" (À la fin !) ---
 
-// On met le "show" à la toute fin.
-// Si on le met au début, il intercepte "/articles/create" en pensant que "create" est un ID.
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('articles.show');

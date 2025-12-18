@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Laravel\Fortify\Fortify;
+use Illuminate\Pagination\Paginator; // <--- 1. AJOUT IMPORTANT ICI
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,6 +21,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // <--- 2. AJOUT IMPORTANT ICI (Répare les flèches géantes)
+        Paginator::useBootstrapFive();
+
+        // Ton code existant pour Fortify (On le garde !)
         Fortify::loginView(function () {
             return view('auth.login');
         });
