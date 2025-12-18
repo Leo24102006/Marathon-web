@@ -1,13 +1,17 @@
 @props(['article'])
 
 <div class="article-card">
-<div>
-    <div>
-        <div class="absolute bottom-3 left-4">
-                <span class="bg-black/40 backdrop-blur border border-purple-500/30 text-xs px-2 py-1 rounded text-purple-200 uppercase tracking-wider">
-                    {{ $rythmes->enligne }}
-                </span>
-        </div>
+
+    <div class="article-badge-container">
+        @if($article->en_ligne)
+            <span class="bg-green-600 text-white text-xs font-bold px-2 py-1 rounded shadow">
+                PUBLIÉ
+            </span>
+        @else
+            <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded shadow">
+                BROUILLON
+            </span>
+        @endif
     </div>
     <a href="{{ route('articles.show', $article) }}">
 
@@ -49,5 +53,4 @@
 
         — {{ $article->nb_vues }} vues
     </small>
-</div>
 </div>
