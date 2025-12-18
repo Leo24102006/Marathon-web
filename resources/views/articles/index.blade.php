@@ -1,4 +1,6 @@
+
 <x-layout.app title="Bibliothèque">
+<div class="blanc"></div>
 
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
         <h1>Bibliothèque complète</h1>
