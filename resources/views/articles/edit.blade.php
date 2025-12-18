@@ -2,7 +2,6 @@
 
     <h1>Modifier l'article : {{ $article->titre }}</h1>
 
-    {{-- Affichage des erreurs --}}
     @if ($errors->any())
         <div style="color: red;">
             <ul>
@@ -15,30 +14,26 @@
 
     <form method="POST" action="{{ route('articles.update', $article->id) }}" enctype="multipart/form-data">
         @csrf
-        @method('PUT') {{-- Indispensable pour dire à Laravel que c'est une mise à jour --}}
+        @method('PUT')
 
-        {{-- Titre --}}
         <div>
             <label>Titre :</label>
             <input type="text" name="titre" value="{{ old('titre', $article->titre) }}" required>
         </div>
         <br>
 
-        {{-- Résumé --}}
         <div>
             <label>Résumé :</label>
             <textarea name="resume" required>{{ old('resume', $article->resume) }}</textarea>
         </div>
         <br>
 
-        {{-- Texte --}}
         <div>
             <label>Texte complet :</label>
             <textarea name="texte" rows="5" required>{{ old('texte', $article->texte) }}</textarea>
         </div>
         <br>
 
-        {{-- Image --}}
         <div>
             <label>Image (laisser vide pour garder l'actuelle) :</label>
             <br>
@@ -48,7 +43,6 @@
         </div>
         <br>
 
-        {{-- Média --}}
         <div>
             <label>Fichier Média (laisser vide pour garder l'actuel) :</label>
             <br>
@@ -58,7 +52,6 @@
         </div>
         <br>
 
-        {{-- Menus déroulants --}}
         <div>
             <label>Rythme :</label>
             <select name="rythme_id" required>
@@ -95,7 +88,6 @@
         </div>
         <br>
 
-        {{-- Checkbox --}}
         <div>
             <input type="checkbox" name="en_ligne" value="1" {{ $article->en_ligne ? 'checked' : '' }}>
             <label>Mettre en ligne</label>

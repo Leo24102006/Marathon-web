@@ -51,7 +51,7 @@
 
     <hr>
 
-    
+
 
     <div class="carousel">
     <div class="group">
@@ -82,7 +82,7 @@
             </div>
         @endforeach
     </div>
-    
+
 
 </div>
     <div class = "ss_damier">
@@ -95,4 +95,3 @@
 </div>
 
 </x-layout.app>
-

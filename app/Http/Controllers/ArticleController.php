@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Accessibilite;
 use App\Models\Article;
+use App\Models\Avis;
 use App\Models\Conclusion;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -14,7 +15,6 @@ class ArticleController extends Controller
 {
     use AuthorizesRequests;
 
-    // PAGE D'ACCUEIL : 9 articles récents
     public function home(Request $request)
     {
         $query = Article::query();
@@ -24,12 +24,10 @@ class ArticleController extends Controller
                 $q->orWhere('user_id', Auth::id());
             }
         });
-        // Filtres
         if ($request->filled('rythme_id')) $query->where('rythme_id', $request->rythme_id);
         if ($request->filled('accessibilite_id')) $query->where('accessibilite_id', $request->accessibilite_id);
         if ($request->filled('conclusion_id')) $query->where('conclusion_id', $request->conclusion_id);
 
-        // Limite à 9
         $articles = $query->latest()->take(9)->get();
 
         $rythmes = Rythme::all();
@@ -39,7 +37,6 @@ class ArticleController extends Controller
         return view('welcome', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));
     }
 
-    // PAGE BIBLIOTHÈQUE : TOUS les articles (avec pagination)
     public function index(Request $request)
     {
 
@@ -53,26 +50,21 @@ class ArticleController extends Controller
         $articles = $query->get();
         $query = Article::where('en_ligne', 1);
 
-        // Filtres (Identiques à l'accueil pour que la recherche marche ici aussi)
         if ($request->filled('rythme_id')) $query->where('rythme_id', $request->rythme_id);
         if ($request->filled('accessibilite_id')) $query->where('accessibilite_id', $request->accessibilite_id);
         if ($request->filled('conclusion_id')) $query->where('conclusion_id', $request->conclusion_id);
 
-        // PAGINATION (12 par page)
         $articles = $query->latest()->paginate(12);
 
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
 
-        // IMPORTANT : On appelle la vue 'articles.index' et pas 'welcome'
         return view('articles.index', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));
     }
 
-    // Affiche un article seul
     public function show($id)
     {
-        //Protege pour pas voir un article hors ligne en deviant l'ID
         $article = Article::where('id', $id)
             ->where(function($q) {
                 $q->where('en_ligne', 1);
@@ -86,7 +78,6 @@ class ArticleController extends Controller
         return view('articles.show', compact('article'));
     }
 
-    // --- CRÉATION ---
     public function create()
     {
         $rythmes = Rythme::all();
@@ -109,14 +100,11 @@ class ArticleController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            // Stocke dans storage/app/public/articles/images
             $path = $request->file('image')->store('articles/images', 'public');
             $validated['image'] = '/storage/' . $path;
         }
 
-        // 3. Gestion de l'upload du Média (Audio/Partition)
         if ($request->hasFile('media')) {
-            // Stocke dans storage/app/public/articles/medias
             $path = $request->file('media')->store('articles/medias', 'public');
             $validated['media'] = '/storage/' . $path;
         }
@@ -189,7 +177,7 @@ class ArticleController extends Controller
             ->get();
         return view('welcome', [
             'articles' => $articles,
-            'title' => 'Genre : ' . $rythme->texte, // <--- ICI 'texte'
+            'title' => 'Genre : ' . $rythme->texte,
             'rythmes' => Rythme::all(),
             'accessibilites' => Accessibilite::all(),
             'conclusions' => Conclusion::all()
@@ -208,7 +196,7 @@ class ArticleController extends Controller
             ->get();
         return view('welcome', [
             'articles' => $articles,
-            'title' => 'Accessibilité : ' . $accessibilite->texte, // <--- ICI 'texte'
+            'title' => 'Accessibilité : ' . $accessibilite->texte,
             'rythmes' => Rythme::all(),
             'accessibilites' => Accessibilite::all(),
             'conclusions' => Conclusion::all()
@@ -227,10 +215,108 @@ class ArticleController extends Controller
             ->get();
         return view('welcome', [
             'articles' => $articles,
-            'title' => 'Avis : ' . $conclusion->texte, // <--- ICI 'texte'
+            'title' => 'Avis : ' . $conclusion->texte,
             'rythmes' => Rythme::all(),
             'accessibilites' => Accessibilite::all(),
             'conclusions' => Conclusion::all()
         ]);
+    }
+
+    public function like($id)
+    {
+        $article = Article::findOrFail($id);
+        $userId = Auth::id();
+        $existingVote = $article->likes()->where('user_id', $userId)->first();
+
+        if ($existingVote) {
+            if ($existingVote->pivot->nature == 1) {
+                $article->likes()->detach($userId);
+            } else {
+                $article->likes()->updateExistingPivot($userId, ['nature' => 1]);
+            }
+        } else {
+            $article->likes()->attach($userId, ['nature' => 1]);
+        }
+
+        // On renvoie les nouvelles infos au JavaScript
+        return response()->json([
+            'likes' => $article->getLikesCountAttribute(),
+            'dislikes' => $article->getDislikesCountAttribute(),
+            'status' => $article->getCurrentUserVoteAttribute()
+        ]);
+    }
+
+    public function dislike($id)
+    {
+        $article = Article::findOrFail($id);
+        $userId = Auth::id();
+        $existingVote = $article->likes()->where('user_id', $userId)->first();
+
+        if ($existingVote) {
+            if ($existingVote->pivot->nature == 0) {
+                $article->likes()->detach($userId);
+            } else {
+                $article->likes()->updateExistingPivot($userId, ['nature' => 0]);
+            }
+        } else {
+            $article->likes()->attach($userId, ['nature' => 0]);
+        }
+
+        return response()->json([
+            'likes' => $article->getLikesCountAttribute(),
+            'dislikes' => $article->getDislikesCountAttribute(),
+            'status' => $article->getCurrentUserVoteAttribute()
+        ]);
+    }
+
+    public function storeAvis(Request $request, $id)
+    {
+        // 1. Validation
+        $request->validate([
+            'contenu' => 'required|string|max:1000',
+        ]);
+
+        Avis::create([
+            'contenu' => $request->contenu,
+            'user_id' => Auth::id(),
+            'article_id' => $id,
+        ]);
+
+        // 3. Redirection
+        return back()->with('success', 'Merci pour votre commentaire !');
+    }
+
+    public function downloadMarkdown($id)
+    {
+        $article = Article::findOrFail($id);
+
+        // 1. Construction du contenu Markdown
+        $content = "# " . $article->titre . "\n\n";
+        $content .= "**Auteur :** " . ($article->user->name ?? 'Inconnu') . "\n";
+        $content .= "**Date de publication :** " . $article->created_at->format('d/m/Y') . "\n";
+        $content .= "**Lien original :** " . route('articles.show', $article->id) . "\n\n";
+
+        $content .= "---\n\n"; // Séparateur horizontal
+
+        $content .= "## Résumé\n\n";
+        $content .= $article->resume . "\n\n";
+
+        $content .= "## Contenu\n\n";
+        $content .= $article->texte . "\n\n";
+
+        // Ajout des caractéristiques
+        $content .= "---\n\n";
+        $content .= "### Caractéristiques\n";
+        $content .= "- **Genre :** " . ($article->rythme->texte ?? 'Non défini') . "\n";
+        $content .= "- **Accessibilité :** " . ($article->accessibilite->texte ?? 'Non défini') . "\n";
+        $content .= "- **Avis global :** " . ($article->conclusion->texte ?? 'Non défini') . "\n";
+
+        // 2. Génération du nom de fichier (ex: mon-super-article.md)
+        $filename = \Illuminate\Support\Str::slug($article->titre) . '.md';
+
+        // 3. Retourne le fichier en téléchargement
+        return response($content)
+            ->header('Content-Type', 'text/markdown')
+            ->header('Content-Disposition', "attachment; filename=\"{$filename}\"");
     }
 }
