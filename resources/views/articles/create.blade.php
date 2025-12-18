@@ -9,10 +9,9 @@
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
-        </div>x
+        </div>
     @endif
 
-    {{-- On garde enctype="multipart/form-data" car il y a toujours l'upload de l'IMAGE --}}
     <form method="POST" action="{{ route('articles.store') }}" enctype="multipart/form-data" style="max-width: 600px;">
         @csrf
 
@@ -36,13 +35,9 @@
             <input type="file" name="image" required accept="image/*">
         </div>
 
-        {{-- MODIFICATION ICI : C'est maintenant un lien URL --}}
         <div style="margin-bottom: 15px;">
-            <label style="font-weight: bold;">Lien Média (URL) :</label><br>
-            <input type="url" name="media" required
-                   placeholder="https://youtube.com/..."
-                   style="width: 100%; padding: 8px;"
-                   value="{{ old('media') }}">
+            <label style="font-weight: bold;">Fichier Audio (MP3) :</label><br>
+            <input type="file" name="media" required accept=".mp3,audio/mpeg">
         </div>
 
         <div style="margin-bottom: 15px;">
