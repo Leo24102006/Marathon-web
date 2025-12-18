@@ -1,6 +1,7 @@
 <x-layout.app title="Nouvel Article">
 
     <h1>Nouvel Article</h1>
+
     @if ($errors->any())
         <div style="background-color: #f8d7da; color: #721c24; padding: 10px; margin-bottom: 20px; border-radius: 5px;">
             <ul>
@@ -11,6 +12,7 @@
         </div>
     @endif
 
+    {{-- On garde enctype="multipart/form-data" car il y a toujours l'upload de l'IMAGE --}}
     <form method="POST" action="{{ route('articles.store') }}" enctype="multipart/form-data" style="max-width: 600px;">
         @csrf
 
@@ -34,9 +36,13 @@
             <input type="file" name="image" required accept="image/*">
         </div>
 
+        {{-- MODIFICATION ICI : C'est maintenant un lien URL --}}
         <div style="margin-bottom: 15px;">
-            <label style="font-weight: bold;">Fichier Média (Audio/Partition) :</label><br>
-            <input type="file" name="media" required>
+            <label style="font-weight: bold;">Lien Média (URL) :</label><br>
+            <input type="url" name="media" required
+                   placeholder="https://youtube.com/..."
+                   style="width: 100%; padding: 8px;"
+                   value="{{ old('media') }}">
         </div>
 
         <div style="margin-bottom: 15px;">
