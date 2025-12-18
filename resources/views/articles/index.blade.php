@@ -58,7 +58,6 @@
         </a>
     </form>
 
-    <hr>
 
     {{-- GRILLE DES ARTICLES --}}
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
