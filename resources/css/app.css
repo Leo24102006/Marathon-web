@@ -189,6 +189,7 @@ body {
     overflow-x: auto; 
     scroll-snap-type: x mandatory; 
     -ms-overflow-style: none; 
+    margin-top: 90px;
 
 }
 
@@ -372,7 +373,10 @@ body {
 }
 
 /* Champs */
-.formulaire-contact input[type="email"],
+.formulaire-contact input[type="email"], 
+.formulaire-contact input[type="password"], 
+.formulaire-contact input[type="text"],
+
 .formulaire-contact textarea {
     width: 100%;
     padding: 10px;
@@ -383,7 +387,9 @@ body {
 }
 
 /* Focus */
-.formulaire-contact input[type="email"]:focus,
+.formulaire-contact input[type="email"], 
+.formulaire-contact input[type="password"],
+.formulaire-contact input[type="text"],
 .formulaire-contact textarea:focus {
     background: #fff;
     box-shadow: inset 4px 4px 0 #000;
@@ -421,3 +427,4 @@ body {
     height: 180px;
     background-color: #fff;
 }
+
