@@ -398,7 +398,7 @@ body {
     width: 100%;
 
     position: absolute; /* Sort du flux pour se placer librement */
-    top: 2042px;          /* Colle le texte tout en bas de l'image */
+    top: 2042px;          /* Colle le texte tout en bas de l'imageé */
 }
 
 .pres-archive h3 {
@@ -1479,4 +1479,56 @@ hr {
     .search-bar {
         flex-direction: column;
     }
+}
+
+/* Badge Brouillon */
+.badge-draft {
+    position: absolute; /* Se place par rapport à l'image */
+    top: 10px;          /* En haut */
+    right: 10px;        /* À droite */
+    background-color: #f59e0b; /* Orange (couleur standard pour "Attention/Wait") */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 10; /* S'assure d'être au-dessus de l'image */
+}
+
+.badge-online {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #198754; /* Vert standard */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.full-link::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 20;
+}
+
+.edit-profil-section-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.edit-profil-field {
+    margin-bottom: 40px;
 }

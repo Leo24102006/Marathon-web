@@ -61,25 +61,30 @@
     {{-- GRILLE DES ARTICLES --}}
     <div class="articles-grid">
         @forelse($articles as $article)
-            <div class="article-card">
+            <div class="article-card" onclick="window.location='{{ route('articles.show', $article->id) }}'">
 
-                <div class="article-image">
+                <div class="article-image" style="position: relative;">
+                    @if(!$article->en_ligne)
+                        <span class="badge-draft">Brouillon</span>
+                    @else
+                        <span class="badge-online">En ligne</span>
+                    @endif
+
                     <img src="{{ $article->image ? asset($article->image) : 'https://via.placeholder.com/400x200' }}">
                 </div>
 
                 <h3 class="article-title">
-                    <a href="{{ route('articles.show', $article->id) }}">
-                        {{ $article->titre }}
-                    </a>
+                    {{ $article->titre }}
                 </h3>
 
                 <p class="article-resume">
                     {{ Str::limit($article->resume, 60) }}
                 </p>
 
-                <a href="{{ route('articles.show', $article->id) }}" class="read-more">
+                <span class="read-more" style="color: blue; text-decoration: underline;">
                     Lire la suite
-                </a>
+                </span>
+
             </div>
         @empty
             <div class="no-articles">
