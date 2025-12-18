@@ -1,4 +1,5 @@
 <x-layout.app>
+    <div class="blanc"></div>
 
     <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
 

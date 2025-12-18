@@ -13,7 +13,7 @@
 <p class="grandtitre5">NEVILLE STAPLE, THE SPECIALS</p>
 <p class="grandtitre6">NEVILLE STAPLE, THE SPECIALS</p>
 <img class="homme_gauche_mi_banniere" src="images/homme_gauche.png" alt="Homme dansant à gauche">
-
+{{--
     <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
 
 
@@ -51,7 +51,7 @@
 
     <hr>
 
-
+--}}
 
     <div class="carousel">
     <div class="group">
