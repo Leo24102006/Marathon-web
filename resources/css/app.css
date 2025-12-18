@@ -385,6 +385,79 @@ body {
     display: block; /* Supprime l'espace blanc sous l'image */
 }
 
+
+/*pres archive */
+.pres-archive {
+    display: flex;
+    justify-content: center; /* Centre horizontalement */
+    align-items: center;     /* Centre verticalement */
+    text-align: center;
+    
+    /* On retire la hauteur forcée pour coller au texte */
+    padding: 20px 0; /* Juste un peu d'espace en haut et en bas pour que ça respire un peu */
+    width: 100%;
+
+    position: absolute; /* Sort du flux pour se placer librement */
+    top: 2042px;          /* Colle le texte tout en bas de l'image */
+}
+
+.pres-archive h3 {
+    margin: 0; /* TRÈS IMPORTANT : Enlève les marges par défaut du navigateur qui créent du vide */
+    
+    /* Vos styles de texte */
+    font-size: 24px;
+    text-transform: uppercase;
+}
+/*interview*/
+
+/* --- VOS CODES EXISTANTS (NE PAS TOUCHER) --- */
+.interview {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    overflow: hidden;
+    display: block;
+}
+
+.interview a {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+}
+
+.interview img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+
+/* --- PARTIE À AJOUTER OU REMPLACER (POUR LE TEXTE) --- */
+
+.interview p {
+    position: absolute; /* Place le texte par-dessus l'image */
+    top: 0;             /* Colle le texte tout en haut */
+    left: 0;            /* Colle à gauche */
+    width: 100%;        /* Prend toute la largeur pour pouvoir centrer */
+    
+    text-align: center; /* Centre le texte horizontalement */
+    padding-top: 40px;  /* Espace entre le haut de l'image et le texte */
+    
+    margin: 0;          /* Enlève les marges par défaut */
+    z-index: 10;        /* S'assure que le texte est devant */
+    
+    /* Style du texte */
+    color: white;
+    font-size: 50px;    /* Ajustez la taille ici */
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    
+    /* Ombre pour lisibilité */
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+}
 /*CONTACT*/
 
 
