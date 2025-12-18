@@ -2,7 +2,7 @@
 
     <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
 
-    
+
 
     <h1>{{ $article->titre }}</h1>
 
@@ -25,7 +25,7 @@
         @endif
     </p>
 
-    
+
 
     <h3>Caractéristiques</h3>
     <ul>
@@ -53,9 +53,7 @@
         </a>
     </div>
 
-<<<<<<< HEAD
     <hr>
-=======
     <div style="margin: 20px 0; padding: 15px; background-color: #f8f9fa; border: 1px solid #ddd; border-radius: 8px; display: inline-block;">
 
         <div style="display: flex; gap: 15px; align-items: center;">
@@ -142,7 +140,6 @@
             @endforelse
         </div>
     </div>
->>>>>>> 5a52150bdbeef51d93f96abf391e2c804e6f8849
 
     @auth
         <div style="margin-top: 20px; padding: 15px;">
@@ -150,6 +147,19 @@
                 <button>Modifier cet article</button>
             </a>
         </div>
+        @if(Auth::id() === $article->user_id)
+
+                <form action="{{ route('articles.destroy', $article->id) }}" method="POST"
+                      onsubmit="return confirm('Es-tu sûr de vouloir supprimer définitivement cet article ?');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit"
+                            style="background-color: #dc3545; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                        Supprimer l'article
+                    </button>
+                </form>
+            </div>
+        @endif
     @else
         <p><em>Connectez-vous pour modifier cet article.</em></p>
     @endauth

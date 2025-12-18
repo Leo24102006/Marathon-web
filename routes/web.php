@@ -58,6 +58,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/articles/{id}/like', [ArticleController::class, 'like'])->name('articles.like');
     Route::post('/articles/{id}/dislike', [ArticleController::class, 'dislike'])->name('articles.dislike');
     Route::post('/articles/{id}/avis', [ArticleController::class, 'storeAvis'])->name('articles.avis.store');
+
+    Route::delete('/articles/{id}', [ArticleController::class, 'destroy'])->name('articles.destroy');
 });
 
 

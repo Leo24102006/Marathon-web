@@ -55,10 +55,8 @@
         </a>
     </form>
 
-<<<<<<< HEAD
-=======
+
     
->>>>>>> 5a52150bdbeef51d93f96abf391e2c804e6f8849
 
     {{-- GRILLE DES ARTICLES --}}
     <div class="articles-grid">
