@@ -30,7 +30,7 @@ Route::get('/articles', [ArticleController::class, 'index'])->name('articles.ind
 Route::get('/rythme/{rythme}', [ArticleController::class, 'rythme'])->name('articles.rythme');
 Route::get('/accessibilite/{accessibilite}', [ArticleController::class, 'accessibilite'])->name('articles.accessibilite');
 Route::get('/conclusion/{conclusion}', [ArticleController::class, 'conclusion'])->name('articles.conclusion');
-
+Route::get('/communaute', [UserController::class, 'index'])->name('users.index');
 Route::get('/user/{user}', [UserController::class, 'show'])->name('users.show');
 
 
