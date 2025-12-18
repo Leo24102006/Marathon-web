@@ -1,18 +1,10 @@
 <x-layout.app>
-    <div class="blanc"></div>
 
     <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
 
-    
 
-    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-        <h1 style="margin-top: 0;">{{ $article->titre }}</h1>
 
-        <a href="{{ route('articles.download', $article->id) }}"
-           style="background-color: #6c757d; color: white; padding: 8px 12px; text-decoration: none; border-radius: 5px; font-size: 0.9em; display: flex; align-items: center; gap: 5px;">
-            ⬇️ Markdown
-        </a>
-    </div>
+    <h1>{{ $article->titre }}</h1>
 
     <div>
         <img src="{{ asset($article->image) }}" alt="Image de {{ $article->titre }}" width="400">
@@ -33,7 +25,7 @@
         @endif
     </p>
 
-    
+
 
     <h3>Caractéristiques</h3>
     <ul>
@@ -42,7 +34,7 @@
         <li><strong>Conclusion :</strong> {{ $article->conclusion->texte ?? 'Non défini' }}</li>
     </ul>
 
-    <hr>
+
 
     <h3>Résumé</h3>
     <p>
@@ -61,6 +53,7 @@
         </a>
     </div>
 
+    <hr>
     <div style="margin: 20px 0; padding: 15px; background-color: #f8f9fa; border: 1px solid #ddd; border-radius: 8px; display: inline-block;">
 
         <div style="display: flex; gap: 15px; align-items: center;">
@@ -154,6 +147,19 @@
                 <button>Modifier cet article</button>
             </a>
         </div>
+        @if(Auth::id() === $article->user_id)
+
+                <form action="{{ route('articles.destroy', $article->id) }}" method="POST"
+                      onsubmit="return confirm('Es-tu sûr de vouloir supprimer définitivement cet article ?');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit"
+                            style="background-color: #dc3545; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                        Supprimer l'article
+                    </button>
+                </form>
+            </div>
+        @endif
     @else
         <p><em>Connectez-vous pour modifier cet article.</em></p>
     @endauth
