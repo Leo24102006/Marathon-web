@@ -3,7 +3,7 @@
 
     <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
 
-    <hr>
+    
 
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
         <h1 style="margin-top: 0;">{{ $article->titre }}</h1>
@@ -33,7 +33,7 @@
         @endif
     </p>
 
-    <hr>
+    
 
     <h3>Caractéristiques</h3>
     <ul>
