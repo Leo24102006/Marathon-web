@@ -55,4 +55,9 @@
     </div>
 </div>
 
+<div class="archive">
+    <img class="damier_transition" src="images/galeriearchive.png">
+
+</div> 
+
 </x-layout.app>
