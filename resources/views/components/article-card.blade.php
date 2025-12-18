@@ -1,5 +1,4 @@
 @props(['article'])
-
 <div class="article-card">
 <div>
     <a href="{{ route('articles.show', $article) }}">
