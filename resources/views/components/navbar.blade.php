@@ -2,7 +2,7 @@
 
     <img src="{{ asset('images/damier.png') }}" alt="Damier">
 
-    <img src="{{ asset('images/logo.png') }}" alt="Logo">
+    <img src="{{ asset('images/logo.png') }}" alt="Logo" >
 
     <nav>
         <a href="{{ route('accueil') }}">Accueil</a>
@@ -12,10 +12,10 @@
         @auth
             <a href="/home">Mon Espace</a>
 
-            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+            <form method="POST" action="{{ route('logout') }}" class="logout-form">
                 @csrf
-                <button type="submit" style="background:none; border:none; padding:0; font:inherit; cursor:pointer; text-transform:uppercase; font-weight:700; font-size:14px; letter-spacing:1px; transform:translateY(400%);">
-                    Déconnexion
+                <button type="submit" class="btn-logout">
+                    Se déconnecter
                 </button>
             </form>
         @else

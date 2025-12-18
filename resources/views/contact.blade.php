@@ -9,7 +9,7 @@
             Notre équipe vous répondra dans les plus brefs délais.
         </p>
 
-        <form action="#" method="POST">
+        <form action="{{ route('contact.submit') }}" method="POST">
             @csrf
 
             <div>
@@ -25,6 +25,14 @@
             </div>
 
             <br>
+
+            <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px;">
+                <input type="checkbox" id="consent" name="consent" required style="width: auto; margin-top: 4px;">
+
+                <label for="consent" style="font-weight: normal; text-transform: none; font-size: 0.85rem; line-height: 1.4;">
+                    En soumettant ce formulaire, j'accepte que les informations saisies soient exploitées dans le cadre du traitement de ma demande de contact.
+                </label>
+            </div>
 
             <button type="submit">
                 Envoyer le message

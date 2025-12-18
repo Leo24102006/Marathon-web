@@ -1,5 +1,5 @@
+<x-layout.app title="Accueil">
 
-<x-layout.app >
 <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
 <video autoplay muted loop playsinline class="video-bg">
   <source src="videos/danse.mp4" type="video/mp4">
@@ -13,45 +13,6 @@
 <p class="grandtitre5">NEVILLE STAPLE, THE SPECIALS</p>
 <p class="grandtitre6">NEVILLE STAPLE, THE SPECIALS</p>
 <img class="homme_gauche_mi_banniere" src="images/homme_gauche.png" alt="Homme dansant à gauche">
-{{--
-    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
-
-
-        <label>Filtrer par :</label>
-
-        <select onchange="window.location.href=this.value">
-            <option value="{{ route('accueil') }}">-- Tous les rythmes --</option>
-            @foreach($rythmes as $r)
-                <option value="{{ route('articles.rythme', $r->id) }}">
-                    {{ $r->texte }}
-                </option>
-            @endforeach
-        </select>
-
-        <select onchange="window.location.href=this.value">
-            <option value="{{ route('accueil') }}">-- Accessibilité --</option>
-            @foreach($accessibilites as $a)
-                <option value="{{ route('articles.accessibilite', $a->id) }}">
-                    {{ $a->texte }}
-                </option>
-            @endforeach
-        </select>
-
-        <select onchange="window.location.href=this.value">
-            <option value="{{ route('accueil') }}">-- Avis --</option>
-            @foreach($conclusions as $c)
-                <option value="{{ route('articles.conclusion', $c->id) }}">
-                    {{ $c->texte }}
-                </option>
-            @endforeach
-        </select>
-
-        <a href="{{ route('accueil') }}">Réinitialiser</a>
-    </div>
-
-    <hr>
-
---}}
 
     <div class="carousel">
     <div class="group">
@@ -88,10 +49,21 @@
     <div class = "ss_damier">
     <img class="damier_transition" src="images/damier.png">
         <div class = "assemblage_perso">
-            <img class="homme_gauche_fin" src="images/homme_gauche.png" alt="Homme dansant à gauche">
-            <img class="homme_droit_fin" src="images/homme_droit.png" alt="Homme dansant à gauche">
+            <img class="homme_gauche_fin" src="images/homme_droite.gif" alt="Homme dansant à gauche">
+            <img class="homme_droit_fin" src="images/hommegauche.gif" alt="Homme dansant à gauche">
         </div>
     </div>
 </div>
+
+<div class="archive">
+    <img class="damier_transition" src="images/galeriearchive.png">
+
+</div>
+    <div class="interview">
+        <a href="{{ route('interview.show') }}">
+            <img src="{{ asset('images/interview.jpg') }}" alt="Interview">
+            <p>INTERVIEW</p>
+        </a>
+    </div>
 
 </x-layout.app>

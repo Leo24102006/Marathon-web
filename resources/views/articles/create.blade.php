@@ -2,7 +2,6 @@
 
     <h1>Nouvel Article</h1>
 
-    {{-- Affichage des erreurs de validation --}}
     @if ($errors->any())
         <div style="background-color: #f8d7da; color: #721c24; padding: 10px; margin-bottom: 20px; border-radius: 5px;">
             <ul>
@@ -10,49 +9,46 @@
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
-        </div>
+        </div>x
     @endif
 
-    {{-- Formulaire --}}
+    {{-- On garde enctype="multipart/form-data" car il y a toujours l'upload de l'IMAGE --}}
     <form method="POST" action="{{ route('articles.store') }}" enctype="multipart/form-data" style="max-width: 600px;">
         @csrf
 
-        {{-- Titre --}}
         <div style="margin-bottom: 15px;">
             <label style="font-weight: bold;">Titre :</label><br>
             <input type="text" name="titre" required style="width: 100%; padding: 8px;" value="{{ old('titre') }}">
         </div>
 
-        {{-- Résumé --}}
         <div style="margin-bottom: 15px;">
             <label style="font-weight: bold;">Résumé :</label><br>
             <textarea name="resume" required style="width: 100%; padding: 8px;">{{ old('resume') }}</textarea>
         </div>
 
-        {{-- Texte --}}
         <div style="margin-bottom: 15px;">
             <label style="font-weight: bold;">Texte complet :</label><br>
             <textarea name="texte" rows="10" required style="width: 100%; padding: 8px;">{{ old('texte') }}</textarea>
         </div>
 
-        {{-- Image --}}
         <div style="margin-bottom: 15px;">
             <label style="font-weight: bold;">Image (JPG, PNG) :</label><br>
             <input type="file" name="image" required accept="image/*">
         </div>
 
-        {{-- Média --}}
+        {{-- MODIFICATION ICI : C'est maintenant un lien URL --}}
         <div style="margin-bottom: 15px;">
-            <label style="font-weight: bold;">Fichier Média (Audio/Partition) :</label><br>
-            <input type="file" name="media" required>
+            <label style="font-weight: bold;">Lien Média (URL) :</label><br>
+            <input type="url" name="media" required
+                   placeholder="https://youtube.com/..."
+                   style="width: 100%; padding: 8px;"
+                   value="{{ old('media') }}">
         </div>
 
-        {{-- Menus déroulants (CORRIGÉS ICI : nom -> texte) --}}
         <div style="margin-bottom: 15px;">
             <label style="font-weight: bold;">Rythme :</label><br>
             <select name="rythme_id" required style="width: 100%; padding: 8px;">
                 @foreach($rythmes as $rythme)
-                    {{-- On utilise ->texte --}}
                     <option value="{{ $rythme->id }}">{{ $rythme->texte }}</option>
                 @endforeach
             </select>
@@ -76,13 +72,11 @@
             </select>
         </div>
 
-        {{-- Checkbox --}}
         <div style="margin-bottom: 20px;">
             <input type="checkbox" name="en_ligne" value="1" id="en_ligne" checked>
             <label for="en_ligne">Mettre en ligne immédiatement</label>
         </div>
 
-        {{-- BOUTON ENREGISTRER --}}
         <button type="submit"
                 style="background-color: black; color: white; padding: 10px 20px; border: none; font-size: 16px; cursor: pointer;">
             Enregistrer l'article

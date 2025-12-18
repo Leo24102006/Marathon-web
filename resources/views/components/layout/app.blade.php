@@ -14,16 +14,28 @@
 <x-navbar />
 
 <main>
+    @if (session('success'))
+        <div class="flash-notification">
+            ✅ &nbsp; <b>{{ session('success') }}</b>
+        </div>
+    @endif
+
     {{ $slot }}
 </main>
 
-<footer>
-    <div>
+<footer>  
+
+<a href="{{ route('accueil') }}">
+        <img src="{{ asset('images/logo.png') }}" alt="Logo Footer">
+    </a>
+    
+ <div class="mention">
         <h4>IUT de Lens</h4>
         <p>Marathon du Web - {{ date('Y') }}</p>
     </div>
 
-    <img src="{{ asset('images/logo.png') }}" alt="Logo Footer" style="opacity: 0.5;">
+    <img src="{{ asset('images/homme_gauche.png') }}" alt="homme ska" class="persofooter">
+
 </footer>
 
 </body>
