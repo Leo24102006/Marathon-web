@@ -20,7 +20,7 @@
     <hr>
     <form action="{{ route('accueil') }}" method="GET"
           style="display: flex; gap: 10px; align-items: flex-end; margin-bottom: 20px; padding: 15px; background: #f9f9f9; border-radius: 8px;">
-        
+
         <div>
             <select name="rythme_id" onchange="this.form.submit()">
                 <option value="">-- Tous les rythmes --</option>
