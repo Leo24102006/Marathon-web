@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Accessibilite;
 use App\Models\Article;
+use App\Models\Avis;
 use App\Models\Conclusion;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -232,5 +233,73 @@ class ArticleController extends Controller
             'accessibilites' => Accessibilite::all(),
             'conclusions' => Conclusion::all()
         ]);
+    }
+
+    public function like($id)
+    {
+        $article = Article::findOrFail($id);
+        $userId = Auth::id();
+        $existingVote = $article->likes()->where('user_id', $userId)->first();
+
+        if ($existingVote) {
+            if ($existingVote->pivot->nature == 1) {
+                $article->likes()->detach($userId); // Enlever Like
+            } else {
+                $article->likes()->updateExistingPivot($userId, ['nature' => 1]); // Dislike -> Like
+            }
+        } else {
+            $article->likes()->attach($userId, ['nature' => 1]); // Nouveau Like
+        }
+
+        // On renvoie les nouvelles infos au JavaScript
+        return response()->json([
+            'likes' => $article->getLikesCountAttribute(),       // Nouveau nombre de likes
+            'dislikes' => $article->getDislikesCountAttribute(), // Nouveau nombre de dislikes
+            'status' => $article->getCurrentUserVoteAttribute()  // Nouveau statut (1, 0 ou null)
+        ]);
+    }
+
+    public function dislike($id)
+    {
+        $article = Article::findOrFail($id);
+        $userId = Auth::id();
+        $existingVote = $article->likes()->where('user_id', $userId)->first();
+
+        if ($existingVote) {
+            if ($existingVote->pivot->nature == 0) {
+                $article->likes()->detach($userId); // Enlever Dislike
+            } else {
+                $article->likes()->updateExistingPivot($userId, ['nature' => 0]); // Like -> Dislike
+            }
+        } else {
+            $article->likes()->attach($userId, ['nature' => 0]); // Nouveau Dislike
+        }
+
+        return response()->json([
+            'likes' => $article->getLikesCountAttribute(),
+            'dislikes' => $article->getDislikesCountAttribute(),
+            'status' => $article->getCurrentUserVoteAttribute()
+        ]);
+    }
+
+    // TRAITEMENT DU FORMULAIRE DE COMMENTAIRE
+    public function storeAvis(Request $request, $id)
+    {
+        // 1. Validation
+        $request->validate([
+            'contenu' => 'required|string|max:1000',
+        ]);
+
+        // 2. Création
+        // On utilise l'ID de l'article passé dans l'URL ($id)
+        // et l'ID de l'utilisateur connecté (Auth::id())
+        Avis::create([
+            'contenu' => $request->contenu,
+            'user_id' => Auth::id(),
+            'article_id' => $id,
+        ]);
+
+        // 3. Redirection
+        return back()->with('success', 'Merci pour votre commentaire !');
     }
 }
