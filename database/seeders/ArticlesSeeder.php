@@ -32,7 +32,7 @@ Bref : une aventure nocturne minimaliste, un suspense à hauteur d’enfant, et 
             'titre' => $titre,
             'resume' => $resume,
             'texte' => $texte,
-            'image' => '/images/au-clair-de-la-lune.jpg',
+            'image' => '/images/ska3.png',
             'media' => 'https://comptines.tv/musiques/au_clair_de_la_lune.mp3',
             "en_ligne" => 1,
             "nb_vues" => 50,
@@ -43,14 +43,70 @@ Bref : une aventure nocturne minimaliste, un suspense à hauteur d’enfant, et 
           
         ]);
 
-        for($i = 1; $i <= 50; $i++)
+        for($i = 1; $i <= 10; $i++)
             Article::create([
                 'titre' => $faker->text(20),
                 'resume' => $faker->realTextBetween(30, 100,  2),
                 'texte' => $faker->realTextBetween(160, 500,  2),
-                'image' => "/images/article$i.png",
+                'image' => "/images/ska$i.jpg",
                 'media' => 'https://comptines.tv/musiques/au_clair_de_la_lune.mp3',
-                "user_id" =>  $faker->numberBetween(1, 50),
+                "user_id" =>  $faker->numberBetween(1, 10),
+                "rythme_id" => $faker->numberBetween(1, 5),
+                "accessibilite_id" => $faker->numberBetween(1, 5),
+                "conclusion_id" => $faker->numberBetween(1, 5),
+                "en_ligne" => $faker->numberBetween(0,1),
+                "nb_vues" => $faker->numberBetween(0, 20),
+            ]);
+        for($i = 1; $i <= 10; $i++)
+            Article::create([
+                'titre' => $faker->text(20),
+                'resume' => $faker->realTextBetween(30, 100,  2),
+                'texte' => $faker->realTextBetween(160, 500,  2),
+                'image' => "/images/ska$i.jpg",
+                'media' => 'https://comptines.tv/musiques/au_clair_de_la_lune.mp3',
+                "user_id" =>  $faker->numberBetween(11, 20),
+                "rythme_id" => $faker->numberBetween(1, 5),
+                "accessibilite_id" => $faker->numberBetween(1, 5),
+                "conclusion_id" => $faker->numberBetween(1, 5),
+                "en_ligne" => $faker->numberBetween(0,1),
+                "nb_vues" => $faker->numberBetween(0, 20),
+            ]);
+        for($i = 1; $i <= 10; $i++)
+            Article::create([
+                'titre' => $faker->text(20),
+                'resume' => $faker->realTextBetween(30, 100,  2),
+                'texte' => $faker->realTextBetween(160, 500,  2),
+                'image' => "/images/ska$i.jpg",
+                'media' => 'https://comptines.tv/musiques/au_clair_de_la_lune.mp3',
+                "user_id" =>  $faker->numberBetween(21, 30),
+                "rythme_id" => $faker->numberBetween(1, 5),
+                "accessibilite_id" => $faker->numberBetween(1, 5),
+                "conclusion_id" => $faker->numberBetween(1, 5),
+                "en_ligne" => $faker->numberBetween(0,1),
+                "nb_vues" => $faker->numberBetween(0, 20),
+            ]);
+        for($i = 1; $i <= 10; $i++)
+            Article::create([
+                'titre' => $faker->text(20),
+                'resume' => $faker->realTextBetween(30, 100,  2),
+                'texte' => $faker->realTextBetween(160, 500,  2),
+                'image' => "/images/ska$i.jpg",
+                'media' => 'https://comptines.tv/musiques/au_clair_de_la_lune.mp3',
+                "user_id" =>  $faker->numberBetween(31, 40),
+                "rythme_id" => $faker->numberBetween(1, 5),
+                "accessibilite_id" => $faker->numberBetween(1, 5),
+                "conclusion_id" => $faker->numberBetween(1, 5),
+                "en_ligne" => $faker->numberBetween(0,1),
+                "nb_vues" => $faker->numberBetween(0, 20),
+            ]);
+        for($i = 1; $i <= 10; $i++)
+            Article::create([
+                'titre' => $faker->text(20),
+                'resume' => $faker->realTextBetween(30, 100,  2),
+                'texte' => $faker->realTextBetween(160, 500,  2),
+                'image' => "/images/ska$i.jpg",
+                'media' => 'https://comptines.tv/musiques/au_clair_de_la_lune.mp3',
+                "user_id" =>  $faker->numberBetween(41, 50),
                 "rythme_id" => $faker->numberBetween(1, 5),
                 "accessibilite_id" => $faker->numberBetween(1, 5),
                 "conclusion_id" => $faker->numberBetween(1, 5),

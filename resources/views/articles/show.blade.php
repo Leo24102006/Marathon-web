@@ -50,11 +50,21 @@
 
     <br>
 
-    <div style="background-color: #eee; padding: 10px;">
-        <strong>Fichier joint (Partition/Audio) :</strong> <br>
-        <a href="{{ asset($article->media) }}" target="_blank">
-            [Télécharger / Voir le fichier]
-        </a>
+    <div style="background-color: #eee; padding: 15px; margin-top: 20px; border-radius: 5px;">
+        <strong style="display: block; margin-bottom: 10px;">Écouter l'extrait (Audio) :</strong>
+
+        <audio controls style="width: 100%;">
+            <source src="{{ $article->media }}">
+
+            Votre navigateur ne supporte pas le lecteur audio.
+            <a href="{{ $article->media }}">Cliquez ici pour télécharger.</a>
+        </audio>
+
+        <div style="margin-top: 8px; font-size: 0.85em; text-align: right;">
+            <a href="{{ $article->media }}" target="_blank" style="color: #666; text-decoration: underline;">
+                Ouvrir le fichier directement
+            </a>
+        </div>
     </div>
 
     <hr>
