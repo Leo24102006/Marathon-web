@@ -1,5 +1,6 @@
 <x-layout.app title="Modifier l'article">
-
+<div class = "blanc"></div>
+    <div class = "largeur_maximum">
     <h1>Modifier l'article : {{ $article->titre }}</h1>
 
     @if ($errors->any())
@@ -121,5 +122,5 @@
         <button type="submit">Mettre à jour</button>
 
     </form>
-
+    </div>
 </x-layout.app>
