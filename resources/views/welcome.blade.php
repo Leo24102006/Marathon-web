@@ -1,9 +1,12 @@
-<x-layout.app>
-<link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
-<video autoplay muted loop playsinline class="video-bg">
-  <source src="videos/danse.mp4" type="video/mp4">
-  Ton navigateur ne supporte pas la vidéo.
-</video>
+<x-layout.app title="Accueil">
+
+    {{-- PARTIE 1 : LE HEADER VISUEL (Vidéo + Textes) --}}
+    <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
+
+    <video autoplay muted loop playsinline class="video-bg">
+        <source src="{{ asset('videos/danse.mp4') }}" type="video/mp4">
+        Ton navigateur ne supporte pas la vidéo.
+    </video>
 
     <div style="text-align: center; margin-bottom: 40px;">
         <p class="grandtitre1">"SKA MAKES YOU DANCE,</p>
@@ -15,13 +18,10 @@
     </div>
 
     <hr>
-    {{-- PARTIE 2 : LE FORMULAIRE DE FILTRES (Méthode GET) --}}
     <form action="{{ route('accueil') }}" method="GET"
           style="display: flex; gap: 10px; align-items: flex-end; margin-bottom: 20px; padding: 15px; background: #f9f9f9; border-radius: 8px;">
-
-        {{-- 1. Rythme --}}
+        
         <div>
-            <label style="font-weight: bold;">Filtrer par :</label><br>
             <select name="rythme_id" onchange="this.form.submit()">
                 <option value="">-- Tous les rythmes --</option>
                 @foreach($rythmes as $r)
@@ -31,7 +31,6 @@
                 @endforeach
             </select>
         </div>
-
         {{-- 2. Accessibilité --}}
         <div>
             <select name="accessibilite_id" onchange="this.form.submit()">
@@ -107,7 +106,7 @@
 
         @empty
             <div style="grid-column: 1 / -1; text-align: center; padding: 20px;">
-                <p>Aucun article ne correspond à votre recherche.</p>
+                <p>Aucun article pour le moment.</p>
             </div>
         @endforelse
 

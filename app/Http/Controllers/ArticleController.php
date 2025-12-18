@@ -9,12 +9,12 @@ use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use App\Models\Rythme;
 use Illuminate\Support\Facades\Auth;
-
-
+use Nette\Utils\Paginator;
 class ArticleController extends Controller
 {
     use AuthorizesRequests;
 
+    // PAGE D'ACCUEIL : 9 articles récents
     public function home(Request $request)
     {
         $query = Article::query();
@@ -30,12 +30,12 @@ class ArticleController extends Controller
         if ($request->filled('conclusion_id')) $query->where('conclusion_id', $request->conclusion_id);
 
         // Limite à 9
-
         $articles = $query->latest()->take(9)->get();
 
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
+
         return view('welcome', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));
     }
 
@@ -69,7 +69,6 @@ class ArticleController extends Controller
         return view('articles.index', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));
     }
 
-
     // Affiche un article seul
     public function show($id)
     {
@@ -87,24 +86,15 @@ class ArticleController extends Controller
         return view('articles.show', compact('article'));
     }
 
-    // --- AJOUTS POUR LA CRÉATION ---
-
-    /**
-     * Affiche le formulaire de création
-     */
     // --- CRÉATION ---
     public function create()
     {
-        // On récupère les données pour les listes déroulantes (Select)
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
         return view('articles.create', compact('rythmes', 'accessibilites', 'conclusions'));
     }
 
-    /**
-     * Enregistre le nouvel article en base de données
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
