@@ -115,7 +115,8 @@ class ArticleController extends Controller
 
         Article::create($validated);
 
-        return redirect()->route('accueil')->with('success', 'Article créé avec succès !');
+        return redirect()->route('articles.index')
+        ->with('success', 'Article créé avec succès !');
     }
 
     // --- MODIFICATION ---
@@ -163,7 +164,8 @@ class ArticleController extends Controller
 
         $article->update($validated);
 
-        return redirect()->route('articles.show', $article)->with('success', 'Article modifié avec succès !');
+        return redirect()->route('articles.index')
+        ->with('success', 'Article modifié avec succès !');
     }
     public function rythme(Rythme $rythme)
     {
