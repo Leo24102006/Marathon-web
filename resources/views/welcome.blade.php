@@ -1,5 +1,5 @@
+<x-layout.app title="Accueil">
 
-<x-layout.app >
 <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
 <video autoplay muted loop playsinline class="video-bg">
   <source src="videos/danse.mp4" type="video/mp4">

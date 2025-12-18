@@ -23,8 +23,9 @@
         <p>Marathon du Web - {{ date('Y') }}</p>
     </div>
 
-    <img src="{{ asset('images/logo.png') }}" alt="Logo Footer">
-    
+    <a href="{{ route('accueil') }}">
+        <img src="{{ asset('images/logo.png') }}" alt="Logo Footer">
+    </a>
 </footer>
 
 </body>

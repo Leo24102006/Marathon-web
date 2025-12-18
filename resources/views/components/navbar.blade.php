@@ -14,7 +14,7 @@
 
             <form action="{{ route('logout') }}" method="POST" style="display: inline;">
                 @csrf
-                <button type="submit" style="background:none; border:none; padding:0; font:inherit; cursor:pointer; text-transform:uppercase; font-weight:700; font-size:14px; letter-spacing:1px; transform:translateY(400%);">
+                <button type="submit">
                     Déconnexion
                 </button>
             </form>
