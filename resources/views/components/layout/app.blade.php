@@ -14,6 +14,12 @@
 <x-navbar />
 
 <main>
+    @if (session('success'))
+        <div class="flash-notification">
+            ✅ &nbsp; <b>{{ session('success') }}</b>
+        </div>
+    @endif
+
     {{ $slot }}
 </main>
 
