@@ -9,6 +9,7 @@ use App\Models\Rythme;
 use App\Models\Accessibilite;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Conclusion;
+use Nette\Utils\Paginator;
 
 class ArticleController extends Controller
 {
