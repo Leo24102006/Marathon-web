@@ -9,7 +9,7 @@
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
-        </div>
+        </div>x
     @endif
 
     {{-- On garde enctype="multipart/form-data" car il y a toujours l'upload de l'IMAGE --}}

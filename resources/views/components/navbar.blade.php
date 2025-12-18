@@ -13,10 +13,10 @@
         @auth
             <a href="/home">Mon Espace</a>
 
-            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+            <form method="POST" action="{{ route('logout') }}" class="logout-form">
                 @csrf
-                <button type="submit">
-                    Déconnexion
+                <button type="submit" class="btn-logout">
+                    Se déconnecter
                 </button>
             </form>
         @else

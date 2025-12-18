@@ -37,7 +37,7 @@
 
         <div>
             <label for="password">Mot de passe</label>
-            <input type="password" name="password" required placeholder="passworld" id="password" required>
+            <input type="password" name="password" required placeholder="password" id="password" required>
         </div>
         
 

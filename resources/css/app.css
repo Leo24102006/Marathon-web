@@ -385,6 +385,79 @@ body {
     display: block; /* Supprime l'espace blanc sous l'image */
 }
 
+
+/*pres archive */
+.pres-archive {
+    display: flex;
+    justify-content: center; /* Centre horizontalement */
+    align-items: center;     /* Centre verticalement */
+    text-align: center;
+
+    /* On retire la hauteur forcée pour coller au texte */
+    padding: 20px 0; /* Juste un peu d'espace en haut et en bas pour que ça respire un peu */
+    width: 100%;
+
+    position: absolute; /* Sort du flux pour se placer librement */
+    top: 2042px;          /* Colle le texte tout en bas de l'image */
+}
+
+.pres-archive h3 {
+    margin: 0; /* TRÈS IMPORTANT : Enlève les marges par défaut du navigateur qui créent du vide */
+
+    /* Vos styles de texte */
+    font-size: 24px;
+    text-transform: uppercase;
+}
+/*interview*/
+
+/* --- VOS CODES EXISTANTS (NE PAS TOUCHER) --- */
+.interview {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    overflow: hidden;
+    display: block;
+}
+
+.interview a {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+}
+
+.interview img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+
+/* --- PARTIE À AJOUTER OU REMPLACER (POUR LE TEXTE) --- */
+
+.interview p {
+    position: absolute; /* Place le texte par-dessus l'image */
+    top: 0;             /* Colle le texte tout en haut */
+    left: 0;            /* Colle à gauche */
+    width: 100%;        /* Prend toute la largeur pour pouvoir centrer */
+
+    text-align: center; /* Centre le texte horizontalement */
+    padding-top: 40px;  /* Espace entre le haut de l'image et le texte */
+
+    margin: 0;          /* Enlève les marges par défaut */
+    z-index: 10;        /* S'assure que le texte est devant */
+
+    /* Style du texte */
+    color: white;
+    font-size: 50px;    /* Ajustez la taille ici */
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+
+    /* Ombre pour lisibilité */
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+}
 /*CONTACT*/
 
 
@@ -484,6 +557,56 @@ body {
     background-color: #fff;
 }
 
+.flash-notification {
+    position: fixed;
+    top: 150px;
+    right: 20px;
+    z-index: 99999;
+
+    background-color: white;
+    color: #333;
+    padding: 15px 25px;
+    border-left: 6px solid #28a745;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1rem;
+
+    animation: slideIn 0.5s ease-out, fadeOut 0.5s 3.5s forwards;
+    font-family: inherit;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* --- Groupe Case à cocher (Se souvenir / Consentement) --- */
+.formulaire-contact .checkbox-group {
+    display: flex;
+    align-items: center; /* Aligne verticalement la case et le texte */
+    gap: 10px;           /* Espace entre la case et le texte */
+    margin-bottom: 20px;
+}
+
+.formulaire-contact .checkbox-group input[type="checkbox"] {
+    width: auto; /* Empêche la case de prendre toute la largeur */
+    margin: 0;
+    cursor: pointer;
+}
+
+.formulaire-contact .checkbox-group label {
+    font-weight: normal;
+    text-transform: none;
+    margin: 0;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
 
 /* ARTICLE */
 
@@ -732,6 +855,462 @@ hr {
     font-weight: bold;
     transition: color 0.3s;
 }
+
+/* PROFIL PAGE STYLES */
+
+.profil-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.profil-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+.profil-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+}
+
+.profil-content {
+    display: flex;
+    gap: 40px;
+    flex: 1;
+}
+
+.profil-info {
+    flex-shrink: 0;
+}
+
+.profil-avatar {
+    border-radius: 50%;
+    border: 3px solid #000;
+    width: 150px !important;
+    height: 150px !important;
+    object-fit: cover;
+}
+
+.profil-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.profil-details p {
+    margin: 0;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+}
+
+.profil-details strong {
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.profil-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: right;
+}
+
+.profil-edit-link {
+    color: #000;
+    text-decoration: underline;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.profil-edit-link:hover {
+    opacity: 0.7;
+}
+
+.profil-logout-form {
+    margin: 0;
+}
+
+.profil-logout-btn {
+    background: #000;
+    color: #fff;
+    padding: 8px 20px;
+    border: 2px solid #000;
+    border-radius: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.profil-logout-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+.profil-separator {
+    border: none;
+    border-top: 2px solid #000;
+    margin: 30px 0;
+}
+
+.profil-section-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 30px 0 20px 0;
+    color: #000;
+}
+
+.profil-stats {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-item {
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    padding: 15px;
+    background: #f5f5f5;
+    border-left: 4px solid #000;
+}
+
+.profil-articles-table {
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+
+.profil-articles-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.profil-articles-table th {
+    background: #000;
+    color: #fff;
+    padding: 12px;
+    text-align: left;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.profil-articles-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.profil-articles-table tbody tr:hover {
+    background: #f9f9f9;
+}
+
+.profil-articles-table a {
+    color: #000;
+    text-decoration: underline;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.profil-articles-table a:hover {
+    opacity: 0.6;
+}
+
+.profil-no-articles {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+}
+
+/* EDIT PROFIL PAGE STYLES */
+
+.edit-profil-container {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.edit-profil-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+.edit-profil-errors {
+    background: #ffebee;
+    border: 2px solid #c62828;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+}
+
+.edit-profil-error-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: #c62828;
+    font-weight: 600;
+}
+
+.edit-profil-error-list li {
+    padding: 5px 0;
+}
+
+.edit-profil-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.edit-profil-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.edit-profil-label {
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    color: #000;
+}
+
+.edit-profil-input,
+.edit-profil-file-input {
+    padding: 12px 15px;
+    border: 2px solid #000;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+    transition: all 0.3s ease;
+}
+
+.edit-profil-input:focus,
+.edit-profil-file-input:focus {
+    outline: none;
+    background: #f5f5f5;
+    box-shadow: inset 0 0 0 2px #000;
+}
+
+.edit-profil-current-avatar {
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.edit-profil-avatar-preview {
+    border: 2px solid #000;
+    border-radius: 4px;
+    margin-left: 10px;
+}
+
+.edit-profil-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.edit-profil-btn-save,
+.edit-profil-btn-cancel {
+    flex: 1;
+    padding: 12px 30px;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 2px solid #000;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edit-profil-btn-save {
+    background: #000;
+    color: #fff;
+}
+
+.edit-profil-btn-save:hover {
+    background: #fff;
+    color: #000;
+}
+
+.edit-profil-btn-cancel {
+    background: #fff;
+    color: #000;
+}
+
+.edit-profil-btn-cancel:hover {
+    background: #000;
+    color: #fff;
+}
+
+.largeur_maximum {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+
+
+
+
+
+/* ===============================
+   PAGE DETAIL DUN ARTICLE
+================================ */
+
+.article-page {
+    margin-top: 180px;
+    padding-bottom: 100px;
+    color: #000;
+}
+
+.article-back {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-decoration: underline;
+    color: #000;
+}
+
+.article-title-main {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.article-image-main {
+    margin-bottom: 25px;
+}
+
+.article-image-main img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border: 4px solid #000;
+}
+
+.article-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.article-author {
+    font-weight: bold;
+    text-decoration: underline;
+    color: #000;
+}
+
+.article-views {
+    font-weight: bold;
+    color: #c62828;
+}
+
+.article-status {
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.article-section-title {
+    margin-top: 40px;
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    border-bottom: 3px solid #000;
+    padding-bottom: 5px;
+}
+
+.article-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.article-features li {
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.95rem;
+}
+
+.article-resume {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.article-content {
+    white-space: pre-wrap;
+    padding: 20px;
+    border: 3px solid #000;
+    background: #f9f9f9;
+    line-height: 1.7;
+}
+
+.article-media {
+    margin-top: 25px;
+    padding: 15px;
+    background: #eee;
+    border-left: 6px solid #000;
+}
+
+.article-media a {
+    display: inline-block;
+    margin-top: 5px;
+    font-weight: bold;
+    text-decoration: underline;
+    color: #000;
+}
+
+.article-votes {
+    margin: 30px 0;
+}
+
+.article-comments {
+    margin-top: 40px;
+}
+
+.comment-form {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f5f5f5;
+    border: 2px solid #000;
+}
+
+.comment-list > div {
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.blanc2 {
+    height: 1px;
+}
+
 /* --- Mise en page globale --- */
 .community-wrapper {
     max-width: 1100px;
