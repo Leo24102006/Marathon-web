@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-
 <x-layout.app >
 <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
 <video autoplay muted loop playsinline class="video-bg">
@@ -17,12 +15,7 @@
 
     <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
 
-=======
-<x-layout.app title="Accueil">
 
-    {{-- PARTIE 1 : LE HEADER VISUEL (Vidéo + Textes) --}}
-    <link rel="stylesheet" href="https://use.typekit.net/yyy0pov.css">
->>>>>>> d06ece930ddc9e40f573f8a29aef49b70fdb359d
 
     <video autoplay muted loop playsinline class="video-bg">
         <source src="{{ asset('videos/danse.mp4') }}" type="video/mp4">
@@ -64,7 +57,7 @@
             </select>
         </div>
 
-<<<<<<< HEAD
+
     
 
     <div class="carousel">
@@ -74,7 +67,7 @@
                 @if($article->image)
                     <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}">
                 @endif
-=======
+
         {{-- 3. Avis --}}
         <div>
             <select name="conclusion_id" onchange="this.form.submit()">
@@ -110,7 +103,6 @@
                          alt="{{ $article->titre }}"
                          style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
->>>>>>> d06ece930ddc9e40f573f8a29aef49b70fdb359d
 
                 {{-- Titre --}}
                 <h3 style="margin-top: 0;">
@@ -119,9 +111,8 @@
                     </a>
                 </h3>
 
-<<<<<<< HEAD
                 <p>{{ Str::limit($article->resume, 100) }}</p>
-=======
+
                 {{-- Résumé --}}
                 <p style="color: #666; font-size: 0.9em;">
                     {{ Str::limit($article->resume, 100) }}
@@ -137,7 +128,6 @@
                    style="display: inline-block; background: black; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px;">
                     Lire la suite
                 </a>
->>>>>>> d06ece930ddc9e40f573f8a29aef49b70fdb359d
 
                 <small>
                     Par
@@ -150,17 +140,11 @@
                     @endif
                 </small>
             </div>
-<<<<<<< HEAD
         @endforeach
-=======
-
-        @empty
-            <div style="grid-column: 1 / -1; text-align: center; padding: 20px;">
-                <p>Aucun article pour le moment.</p>
+        <p>Aucun article pour le moment.</p>
             </div>
         @endforelse
 
->>>>>>> d06ece930ddc9e40f573f8a29aef49b70fdb359d
     </div>
     
 
